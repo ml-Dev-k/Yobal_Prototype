@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir point relais - Récapitulatif - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container { background: #F5F7FA; position: relative; overflow: hidden; }
+    .main-content { padding: 0; }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .progress-bar {
+      display: flex;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: white;
+      gap: var(--spacing-xs);
+    }
+    .progress-step {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+    }
+    .progress-step.active { background: var(--color-primary); }
+    .progress-step.completed { background: var(--color-primary); }
+
+    .content-area {
+      padding: var(--spacing-lg);
+      padding-bottom: var(--spacing-md);
+    }
+
+    /* Summary card */
+    .summary-card {
+      background: white;
+      border-radius: var(--border-radius-large);
+      overflow: hidden;
+      margin-bottom: var(--spacing-md);
+    }
+    .summary-header {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      color: white;
+      padding: var(--spacing-lg);
+      text-align: center;
+    }
+    .summary-header-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-sm);
+      font-size: 24px;
+    }
+    .summary-header-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-xs);
+    }
+    .summary-header-subtitle {
+      opacity: 0.9;
+      font-size: var(--font-size-sm);
+    }
+
+    .summary-section {
+      padding: var(--spacing-md);
+      border-bottom: 1px solid var(--bg-secondary);
+    }
+    .summary-section:last-child {
+      border-bottom: none;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-sm);
+    }
+    .section-label {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: var(--font-weight-medium);
+    }
+    .section-action {
+      font-size: var(--font-size-xs);
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--spacing-xs) 0;
+      font-size: var(--font-size-sm);
+    }
+    .info-label {
+      color: var(--text-secondary);
+    }
+    .info-value {
+      font-weight: var(--font-weight-medium);
+      text-align: right;
+      max-width: 60%;
+    }
+
+    .commerce-display {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-sm);
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      margin-top: var(--spacing-xs);
+    }
+    .commerce-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-lg);
+      color: var(--color-primary);
+    }
+    .commerce-info {
+      flex: 1;
+    }
+    .commerce-name {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-sm);
+      margin-bottom: 2px;
+    }
+    .commerce-type {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+    }
+
+    /* Address display */
+    .address-display {
+      padding: var(--spacing-sm);
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      margin-top: var(--spacing-xs);
+    }
+    .address-display i {
+      color: var(--color-primary);
+      margin-right: var(--spacing-sm);
+    }
+    .address-text {
+      font-size: var(--font-size-sm);
+      line-height: 1.5;
+    }
+
+    /* Documents list */
+    .docs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-xs);
+    }
+    .doc-chip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: var(--spacing-xs) var(--spacing-sm);
+      background: var(--color-primary-light);
+      border-radius: var(--border-radius-small);
+      font-size: 10px;
+      color: var(--color-primary);
+    }
+    .doc-chip i {
+      font-size: 10px;
+    }
+
+    /* Tutorat */
+    .tutorat-box {
+      background: #FFF8E1;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      gap: var(--spacing-md);
+      align-items: flex-start;
+    }
+    .tutorat-box i {
+      color: #F57C00;
+      font-size: var(--font-size-lg);
+      flex-shrink: 0;
+    }
+    .tutorat-box p {
+      font-size: var(--font-size-sm);
+      color: #E65100;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .footer-actions {
+      padding: var(--spacing-md) var(--spacing-lg);
+      padding-bottom: var(--spacing-lg);
+      background: #F5F7FA;
+    }
+    .btn-submit {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='become-relay-step2.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Récapitulatif</h1>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+    </div>
+
+    <main class="content-area">
+      <div class="summary-card">
+        <div class="summary-header">
+          <div class="summary-header-icon">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div class="summary-header-title">Votre candidature</div>
+          <div class="summary-header-subtitle">Vérifiez les informations avant de continuer</div>
+        </div>
+
+        <!-- Commerce -->
+        <div class="summary-section">
+          <div class="section-header">
+            <span class="section-label">Commerce</span>
+            <span class="section-action" onclick="window.location.href='become-relay-step1.html'">Modifier</span>
+          </div>
+          <div class="commerce-display">
+            <div class="commerce-icon" id="commerceIcon">
+              <i class="fa-solid fa-store"></i>
+            </div>
+            <div class="commerce-info">
+              <div class="commerce-name" id="commerceName">-</div>
+              <div class="commerce-type" id="commerceType">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Responsable -->
+        <div class="summary-section">
+          <div class="section-header">
+            <span class="section-label">Responsable</span>
+            <span class="section-action" onclick="window.location.href='become-relay-step1.html'">Modifier</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Nom complet</span>
+            <span class="info-value" id="fullName">-</span>
+          </div>
+        </div>
+
+        <!-- Adresse -->
+        <div class="summary-section">
+          <div class="section-header">
+            <span class="section-label">Adresse du point relais</span>
+            <span class="section-action" onclick="window.location.href='become-relay-step1.html'">Modifier</span>
+          </div>
+          <div class="address-display">
+            <i class="fa-solid fa-location-dot"></i>
+            <span class="address-text" id="addressText">-</span>
+          </div>
+        </div>
+
+        <!-- Horaires -->
+        <div class="summary-section">
+          <div class="section-header">
+            <span class="section-label">Horaires d'ouverture</span>
+            <span class="section-action" onclick="window.location.href='become-relay-step1.html'">Modifier</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Lun - Ven</span>
+            <span class="info-value" id="hoursWeekday">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Samedi</span>
+            <span class="info-value" id="hoursSat">-</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Dimanche</span>
+            <span class="info-value" id="hoursSun">-</span>
+          </div>
+        </div>
+
+        <!-- Documents -->
+        <div class="summary-section">
+          <div class="section-header">
+            <span class="section-label">Documents</span>
+            <span class="section-action" onclick="window.location.href='become-relay-step2.html'">Modifier</span>
+          </div>
+          <div class="docs-grid" id="docsGrid">
+            <!-- Généré dynamiquement -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tutorat -->
+      <div class="tutorat-box">
+        <i class="fa-solid fa-lightbulb"></i>
+        <p>Vérifiez bien vos documents — cette étape est essentielle. Après validation, vous devrez signer le contrat de partenariat.</p>
+      </div>
+    </main>
+
+    <div class="footer-actions">
+      <button class="btn btn-submit" onclick="goToContract()">
+        Valider et passer à la signature <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    var commerceIcons = {
+      'boutique': 'fa-shop',
+      'superette': 'fa-basket-shopping',
+      'pharmacie': 'fa-prescription-bottle-medical',
+      'pressing': 'fa-shirt',
+      'restaurant': 'fa-utensils',
+      'coiffure': 'fa-scissors',
+      'couture': 'fa-vest',
+      'cyber': 'fa-computer',
+      'autre': 'fa-store'
+    };
+    var commerceNames = {
+      'boutique': 'Boutique',
+      'superette': 'Supérette',
+      'pharmacie': 'Pharmacie',
+      'pressing': 'Pressing',
+      'restaurant': 'Restaurant',
+      'coiffure': 'Salon de coiffure',
+      'couture': 'Atelier de couture',
+      'cyber': 'Cyber café',
+      'autre': 'Autre'
+    };
+
+    function loadData() {
+      // Charger données du commerce
+      var relayData = JSON.parse(localStorage.getItem('relayApplication'));
+      if (relayData) {
+        // Commerce
+        document.getElementById('commerceIcon').innerHTML = '<i class="fa-solid ' + commerceIcons[relayData.commerce.type] + '"></i>';
+        document.getElementById('commerceName').textContent = relayData.commerce.name;
+        var typeDisplay = relayData.commerce.type === 'autre' ? relayData.commerce.typeName : commerceNames[relayData.commerce.type];
+        document.getElementById('commerceType').textContent = typeDisplay;
+        
+        // Responsable
+        document.getElementById('fullName').textContent = relayData.manager.firstName + ' ' + relayData.manager.lastName;
+        
+        // Adresse
+        var addressParts = [relayData.address.street, relayData.address.neighborhood, relayData.address.city];
+        if (relayData.address.landmark) {
+          addressParts.push('(' + relayData.address.landmark + ')');
+        }
+        document.getElementById('addressText').textContent = addressParts.join(', ');
+        
+        // Horaires
+        document.getElementById('hoursWeekday').textContent = relayData.hours.weekday.open + ' - ' + relayData.hours.weekday.close;
+        document.getElementById('hoursSat').textContent = relayData.hours.saturday.open + ' - ' + relayData.hours.saturday.close;
+        document.getElementById('hoursSun').textContent = relayData.hours.sunday.open + ' - ' + relayData.hours.sunday.close;
+      }
+
+      // Charger documents
+      var docs = JSON.parse(localStorage.getItem('relayDocuments'));
+      if (docs) {
+        var grid = document.getElementById('docsGrid');
+        var html = '';
+        var docNames = {
+          'registre-commerce': 'Registre',
+          'carte-identite-recto': 'CNI Recto',
+          'carte-identite-verso': 'CNI Verso',
+          'photo-commerce': 'Photo',
+          'justificatif-adresse': 'Justif.'
+        };
+        for (var key in docs) {
+          html += '<div class="doc-chip"><i class="fa-solid fa-check-circle"></i> ' + docNames[key] + '</div>';
+        }
+        grid.innerHTML = html;
+      }
+    }
+
+    function goToContract() {
+      window.location.href = 'become-relay-step4.html';
+    }
+
+    loadData();
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>

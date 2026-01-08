@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmation - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <div class="mobile-container">
+    <!-- Header -->
+    <header class="header">
+      <a href="../index.html" class="logo">YOBAL</a>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+      <h1>Confirmation</h1>
+
+      <p class="text-center text-secondary mb-lg">
+        Un code de confirmation a été envoyé à votre adresse email
+      </p>
+
+      <!-- Code de test visible -->
+      <div class="code-container">
+        <div class="message message-info">
+          <strong>Code de test :</strong> <span id="testCode"></span>
+        </div>
+
+        <form id="confirmationForm" class="form" style="max-width: 280px; margin: 0 auto;">
+          <div class="form-group">
+            <label for="confirmationCode" class="form-label text-center">Entrez le code</label>
+            <input 
+              type="text" 
+              id="confirmationCode" 
+              class="code-input" 
+              placeholder="000000"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Confirmer
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    // Initialiser la page de confirmation
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = window.navigation.getUrlParams();
+      const email = params.email;
+      const action = params.action; // 'login' ou 'register'
+      
+      if (!email) {
+        // Rediriger vers la page de connexion si pas d'email
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      // Afficher le code de test
+      const code = window.mockData.getConfirmationCode(email);
+      const testCodeElement = document.getElementById('testCode');
+      if (testCodeElement) {
+        testCodeElement.textContent = code;
+      }
+      
+      // Gérer la soumission du formulaire
+      const confirmationForm = document.getElementById('confirmationForm');
+      if (confirmationForm) {
+        confirmationForm.addEventListener('submit', function(event) {
+          event.preventDefault();
+          
+          const enteredCode = document.getElementById('confirmationCode').value.trim();
+          
+          if (enteredCode.length !== 6) {
+            showMessage('Le code doit contenir 6 chiffres', 'error');
+            return;
+          }
+          
+          // Vérifier le code
+          if (window.mockData.verifyConfirmationCode(email, enteredCode)) {
+            // Code correct
+            if (action === 'register') {
+              // Si inscription → rediriger vers complétion du profil
+              showMessage('Compte créé avec succès ! Redirection...', 'success');
+              setTimeout(() => {
+                window.location.href = 'profile-completion.html';
+              }, 1500);
+            } else {
+              // Si connexion → rediriger vers complétion du profil ou home
+              showMessage('Connexion réussie ! Redirection...', 'success');
+              setTimeout(() => {
+                const currentUser = window.mockData.getCurrentUser();
+                if (currentUser && window.mockData.isProfileCompleted(currentUser.id)) {
+                  window.location.href = 'home.html';
+                } else {
+                  window.location.href = 'profile-completion.html';
+                }
+              }, 1500);
+            }
+          } else {
+            showMessage('Code incorrect. Veuillez réessayer.', 'error');
+          }
+        });
+      }
+      
+      // Fonction pour afficher les messages
+      function showMessage(text, type = 'info') {
+        const existingMessage = document.querySelector('.message:not(.message-info)');
+        if (existingMessage) {
+          existingMessage.remove();
+        }
+        
+        const message = document.createElement('div');
+        message.className = `message message-${type}`;
+        message.textContent = text;
+        
+        const form = document.getElementById('confirmationForm');
+        if (form) {
+          form.parentNode.insertBefore(message, form);
+        }
+        
+        setTimeout(() => {
+          message.remove();
+        }, 5000);
+      }
+      
+      // Auto-focus sur le champ code
+      const codeInput = document.getElementById('confirmationCode');
+      if (codeInput) {
+        codeInput.focus();
+      }
+    });
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>
+

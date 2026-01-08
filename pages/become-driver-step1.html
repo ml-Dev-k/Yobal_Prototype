@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir livreur - Étape 1 - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container { background: #F5F7FA; position: relative; overflow: hidden; }
+    .main-content { padding: 0; }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .back-btn:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .progress-bar {
+      display: flex;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: white;
+      gap: var(--spacing-xs);
+    }
+    .progress-step {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+    }
+    .progress-step.active { background: var(--color-primary); }
+    .progress-step.completed { background: var(--color-primary); }
+
+    .content-area {
+      padding: var(--spacing-lg);
+      padding-bottom: var(--spacing-md);
+    }
+
+    .section-card {
+      background: white;
+      border-radius: var(--border-radius-large);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-md);
+    }
+    .section-title {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+    .section-title i {
+      color: var(--color-primary);
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-md);
+    }
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    .form-label {
+      display: block;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xs);
+    }
+    .form-input {
+      width: 100%;
+      padding: var(--spacing-md);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-size: var(--font-size-base);
+      background: white;
+      transition: border-color var(--transition-fast);
+    }
+    select.form-input {
+      min-height: 48px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+    }
+
+    /* Info hint */
+    .info-hint {
+      background: #E3F2FD;
+      border-radius: var(--border-radius-small);
+      padding: var(--spacing-sm) var(--spacing-md);
+      margin-top: var(--spacing-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+      font-size: var(--font-size-xs);
+      color: #1565C0;
+      line-height: 1.4;
+    }
+    .info-hint i {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Sélection du type de véhicule */
+    .vehicle-types {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--spacing-xs);
+    }
+    .vehicle-type {
+      background: var(--bg-secondary);
+      border: 2px solid transparent;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-sm) var(--spacing-xs);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .vehicle-type:hover {
+      border-color: var(--color-primary-light);
+    }
+    .vehicle-type.selected {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+    .vehicle-type i {
+      font-size: 20px;
+      margin-bottom: 4px;
+      color: var(--text-secondary);
+    }
+    .vehicle-type.selected i {
+      color: var(--color-primary);
+    }
+    .vehicle-type span {
+      font-size: 9px;
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    .vehicle-type.selected span {
+      color: var(--color-primary);
+    }
+
+    /* Grille de couleurs combinées */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .color-option {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+    .color-option:hover {
+      transform: scale(1.05);
+    }
+    .color-option.selected {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color-primary);
+    }
+    /* Couleurs combinées (bicolores) */
+    .color-option.bicolor {
+      background: linear-gradient(135deg, var(--color1) 50%, var(--color2) 50%);
+    }
+    .selected-color-display {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-top: var(--spacing-sm);
+      padding: var(--spacing-sm);
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius-small);
+    }
+    .color-preview {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+    .color-name {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Footer avec bouton */
+    .footer-actions {
+      padding: var(--spacing-md) var(--spacing-lg);
+      padding-bottom: var(--spacing-lg);
+      background: #F5F7FA;
+    }
+    .btn-next {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='home.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Devenir livreur</h1>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    </div>
+
+    <main class="content-area">
+      <!-- Informations personnelles -->
+      <div class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-user"></i>
+          Informations personnelles
+        </h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prénom *</label>
+            <input type="text" class="form-input" id="firstName" placeholder="Votre prénom">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom *</label>
+            <input type="text" class="form-input" id="lastName" placeholder="Votre nom">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date de naissance *</label>
+          <input type="date" class="form-input" id="birthDate">
+        </div>
+      </div>
+
+      <!-- Zone de localisation -->
+      <div class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-location-dot"></i>
+          Zone de localisation
+        </h2>
+        <div class="form-group">
+          <label class="form-label">Région / Département *</label>
+          <select class="form-input" id="zone">
+            <option value="">Sélectionnez votre zone</option>
+            <option value="dakar">Dakar</option>
+            <option value="thies">Thiès</option>
+            <option value="saint-louis">Saint-Louis</option>
+            <option value="diourbel">Diourbel</option>
+            <option value="louga">Louga</option>
+            <option value="fatick">Fatick</option>
+            <option value="kaolack">Kaolack</option>
+            <option value="matam">Matam</option>
+            <option value="tambacounda">Tambacounda</option>
+            <option value="kedougou">Kédougou</option>
+            <option value="kolda">Kolda</option>
+            <option value="sedhiou">Sédhiou</option>
+            <option value="ziguinchor">Ziguinchor</option>
+            <option value="kaffrine">Kaffrine</option>
+          </select>
+          <div class="info-hint">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Nous utilisons votre zone pour vous proposer des missions de livraison à proximité. Vous pourrez modifier cette zone à tout moment dans les paramètres.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Informations véhicule -->
+      <div class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-car"></i>
+          Informations véhicule
+        </h2>
+        
+        <div class="form-group">
+          <label class="form-label">Type de véhicule *</label>
+          <div class="vehicle-types" id="vehicleTypes">
+            <div class="vehicle-type" data-type="moto" onclick="selectVehicle('moto')">
+              <i class="fa-solid fa-motorcycle"></i>
+              <span>Moto</span>
+            </div>
+            <div class="vehicle-type" data-type="voiture" onclick="selectVehicle('voiture')">
+              <i class="fa-solid fa-car"></i>
+              <span>Voiture</span>
+            </div>
+            <div class="vehicle-type" data-type="taxi" onclick="selectVehicle('taxi')">
+              <i class="fa-solid fa-taxi"></i>
+              <span>Taxi</span>
+            </div>
+            <div class="vehicle-type" data-type="van" onclick="selectVehicle('van')">
+              <i class="fa-solid fa-van-shuttle"></i>
+              <span>Van</span>
+            </div>
+            <div class="vehicle-type" data-type="camion" onclick="selectVehicle('camion')">
+              <i class="fa-solid fa-truck"></i>
+              <span>Camion</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Marque du véhicule *</label>
+          <input type="text" class="form-input" id="vehicleBrand" placeholder="Ex: Toyota, Peugeot...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Numéro d'immatriculation *</label>
+          <input type="text" class="form-input" id="licensePlate" placeholder="AA 000 AA">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Couleur du véhicule *</label>
+          <div class="color-grid" id="colorGrid"></div>
+          <div class="selected-color-display" id="selectedColorDisplay" style="display: none;">
+            <div class="color-preview" id="colorPreview"></div>
+            <span class="color-name" id="colorName">Couleur sélectionnée</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="footer-actions">
+      <button class="btn btn-primary btn-next" onclick="goToStep2()">
+        Continuer <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    // Couleurs combinées (uni + bicolores)
+    var colors = [
+      // Couleurs unies de base
+      { name: 'Noir', hex: '#1a1a1a', type: 'solid' },
+      { name: 'Gris foncé', hex: '#4a4a4a', type: 'solid' },
+      { name: 'Gris', hex: '#808080', type: 'solid' },
+      { name: 'Argent', hex: '#c0c0c0', type: 'solid' },
+      { name: 'Blanc', hex: '#ffffff', type: 'solid' },
+      { name: 'Beige', hex: '#d4b896', type: 'solid' },
+      { name: 'Marron', hex: '#8b4513', type: 'solid' },
+      { name: 'Bordeaux', hex: '#800020', type: 'solid' },
+      { name: 'Rouge', hex: '#cc0000', type: 'solid' },
+      { name: 'Orange', hex: '#ff8c00', type: 'solid' },
+      { name: 'Jaune', hex: '#ffd700', type: 'solid' },
+      { name: 'Vert', hex: '#228b22', type: 'solid' },
+      { name: 'Bleu ciel', hex: '#87ceeb', type: 'solid' },
+      { name: 'Bleu', hex: '#0066cc', type: 'solid' },
+      { name: 'Bleu marine', hex: '#000080', type: 'solid' },
+      { name: 'Violet', hex: '#8b00ff', type: 'solid' },
+      { name: 'Rose', hex: '#ff69b4', type: 'solid' },
+      { name: 'Or', hex: '#d4af37', type: 'solid' },
+      // Couleurs bicolores (combinées)
+      { name: 'Noir / Blanc', color1: '#1a1a1a', color2: '#ffffff', type: 'bicolor' },
+      { name: 'Noir / Rouge', color1: '#1a1a1a', color2: '#cc0000', type: 'bicolor' },
+      { name: 'Noir / Argent', color1: '#1a1a1a', color2: '#c0c0c0', type: 'bicolor' },
+      { name: 'Blanc / Rouge', color1: '#ffffff', color2: '#cc0000', type: 'bicolor' },
+      { name: 'Blanc / Bleu', color1: '#ffffff', color2: '#0066cc', type: 'bicolor' },
+      { name: 'Blanc / Noir', color1: '#ffffff', color2: '#1a1a1a', type: 'bicolor' },
+      { name: 'Gris / Rouge', color1: '#808080', color2: '#cc0000', type: 'bicolor' },
+      { name: 'Gris / Bleu', color1: '#808080', color2: '#0066cc', type: 'bicolor' },
+      { name: 'Argent / Noir', color1: '#c0c0c0', color2: '#1a1a1a', type: 'bicolor' },
+      { name: 'Rouge / Noir', color1: '#cc0000', color2: '#1a1a1a', type: 'bicolor' },
+      { name: 'Bleu / Blanc', color1: '#0066cc', color2: '#ffffff', type: 'bicolor' },
+      { name: 'Jaune / Noir', color1: '#ffd700', color2: '#1a1a1a', type: 'bicolor' }
+    ];
+
+    var selectedVehicle = null;
+    var selectedColor = null;
+
+    // Générer la grille de couleurs
+    function renderColorGrid() {
+      var grid = document.getElementById('colorGrid');
+      var html = '';
+      colors.forEach(function(color, index) {
+        if (color.type === 'solid') {
+          var borderStyle = color.hex === '#ffffff' ? 'border: 1px solid #ddd;' : '';
+          html += '<div class="color-option" style="background-color: ' + color.hex + '; ' + borderStyle + '" data-index="' + index + '" onclick="selectColor(' + index + ')"></div>';
+        } else {
+          html += '<div class="color-option bicolor" style="--color1: ' + color.color1 + '; --color2: ' + color.color2 + ';" data-index="' + index + '" onclick="selectColor(' + index + ')"></div>';
+        }
+      });
+      grid.innerHTML = html;
+    }
+
+    function selectVehicle(type) {
+      selectedVehicle = type;
+      var types = document.querySelectorAll('.vehicle-type');
+      types.forEach(function(t) {
+        t.classList.remove('selected');
+      });
+      document.querySelector('[data-type="' + type + '"]').classList.add('selected');
+    }
+
+    function selectColor(index) {
+      selectedColor = colors[index];
+      var options = document.querySelectorAll('.color-option');
+      options.forEach(function(o) {
+        o.classList.remove('selected');
+      });
+      document.querySelector('[data-index="' + index + '"]').classList.add('selected');
+      
+      document.getElementById('selectedColorDisplay').style.display = 'flex';
+      var preview = document.getElementById('colorPreview');
+      if (selectedColor.type === 'solid') {
+        preview.style.background = selectedColor.hex;
+      } else {
+        preview.style.background = 'linear-gradient(135deg, ' + selectedColor.color1 + ' 50%, ' + selectedColor.color2 + ' 50%)';
+      }
+      document.getElementById('colorName').textContent = selectedColor.name;
+    }
+
+    function goToStep2() {
+      var firstName = document.getElementById('firstName').value.trim();
+      var lastName = document.getElementById('lastName').value.trim();
+      var birthDate = document.getElementById('birthDate').value;
+      var zone = document.getElementById('zone').value;
+      var vehicleBrand = document.getElementById('vehicleBrand').value.trim();
+      var licensePlate = document.getElementById('licensePlate').value.trim();
+
+      if (!firstName || !lastName || !birthDate) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez remplir toutes les informations personnelles');
+        } else {
+          alert('Veuillez remplir toutes les informations personnelles');
+        }
+        return;
+      }
+      if (!zone) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez sélectionner votre zone de localisation');
+        } else {
+          alert('Veuillez sélectionner votre zone de localisation');
+        }
+        return;
+      }
+      if (!selectedVehicle) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez sélectionner un type de véhicule');
+        } else {
+          alert('Veuillez sélectionner un type de véhicule');
+        }
+        return;
+      }
+      if (!vehicleBrand || !licensePlate) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez remplir les informations du véhicule');
+        } else {
+          alert('Veuillez remplir les informations du véhicule');
+        }
+        return;
+      }
+      if (!selectedColor) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez sélectionner la couleur du véhicule');
+        } else {
+          alert('Veuillez sélectionner la couleur du véhicule');
+        }
+        return;
+      }
+
+      // Récupérer le téléphone depuis le profil utilisateur
+      var currentUser = JSON.parse(localStorage.getItem('currentUser')) || {};
+
+      // Sauvegarder les données
+      var driverData = {
+        personal: {
+          firstName: firstName,
+          lastName: lastName,
+          birthDate: birthDate,
+          phone: currentUser.phone || ''
+        },
+        zone: zone,
+        vehicle: {
+          type: selectedVehicle,
+          brand: vehicleBrand,
+          licensePlate: licensePlate,
+          color: selectedColor
+        }
+      };
+      localStorage.setItem('driverApplication', JSON.stringify(driverData));
+      
+      window.location.href = 'become-driver-step2.html';
+    }
+
+    // Pré-remplir avec les données utilisateur si disponibles
+    function prefillUserData() {
+      var currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (currentUser) {
+        if (currentUser.firstName) document.getElementById('firstName').value = currentUser.firstName;
+        if (currentUser.lastName) document.getElementById('lastName').value = currentUser.lastName;
+      }
+    }
+
+    renderColorGrid();
+    prefillUserData();
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>

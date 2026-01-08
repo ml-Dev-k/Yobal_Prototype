@@ -1,0 +1,310 @@
+{
+  "categories": [
+    {
+      "id": "documents",
+      "label": "Documents & papiers",
+      "subcategories": [
+        {
+          "id": "documents_administratifs",
+          "label": "Documents administratifs",
+          "items": [
+            "Carte nationale d'identité",
+            "Passeport",
+            "Acte de naissance",
+            "Certificat administratif",
+            "Dossier administratif",
+            "Contrat",
+            "Factures",
+            "Attestations"
+          ]
+        },
+        {
+          "id": "documents_professionnels",
+          "label": "Documents professionnels",
+          "items": [
+            "Dossier entreprise",
+            "Rapports",
+            "Devis",
+            "Documents juridiques",
+            "Archives"
+          ]
+        },
+        {
+          "id": "documents_scolaires",
+          "label": "Documents scolaires",
+          "items": [
+            "Bulletins",
+            "Diplômes",
+            "Relevés de notes",
+            "Dossiers d'inscription"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electronique",
+      "label": "Électronique & technologie",
+      "subcategories": [
+        {
+          "id": "telephonie",
+          "label": "Téléphonie",
+          "items": [
+            "Téléphone portable",
+            "Smartphone",
+            "Téléphone basique",
+            "Chargeur",
+            "Câble USB",
+            "Power bank",
+            "Écouteurs",
+            "Casque audio"
+          ]
+        },
+        {
+          "id": "informatique",
+          "label": "Informatique",
+          "items": [
+            "Ordinateur portable",
+            "PC de bureau",
+            "Clavier",
+            "Souris",
+            "Écran",
+            "Disque dur",
+            "Clé USB",
+            "Routeur",
+            "Modem"
+          ]
+        },
+        {
+          "id": "audio_video",
+          "label": "Audio / Vidéo",
+          "items": [
+            "Télévision",
+            "Haut-parleur",
+            "Appareil photo",
+            "Caméra",
+            "Projecteur",
+            "Décodeur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vetements",
+      "label": "Vêtements & accessoires",
+      "subcategories": [
+        {
+          "id": "vetements_homme",
+          "label": "Vêtements homme",
+          "items": [
+            "T-shirt",
+            "Chemise",
+            "Pantalon",
+            "Jean",
+            "Veste",
+            "Costume",
+            "Boubou",
+            "Tenue traditionnelle"
+          ]
+        },
+        {
+          "id": "vetements_femme",
+          "label": "Vêtements femme",
+          "items": [
+            "Robe",
+            "Jupe",
+            "Pantalon",
+            "Tenue traditionnelle",
+            "Voile",
+            "Sac à main"
+          ]
+        },
+        {
+          "id": "chaussures",
+          "label": "Chaussures",
+          "items": [
+            "Baskets",
+            "Sandales",
+            "Chaussures de ville",
+            "Talons",
+            "Chaussures traditionnelles"
+          ]
+        },
+        {
+          "id": "bijoux_accessoires",
+          "label": "Bijoux & accessoires",
+          "items": [
+            "Montre",
+            "Bracelet",
+            "Collier",
+            "Bague",
+            "Boucles d'oreilles",
+            "Ceinture",
+            "Lunettes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alimentation",
+      "label": "Produits alimentaires",
+      "subcategories": [
+        {
+          "id": "produits_secs",
+          "label": "Produits secs",
+          "items": [
+            "Riz",
+            "Mil",
+            "Maïs",
+            "Couscous",
+            "Farine",
+            "Sucre",
+            "Sel",
+            "Pâtes",
+            "Biscuits"
+          ]
+        },
+        {
+          "id": "produits_transformes",
+          "label": "Produits transformés",
+          "items": [
+            "Conserves",
+            "Sauces",
+            "Épices",
+            "Café",
+            "Thé",
+            "Lait en poudre"
+          ]
+        },
+        {
+          "id": "produits_locaux",
+          "label": "Produits locaux",
+          "items": [
+            "Netetou",
+            "Soumbala",
+            "Madd",
+            "Bouye",
+            "Arrachide",
+            "Poisson séché"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maison",
+      "label": "Maison & meubles",
+      "subcategories": [
+        {
+          "id": "meubles",
+          "label": "Meubles",
+          "items": [
+            "Table",
+            "Chaise",
+            "Canapé",
+            "Lit",
+            "Armoire",
+            "Étagère",
+            "Bureau"
+          ]
+        },
+        {
+          "id": "electromenager",
+          "label": "Électroménager",
+          "items": [
+            "Réfrigérateur",
+            "Congélateur",
+            "Télévision",
+            "Ventilateur",
+            "Climatiseur",
+            "Micro-ondes"
+          ]
+        },
+        {
+          "id": "decoration",
+          "label": "Décoration",
+          "items": [
+            "Tapis",
+            "Rideaux",
+            "Cadres",
+            "Miroirs",
+            "Lampes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outils",
+      "label": "Outils & bricolage",
+      "subcategories": [
+        {
+          "id": "outils_manuels",
+          "label": "Outils manuels",
+          "items": [
+            "Marteau",
+            "Tournevis",
+            "Clé",
+            "Scie",
+            "Pince"
+          ]
+        },
+        {
+          "id": "outils_electriques",
+          "label": "Outils électriques",
+          "items": [
+            "Perceuse",
+            "Meuleuse",
+            "Scie électrique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vehicules",
+      "label": "Auto / Moto",
+      "subcategories": [
+        {
+          "id": "pieces_auto",
+          "label": "Pièces automobiles",
+          "items": [
+            "Pneus",
+            "Batterie",
+            "Filtres",
+            "Bougies",
+            "Amortisseurs"
+          ]
+        },
+        {
+          "id": "accessoires_auto",
+          "label": "Accessoires",
+          "items": [
+            "Tapis",
+            "Housses",
+            "Chargeur voiture"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "divers",
+      "label": "Autres / Divers",
+      "subcategories": [
+        {
+          "id": "cadeaux",
+          "label": "Cadeaux",
+          "items": [
+            "Coffret cadeau",
+            "Souvenirs",
+            "Objets artisanaux"
+          ]
+        },
+        {
+          "id": "objets_divers",
+          "label": "Objets divers",
+          "items": [
+            "Objets personnels",
+            "Articles non classés"
+          ]
+        }
+      ]
+    }
+  ]
+}

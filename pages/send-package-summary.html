@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Récapitulatif - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container {
+      background: #F5F7FA;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-content {
+      padding: 0;
+    }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .progress-bar {
+      display: flex;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: white;
+      gap: var(--spacing-xs);
+    }
+
+    .progress-step {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+    }
+
+    .progress-step.active,
+    .progress-step.completed {
+      background: var(--color-primary);
+    }
+
+    .content-area {
+      padding: var(--spacing-lg);
+    }
+
+    /* Carte principale */
+    .summary-card {
+      background: white;
+      border-radius: var(--border-radius-large);
+      overflow: hidden;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .summary-header {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      color: white;
+      padding: var(--spacing-xl);
+      text-align: center;
+    }
+
+    .summary-header-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-md);
+      font-size: 28px;
+    }
+
+    .summary-header-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .summary-header-subtitle {
+      opacity: 0.9;
+      font-size: var(--font-size-sm);
+    }
+
+    /* Sections du récap */
+    .summary-section {
+      padding: var(--spacing-lg);
+      border-bottom: 1px solid var(--bg-secondary);
+    }
+
+    .summary-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .section-label {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .section-action {
+      font-size: var(--font-size-sm);
+      color: var(--color-primary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .section-action:hover {
+      text-decoration: underline;
+    }
+
+    /* Destinataire */
+    .recipient-info {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+
+    .recipient-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-lg);
+    }
+
+    .recipient-details {
+      flex: 1;
+    }
+
+    .recipient-name {
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 2px;
+    }
+
+    .recipient-phone {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    .yobal-badge {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+    }
+
+    /* Items */
+    .items-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+    }
+
+    .item-chip {
+      background: var(--bg-secondary);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: 20px;
+      font-size: var(--font-size-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+
+    .item-chip i {
+      color: var(--color-primary);
+    }
+
+    /* Détails */
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--spacing-sm) 0;
+      font-size: var(--font-size-sm);
+    }
+
+    .detail-label {
+      color: var(--text-secondary);
+    }
+
+    .detail-value {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .detail-badge {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .detail-badge.fragile {
+      background: #FFF3E0;
+      color: #E65100;
+    }
+
+    .detail-badge.urgent {
+      background: #FFEBEE;
+      color: #C62828;
+    }
+
+    /* Prix */
+    .price-section {
+      background: var(--bg-secondary);
+      padding: var(--spacing-lg);
+      text-align: center;
+    }
+
+    .price-label {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .price-value {
+      font-size: 36px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+    }
+
+    .price-currency {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .price-note {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      margin-top: var(--spacing-xs);
+    }
+
+    /* Boutons */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .btn-pay {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      font-size: var(--font-size-lg);
+      padding: var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+    }
+
+    .btn-modify {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-modify:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* Payment Bottom Sheet - Mobile optimized */
+    .payment-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0);
+      z-index: 10000;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      transition: background 0.3s ease;
+    }
+
+    .payment-overlay.active {
+      background: rgba(0, 0, 0, 0.5);
+      pointer-events: auto;
+    }
+
+    .payment-sheet {
+      background: white;
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      padding: var(--spacing-lg);
+      padding-bottom: calc(var(--spacing-xl) + env(safe-area-inset-bottom, 0px));
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .payment-overlay.active .payment-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+      margin: 0 auto var(--spacing-lg);
+    }
+
+    .sheet-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      text-align: center;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .payment-options {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .payment-option {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--spacing-lg);
+      border: 2px solid var(--border-color);
+      border-radius: var(--border-radius-large);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      background: white;
+    }
+
+    .payment-option:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .payment-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-md);
+      overflow: hidden;
+    }
+
+    .payment-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .wave-logo {
+      background: #1BA0E2;
+    }
+
+    .om-logo {
+      background: #FF7900;
+    }
+
+    .payment-name {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-sm);
+      text-align: center;
+    }
+
+    /* Confirmation */
+    .confirm-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: white;
+      z-index: 20000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--spacing-xl);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .confirm-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .confirm-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-xl);
+      animation: bounceIn 0.5s ease;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0);
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .confirm-icon i {
+      font-size: 60px;
+      color: white;
+    }
+
+    .confirm-title {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-primary);
+    }
+
+    .confirm-text {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xl);
+      max-width: 280px;
+    }
+
+    .confirm-details {
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-xl);
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .confirm-row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--spacing-sm) 0;
+      font-size: var(--font-size-sm);
+    }
+
+    .confirm-label {
+      color: var(--text-secondary);
+    }
+
+    .confirm-value {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .confirm-btn {
+      width: 100%;
+      max-width: 300px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='send-package-delivery.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Récapitulatif</h1>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step active"></div>
+    </div>
+
+    <main class="content-area">
+      <div class="summary-card">
+        <div class="summary-header">
+          <div class="summary-header-icon">
+            <i class="fa-solid fa-box"></i>
+          </div>
+          <div class="summary-header-title">Votre colis est prêt !</div>
+          <div class="summary-header-subtitle">Vérifiez les détails avant de payer</div>
+        </div>
+
+        <!-- Destinataire -->
+        <div class="summary-section">
+          <div class="section-header">
+            <span class="section-label">Destinataire</span>
+            <span class="section-action" onclick="window.location.href='send-package.html'">Modifier</span>
+          </div>
+          <div class="recipient-info">
+            <div class="recipient-avatar" id="recipientAvatar">F</div>
+            <div class="recipient-details">
+              <div class="recipient-name" id="recipientName">Fatou Sarr</div>
+              <div class="recipient-phone" id="recipientPhone">+221 77 234 56 78</div>
+            </div>
+            <span class="yobal-badge">yobal</span>
+          </div>
+        </div>
+
+        <!-- Contenu -->
+        <div class="summary-section">
+          <div class="section-header">
+            <span class="section-label">Contenu</span>
+            <span class="section-action" onclick="window.location.href='send-package-items.html'">Modifier</span>
+          </div>
+          <div class="items-grid" id="itemsGrid"></div>
+        </div>
+
+        <!-- Détails livraison -->
+        <div class="summary-section">
+          <div class="section-header">
+            <span class="section-label">Livraison</span>
+            <span class="section-action" onclick="window.location.href='send-package-delivery.html'">Modifier</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Lieu</span>
+            <span class="detail-value" id="deliveryType">Point relais</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Taille</span>
+            <span class="detail-value" id="packageSize">M</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Poids</span>
+            <span class="detail-value" id="packageWeight">~3 kg</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Récupération</span>
+            <span class="detail-value" id="pickupTime">Flexible</span>
+          </div>
+          <div class="detail-row" id="optionsRow" style="display: none;">
+            <span class="detail-label">Options</span>
+            <div id="optionsBadges"></div>
+          </div>
+        </div>
+
+        <!-- Prix -->
+        <div class="price-section">
+          <div class="price-label">Coût total de la livraison</div>
+          <div class="price-value">
+            <span id="priceValue">2 500</span>
+            <span class="price-currency">FCFA</span>
+          </div>
+          <div class="price-note">Frais de service et taxes inclus</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-pay" onclick="openPayment()">
+          <i class="fa-solid fa-lock"></i>
+          Payer la livraison
+        </button>
+        <button class="btn btn-modify" onclick="window.location.href='send-package-delivery.html'">
+          <i class="fa-solid fa-pen"></i>
+          Modifier le colis
+        </button>
+      </div>
+    </main>
+
+    <!-- Payment Bottom Sheet -->
+    <div class="payment-overlay" id="paymentOverlay" onclick="closePayment(event)">
+      <div class="payment-sheet" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Choisir un mode de paiement</div>
+        <div class="payment-options">
+          <div class="payment-option" onclick="processPayment('wave')">
+            <div class="payment-logo wave-logo">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Wave_Mobile_Money_logo.svg/512px-Wave_Mobile_Money_logo.svg.png"
+                alt="Wave"
+                onerror="this.parentElement.innerHTML='<span style=color:white;font-weight:bold;font-size:18px>Wave</span>'">
+            </div>
+            <div class="payment-name">Wave</div>
+          </div>
+          <div class="payment-option" onclick="processPayment('orange')">
+            <div class="payment-logo om-logo">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Orange_logo.svg/512px-Orange_logo.svg.png"
+                alt="Orange Money"
+                onerror="this.parentElement.innerHTML='<span style=color:white;font-weight:bold;font-size:14px>Orange<br>Money</span>'">
+            </div>
+            <div class="payment-name">Orange Money</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="confirm-overlay" id="confirmOverlay">
+      <div class="confirm-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div class="confirm-title">Envoi confirmé !</div>
+      <p class="confirm-text">Votre colis a été enregistré et sera récupéré selon le créneau choisi.</p>
+      <div class="confirm-details">
+        <div class="confirm-row">
+          <span class="confirm-label">Numéro de suivi</span>
+          <span class="confirm-value" id="trackingNumber">YB-2024-7842</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-label">Destinataire</span>
+          <span class="confirm-value" id="confirmRecipient">Fatou Sarr</span>
+        </div>
+        <div class="confirm-row">
+          <span class="confirm-label">Montant payé</span>
+          <span class="confirm-value" id="confirmAmount">2 500 FCFA</span>
+        </div>
+      </div>
+      <button class="btn btn-primary confirm-btn" onclick="window.location.href='home.html'">
+        Retour à l'accueil
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/dev-tools.js"></script>
+  <script src="../js/yobal-database.js"></script>
+  <script>
+    var DB = window.YobalDB;
+    DB.init();
+    var recipient = JSON.parse(localStorage.getItem('selectedRecipient')) || { name: 'Fatou Sarr', phone: '+221 77 234 56 78' };
+    var items = JSON.parse(localStorage.getItem('packageItems')) || [];
+    var options = JSON.parse(localStorage.getItem('deliveryOptions')) || {};
+
+    // Afficher destinataire
+    document.getElementById('recipientAvatar').textContent = recipient.name.charAt(0).toUpperCase();
+    document.getElementById('recipientName').textContent = recipient.name;
+    document.getElementById('recipientPhone').textContent = recipient.phone;
+
+    // Afficher items
+    var itemsHtml = '';
+    items.forEach(function (item) {
+      itemsHtml += '<div class="item-chip"><i class="fa-solid fa-box"></i> ' + item.name + ' (x' + item.quantity + ')</div>';
+    });
+    document.getElementById('itemsGrid').innerHTML = itemsHtml || '<span style="color: var(--text-secondary)">Aucun article</span>';
+
+    // Afficher options livraison
+    document.getElementById('deliveryType').textContent = options.deliveryType === 'relay' ? 'Point relais' : 'Adresse du destinataire';
+    document.getElementById('packageSize').textContent = options.size || 'M';
+    document.getElementById('packageWeight').textContent = options.weight ? '~' + options.weight + ' kg' : 'Non spécifié';
+
+    var timeText = options.timeOption === 'flexible' ? 'Flexible (meilleur prix)' :
+      options.timeOption === 'now' ? 'Tout de suite' : options.customTime;
+    document.getElementById('pickupTime').textContent = timeText;
+
+    // Options
+    if (options.options && (options.options.fragile || options.options.urgent)) {
+      document.getElementById('optionsRow').style.display = 'flex';
+      var badgesHtml = '';
+      if (options.options.fragile) badgesHtml += '<span class="detail-badge fragile">Fragile</span> ';
+      if (options.options.urgent) badgesHtml += '<span class="detail-badge urgent">Urgent</span>';
+      document.getElementById('optionsBadges').innerHTML = badgesHtml;
+    }
+
+    // Calculer prix
+    function calculatePrice() {
+      var basePrice = 1500;
+      var sizeMultiplier = { 'S': 1, 'M': 1.5, 'L': 2, 'XL': 3, 'XXL': 4 };
+      var price = basePrice * (sizeMultiplier[options.size] || 1);
+
+      if (options.deliveryType === 'address') price += 500;
+      if (options.options && options.options.fragile) price += 300;
+      if (options.options && options.options.urgent) price += 800;
+      if (options.timeOption === 'now') price += 500;
+      if (options.timeOption === 'flexible') price -= 200;
+
+      return Math.round(price / 100) * 100;
+    }
+
+    var price = calculatePrice();
+    document.getElementById('priceValue').textContent = price.toLocaleString('fr-FR');
+    document.getElementById('confirmAmount').textContent = price.toLocaleString('fr-FR') + ' FCFA';
+    document.getElementById('confirmRecipient').textContent = recipient.name;
+
+    // Générer numéro de suivi
+    var trackingNumber = 'YB-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('trackingNumber').textContent = trackingNumber;
+
+    window.openPayment = function () {
+      document.getElementById('paymentOverlay').classList.add('active');
+    };
+
+    window.closePayment = function (e) {
+      if (e.target === document.getElementById('paymentOverlay')) {
+        document.getElementById('paymentOverlay').classList.remove('active');
+      }
+    };
+
+    window.processPayment = function (method) {
+      document.getElementById('paymentOverlay').classList.remove('active');
+
+      // Simuler l'ouverture de l'app de paiement
+      var methodName = method === 'wave' ? 'Wave' : 'Orange Money';
+      var methodColor = method === 'wave' ? '#1BA0E2' : '#FF7900';
+
+      // Afficher un message de simulation
+      var popup = window.open('', '_blank', 'width=375,height=667');
+      if (popup) {
+        popup.document.write('<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Paiement ' + methodName + '<\/title>');
+        popup.document.write('<style>* { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background: ' + methodColor + '; color: white; text-align: center; padding: 24px; } .logo { width: 80px; height: 80px; background: white; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; font-size: 24px; font-weight: bold; color: ' + methodColor + '; } h1 { font-size: 24px; margin-bottom: 8px; } .amount { font-size: 36px; font-weight: bold; margin: 16px 0; } .recipient { opacity: 0.9; margin-bottom: 32px; } button { background: white; color: ' + methodColor + '; border: none; padding: 16px 48px; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; width: 100%; max-width: 280px; } button:hover { transform: scale(1.02); }<\/style><\/head>');
+        popup.document.write('<body>');
+        popup.document.write('<div class="logo">' + (method === 'wave' ? 'W' : 'OM') + '<\/div>');
+        popup.document.write('<h1>' + methodName + '<\/h1>');
+        popup.document.write('<p>Confirmation de paiement<\/p>');
+        popup.document.write('<div class="amount">' + price.toLocaleString('fr-FR') + ' FCFA<\/div>');
+        popup.document.write('<p class="recipient">Destinataire: YOBAL<\/p>');
+        popup.document.write('<button onclick="window.opener.confirmPayment(); window.close();">Confirmer le paiement<\/button>');
+        popup.document.write('<\/body><\/html>');
+      } else {
+        // Si popup bloquée, confirmer directement
+        setTimeout(confirmPayment, 1000);
+      }
+    };
+
+    window.confirmPayment = function () {
+      // Créer le colis dans la base de données
+      var parcelData = {
+        recipient: {
+          name: recipient.name,
+          phone: recipient.phone,
+          address: recipient.address || ''
+        },
+        items: items,
+        deliveryType: options.deliveryType || 'relay',
+        size: options.size || 'M',
+        weight: options.weight || 1,
+        isFragile: options.options && options.options.fragile,
+        isUrgent: options.options && options.options.urgent,
+        price: price,
+        paymentMethod: 'wave'
+      };
+      
+      var newParcel = DB.createParcel(parcelData);
+      
+      // Mettre à jour le numéro de suivi affiché
+      document.getElementById('trackingNumber').textContent = newParcel.trackingNumber;
+      
+      // Nettoyer localStorage
+      localStorage.removeItem('selectedRecipient');
+      localStorage.removeItem('packageItems');
+      localStorage.removeItem('deliveryOptions');
+
+      // Afficher confirmation
+      document.getElementById('confirmOverlay').classList.add('active');
+    };
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+
+</html>

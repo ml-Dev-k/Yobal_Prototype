@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivi candidature - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container { background: #F5F7FA; position: relative; overflow: hidden; }
+    .main-content { padding: 0; }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .back-btn:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .content-area {
+      padding: var(--spacing-lg);
+    }
+
+    /* Status card */
+    .status-card {
+      background: white;
+      border-radius: var(--border-radius-large);
+      overflow: hidden;
+      margin-bottom: var(--spacing-lg);
+    }
+    .status-header {
+      padding: var(--spacing-xl);
+      text-align: center;
+    }
+    .status-header.pending {
+      background: linear-gradient(135deg, #FFA726 0%, #FFB74D 100%);
+      color: white;
+    }
+    .status-header.approved {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      color: white;
+    }
+    .status-header.rejected {
+      background: linear-gradient(135deg, #EF5350 0%, #E57373 100%);
+      color: white;
+    }
+    .status-header.documents-required {
+      background: linear-gradient(135deg, #42A5F5 0%, #64B5F6 100%);
+      color: white;
+    }
+    .status-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-md);
+      font-size: 36px;
+    }
+    .status-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-xs);
+    }
+    .status-subtitle {
+      opacity: 0.9;
+      font-size: var(--font-size-sm);
+    }
+
+    .status-details {
+      padding: var(--spacing-lg);
+    }
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md) 0;
+      border-bottom: 1px solid var(--bg-secondary);
+    }
+    .detail-item:last-child {
+      border-bottom: none;
+    }
+    .detail-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .detail-icon.success {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    .detail-icon.warning {
+      background: #FFF3E0;
+      color: #E65100;
+    }
+    .detail-icon.error {
+      background: #FFEBEE;
+      color: #C62828;
+    }
+    .detail-content {
+      flex: 1;
+    }
+    .detail-title {
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 2px;
+      font-size: var(--font-size-sm);
+    }
+    .detail-text {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Timeline */
+    .timeline {
+      background: white;
+      border-radius: var(--border-radius-large);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+    }
+    .timeline-title {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-md);
+    }
+    .timeline-item {
+      display: flex;
+      gap: var(--spacing-md);
+      position: relative;
+      padding-bottom: var(--spacing-lg);
+    }
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      bottom: 0;
+      width: 2px;
+      background: var(--bg-secondary);
+    }
+    .timeline-item:last-child::before {
+      display: none;
+    }
+    .timeline-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .timeline-dot.active {
+      background: var(--color-primary);
+      color: white;
+    }
+    .timeline-dot.pending {
+      background: #FFA726;
+      color: white;
+    }
+    .timeline-dot i {
+      font-size: 10px;
+    }
+    .timeline-content {
+      flex: 1;
+      padding-top: 2px;
+    }
+    .timeline-step {
+      font-weight: var(--font-weight-medium);
+      font-size: var(--font-size-sm);
+      margin-bottom: 2px;
+    }
+    .timeline-date {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+    }
+
+    /* Documents à renvoyer */
+    .resubmit-section {
+      background: white;
+      border-radius: var(--border-radius-large);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+    }
+    .resubmit-title {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-sm);
+      color: #E65100;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+    .resubmit-text {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-md);
+    }
+    .resubmit-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: #FFF3E0;
+      border-radius: var(--border-radius);
+      margin-bottom: var(--spacing-sm);
+      cursor: pointer;
+    }
+    .resubmit-item:hover {
+      background: #FFE0B2;
+    }
+    .resubmit-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #E65100;
+    }
+    .resubmit-info {
+      flex: 1;
+    }
+    .resubmit-doc-name {
+      font-weight: var(--font-weight-medium);
+      font-size: var(--font-size-sm);
+      margin-bottom: 2px;
+    }
+    .resubmit-reason {
+      font-size: var(--font-size-xs);
+      color: #E65100;
+    }
+    .resubmit-action {
+      color: #E65100;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+    .btn-secondary {
+      background: white;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* Hidden file input */
+    .file-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='home.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Suivi de candidature</h1>
+    </header>
+
+    <main class="content-area">
+      <!-- Status card - contenu dynamique -->
+      <div class="status-card">
+        <div class="status-header" id="statusHeader">
+          <div class="status-icon" id="statusIcon">
+            <i class="fa-solid fa-hourglass-half"></i>
+          </div>
+          <div class="status-title" id="statusTitle">En cours d'examen</div>
+          <div class="status-subtitle" id="statusSubtitle">Votre dossier est entre de bonnes mains</div>
+        </div>
+        <div class="status-details" id="statusDetails">
+          <!-- Détails dynamiques -->
+        </div>
+      </div>
+
+      <!-- Section documents à renvoyer (si nécessaire) -->
+      <div class="resubmit-section" id="resubmitSection" style="display: none;">
+        <h3 class="resubmit-title">
+          <i class="fa-solid fa-exclamation-triangle"></i>
+          Documents à renvoyer
+        </h3>
+        <p class="resubmit-text">Certains documents nécessitent une nouvelle soumission :</p>
+        <div id="resubmitList">
+          <!-- Liste dynamique -->
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline">
+        <h3 class="timeline-title">Historique</h3>
+        <div id="timelineContent">
+          <!-- Timeline dynamique -->
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="btn btn-primary" onclick="contactSupport()">
+          <i class="fa-solid fa-headset"></i> Contacter le support
+        </button>
+        <button class="btn btn-secondary" onclick="window.location.href='home.html'">
+          Retour à l'accueil
+        </button>
+      </div>
+    </main>
+
+    <!-- Hidden file inputs pour resoumission -->
+    <input type="file" id="resubmit-file" class="file-input" accept="image/*,.pdf" onchange="handleResubmit(this)">
+  </div>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    var currentResubmitDoc = null;
+
+    // Statuts possibles pour la démo
+    var statusConfigs = {
+      'pending': {
+        headerClass: 'pending',
+        icon: 'fa-hourglass-half',
+        title: 'En cours d\'examen',
+        subtitle: 'Votre dossier est entre de bonnes mains',
+        details: [
+          { icon: 'fa-clock', iconClass: '', title: 'Délai estimé', text: '2-3 jours ouvrés' },
+          { icon: 'fa-check-circle', iconClass: 'success', title: 'Documents reçus', text: 'Tous vos documents ont été reçus et sont en cours de vérification' },
+          { icon: 'fa-bell', iconClass: '', title: 'Notification', text: 'Vous recevrez une notification dès que votre dossier sera traité' }
+        ]
+      },
+      'documents-required': {
+        headerClass: 'documents-required',
+        icon: 'fa-file-circle-exclamation',
+        title: 'Documents à renvoyer',
+        subtitle: 'Certains documents nécessitent votre attention',
+        details: [
+          { icon: 'fa-exclamation-circle', iconClass: 'warning', title: 'Action requise', text: 'Veuillez renvoyer les documents demandés pour continuer le traitement' }
+        ],
+        documentsToResubmit: [
+          { id: 'permis', name: 'Permis de conduire', reason: 'Photo illisible, veuillez renvoyer une version plus nette' }
+        ]
+      },
+      'approved': {
+        headerClass: 'approved',
+        icon: 'fa-circle-check',
+        title: 'Candidature acceptée !',
+        subtitle: 'Bienvenue dans l\'équipe Yobal',
+        details: [
+          { icon: 'fa-check-circle', iconClass: 'success', title: 'Félicitations !', text: 'Votre dossier a été validé. Vous pouvez maintenant commencer à livrer.' },
+          { icon: 'fa-mobile', iconClass: 'success', title: 'Application livreur', text: 'Téléchargez l\'application Yobal Livreur pour recevoir des commandes' }
+        ]
+      },
+      'rejected': {
+        headerClass: 'rejected',
+        icon: 'fa-circle-xmark',
+        title: 'Candidature refusée',
+        subtitle: 'Nous ne pouvons pas donner suite à votre demande',
+        details: [
+          { icon: 'fa-info-circle', iconClass: 'error', title: 'Motif du refus', text: 'Votre dossier ne répond pas aux critères requis. Vous pouvez contacter le support pour plus d\'informations.' }
+        ]
+      }
+    };
+
+    function loadStatus() {
+      var appStatus = JSON.parse(localStorage.getItem('driverApplicationStatus'));
+      if (!appStatus) {
+        window.location.href = 'become-driver-step1.html';
+        return;
+      }
+
+      var status = appStatus.status || 'pending';
+      var config = statusConfigs[status];
+
+      // Header
+      var header = document.getElementById('statusHeader');
+      header.className = 'status-header ' + config.headerClass;
+      document.getElementById('statusIcon').innerHTML = '<i class="fa-solid ' + config.icon + '"></i>';
+      document.getElementById('statusTitle').textContent = config.title;
+      document.getElementById('statusSubtitle').textContent = config.subtitle;
+
+      // Details
+      var detailsHtml = '';
+      config.details.forEach(function(detail) {
+        detailsHtml += '<div class="detail-item">';
+        detailsHtml += '<div class="detail-icon ' + detail.iconClass + '"><i class="fa-solid ' + detail.icon + '"></i></div>';
+        detailsHtml += '<div class="detail-content">';
+        detailsHtml += '<div class="detail-title">' + detail.title + '</div>';
+        detailsHtml += '<div class="detail-text">' + detail.text + '</div>';
+        detailsHtml += '</div></div>';
+      });
+      document.getElementById('statusDetails').innerHTML = detailsHtml;
+
+      // Documents à renvoyer - construire depuis documentsValidation
+      var docNames = {
+        'carte-identite-recto': "Carte d'identité (Recto)",
+        'carte-identite-verso': "Carte d'identité (Verso)",
+        'carte-grise': 'Carte grise',
+        'permis': 'Permis de conduire',
+        'casier': 'Casier judiciaire'
+      };
+      
+      var docsValidation = appStatus.documentsValidation || {};
+      var docsToResubmit = [];
+      
+      // Construire la liste des documents refusés
+      for (var key in docsValidation) {
+        if (key.indexOf('_reason') !== -1) continue;
+        if (docsValidation[key] === 'rejected') {
+          docsToResubmit.push({
+            id: key,
+            name: docNames[key] || key,
+            reason: docsValidation[key + '_reason'] || 'Document non conforme'
+          });
+        }
+      }
+      
+      if (docsToResubmit.length > 0) {
+        document.getElementById('resubmitSection').style.display = 'block';
+        var resubmitHtml = '';
+        docsToResubmit.forEach(function(doc) {
+          resubmitHtml += '<div class="resubmit-item" onclick="triggerResubmit(\'' + doc.id + '\', \'' + doc.name.replace(/'/g, "\\'") + '\')">';
+          resubmitHtml += '<div class="resubmit-icon"><i class="fa-solid fa-file-arrow-up"></i></div>';
+          resubmitHtml += '<div class="resubmit-info">';
+          resubmitHtml += '<div class="resubmit-doc-name">' + doc.name + '</div>';
+          resubmitHtml += '<div class="resubmit-reason">' + doc.reason + '</div>';
+          resubmitHtml += '</div>';
+          resubmitHtml += '<div class="resubmit-action"><i class="fa-solid fa-upload"></i></div>';
+          resubmitHtml += '</div>';
+        });
+        document.getElementById('resubmitList').innerHTML = resubmitHtml;
+        
+        // Mettre à jour le statut si nécessaire
+        if (status !== 'documents-required') {
+          appStatus.status = 'documents-required';
+          localStorage.setItem('driverApplicationStatus', JSON.stringify(appStatus));
+          loadStatus(); // Recharger pour afficher le bon statut
+          return;
+        }
+      } else {
+        document.getElementById('resubmitSection').style.display = 'none';
+      }
+
+      // Timeline
+      renderTimeline(appStatus);
+    }
+
+    function renderTimeline(appStatus) {
+      var submittedDate = new Date(appStatus.submittedAt);
+      var timelineHtml = '';
+
+      // Étape 1: Soumission
+      timelineHtml += '<div class="timeline-item">';
+      timelineHtml += '<div class="timeline-dot active"><i class="fa-solid fa-check"></i></div>';
+      timelineHtml += '<div class="timeline-content">';
+      timelineHtml += '<div class="timeline-step">Candidature soumise</div>';
+      timelineHtml += '<div class="timeline-date">' + submittedDate.toLocaleDateString('fr-FR') + ' à ' + submittedDate.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}) + '</div>';
+      timelineHtml += '</div></div>';
+
+      // Étape 2: En cours
+      var step2Class = appStatus.status === 'pending' ? 'pending' : 'active';
+      var step2Icon = appStatus.status === 'pending' ? 'fa-hourglass-half' : 'fa-check';
+      timelineHtml += '<div class="timeline-item">';
+      timelineHtml += '<div class="timeline-dot ' + step2Class + '"><i class="fa-solid ' + step2Icon + '"></i></div>';
+      timelineHtml += '<div class="timeline-content">';
+      timelineHtml += '<div class="timeline-step">Vérification en cours</div>';
+      timelineHtml += '<div class="timeline-date">' + (appStatus.status === 'pending' ? 'En attente...' : 'Terminé') + '</div>';
+      timelineHtml += '</div></div>';
+
+      // Étape 3: Décision
+      if (appStatus.status === 'approved' || appStatus.status === 'rejected') {
+        var step3Class = appStatus.status === 'approved' ? 'active' : 'error';
+        timelineHtml += '<div class="timeline-item">';
+        timelineHtml += '<div class="timeline-dot ' + step3Class + '"><i class="fa-solid ' + (appStatus.status === 'approved' ? 'fa-check' : 'fa-times') + '"></i></div>';
+        timelineHtml += '<div class="timeline-content">';
+        timelineHtml += '<div class="timeline-step">' + (appStatus.status === 'approved' ? 'Candidature acceptée' : 'Candidature refusée') + '</div>';
+        timelineHtml += '<div class="timeline-date">Aujourd\'hui</div>';
+        timelineHtml += '</div></div>';
+      }
+
+      document.getElementById('timelineContent').innerHTML = timelineHtml;
+    }
+
+    var currentResubmitDocName = null;
+    
+    function triggerResubmit(docId, docName) {
+      currentResubmitDoc = docId;
+      currentResubmitDocName = docName;
+      document.getElementById('resubmit-file').click();
+    }
+
+    function handleResubmit(input) {
+      if (input.files && input.files[0] && currentResubmitDoc) {
+        var fileName = input.files[0].name;
+        
+        // Mettre à jour le document dans driverDocuments
+        var docs = JSON.parse(localStorage.getItem('driverDocuments')) || {};
+        docs[currentResubmitDoc] = fileName;
+        localStorage.setItem('driverDocuments', JSON.stringify(docs));
+        
+        // Mettre à jour documentsValidation dans driverApplicationStatus
+        var appStatus = JSON.parse(localStorage.getItem('driverApplicationStatus')) || {};
+        var docsValidation = appStatus.documentsValidation || {};
+        
+        // Supprimer le statut refusé et le motif
+        delete docsValidation[currentResubmitDoc];
+        delete docsValidation[currentResubmitDoc + '_reason'];
+        appStatus.documentsValidation = docsValidation;
+        
+        // Vérifier s'il reste des documents refusés
+        var hasRejected = false;
+        for (var key in docsValidation) {
+          if (key.indexOf('_reason') === -1 && docsValidation[key] === 'rejected') {
+            hasRejected = true;
+            break;
+          }
+        }
+        
+        // Si plus de documents refusés, repasser en statut pending
+        if (!hasRejected) {
+          appStatus.status = 'pending';
+          appStatus.message = 'Tous les documents ont été renvoyés, en cours de vérification';
+        }
+        
+        localStorage.setItem('driverApplicationStatus', JSON.stringify(appStatus));
+        
+        if (window.YobalPopup) {
+          window.YobalPopup.success('Document "' + currentResubmitDocName + '" renvoyé avec succès !\n\nIl sera réexaminé par notre équipe.');
+        } else {
+          alert('Document "' + currentResubmitDocName + '" renvoyé avec succès !\n\nIl sera réexaminé par notre équipe.');
+        }
+        
+        // Réinitialiser l'input file
+        input.value = '';
+        currentResubmitDoc = null;
+        currentResubmitDocName = null;
+        
+        // Recharger
+        loadStatus();
+      }
+    }
+
+    function contactSupport() {
+      if (window.YobalPopup) {
+        window.YobalPopup.info('Email: support@yobal.sn\nTéléphone: +221 33 XXX XX XX\n\nNos équipes sont disponibles du lundi au vendredi de 8h à 18h.', 'Support Yobal');
+      } else {
+        alert('Support Yobal\n\nEmail: support@yobal.sn\nTéléphone: +221 33 XXX XX XX\n\nNos équipes sont disponibles du lundi au vendredi de 8h à 18h.');
+      }
+    }
+
+    loadStatus();
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>
+

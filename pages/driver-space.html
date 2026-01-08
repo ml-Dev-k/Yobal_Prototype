@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Livreur - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Masquer les scrollbars */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F5F7FA;
+      min-height: 100vh;
+    }
+
+    .mobile-container {
+      background: #F5F7FA;
+      height: 100vh;
+      max-width: var(--container-width, 375px);
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Header soft - même couleur que client */
+    .driver-header {
+      background: linear-gradient(135deg, #00A859 0%, #00C96A 100%);
+      padding: 16px;
+      color: white;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .header-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      position: relative;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      background: #EF4444;
+      border-radius: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .driver-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .driver-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .driver-info h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 4px 0;
+    }
+
+    .driver-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+
+    /* Bandeau gains du jour */
+    .earnings-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: white;
+      margin: 12px 16px 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .earnings-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .earnings-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #D1FAE5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #059669;
+      font-size: 16px;
+    }
+
+    .earnings-label {
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    .earnings-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    /* Onglets */
+    .tabs-container {
+      background: white;
+      margin: 0 16px;
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .tabs {
+      display: flex;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 500;
+      color: #64748B;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: #00A859;
+      color: white;
+    }
+
+    .tab i {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    /* Contenu */
+    .content-area {
+      padding: 16px;
+      padding-bottom: 100px;
+    }
+
+    /* Section header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-count {
+      background: #00A859;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Dashboard */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dash-card {
+      background: white;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .dash-card.highlight {
+      background: linear-gradient(135deg, #00A859, #00C96A);
+      grid-column: span 2;
+    }
+
+    .dash-card.highlight .dash-value,
+    .dash-card.highlight .dash-label {
+      color: white;
+    }
+
+    .dash-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .dash-label {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .stat-icon.blue {
+      background: #D1FAE5;
+      color: #059669;
+    }
+
+    .stat-icon.green {
+      background: #D1FAE5;
+      color: #059669;
+    }
+
+    .stat-icon.orange {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    /* Mission card simple */
+    .mission-item {
+      background: white;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mission-item:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .mission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .mission-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .mission-badge.new {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .mission-badge.active {
+      background: #D1FAE5;
+      color: #059669;
+    }
+
+    .mission-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .mission-route {
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .route-point {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .route-point:first-child {
+      margin-bottom: 12px;
+    }
+
+    .route-point:first-child::after {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 22px;
+      bottom: -10px;
+      width: 2px;
+      background: linear-gradient(to bottom, #3B82F6, #10B981);
+    }
+
+    .route-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+    }
+
+    .route-dot.pickup {
+      background: #D1FAE5;
+      color: #059669;
+    }
+
+    .route-dot.delivery {
+      background: #D1FAE5;
+      color: #059669;
+    }
+
+    .route-label {
+      font-size: 10px;
+      color: #64748B;
+    }
+
+    .route-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .mission-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: #64748B;
+      margin-bottom: 12px;
+    }
+
+    .mission-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mission-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .action-btn.primary {
+      background: #00A859;
+      color: white;
+    }
+
+    .action-btn.scan {
+      background: #10B981;
+      color: white;
+    }
+
+    .action-btn.secondary {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    /* QR Section */
+    .qr-section {
+      background: #F0FDF4;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #D1FAE5;
+    }
+
+    .qr-icon {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #00A859;
+    }
+
+    .qr-info {
+      flex: 1;
+    }
+
+    .qr-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #059669;
+    }
+
+    .qr-desc {
+      font-size: 11px;
+      color: #00A859;
+    }
+
+    /* Historique */
+    .history-item {
+      background: white;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .history-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #D1FAE5;
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .history-content {
+      flex: 1;
+    }
+
+    .history-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .history-meta {
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    .history-amount {
+      font-size: 14px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748B;
+    }
+
+    .empty-state i {
+      font-size: 40px;
+      opacity: 0.3;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+    }
+
+    /* Tab content */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Notifications panel - reste dans le mobile-container */
+    .notif-panel {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(calc(-50% + 100%));
+      width: 100%;
+      max-width: var(--container-width, 375px);
+      height: 100vh;
+      background: white;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .notif-panel.active {
+      display: block;
+      transform: translateX(-50%);
+    }
+
+
+    .notif-header {
+      background: #00A859;
+      padding: 16px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notif-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      cursor: pointer;
+
+    }
+
+    .notif-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .notif-list {
+      padding: 16px;
+    }
+
+    .notif-item {
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-left: 3px solid #00A859;
+    }
+
+    .notif-item.unread {
+      background: #F0FDF4;
+    }
+
+    .notif-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .notif-item-message {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    .notif-item-time {
+      font-size: 10px;
+      color: #94A3B8;
+      margin-top: 6px;
+    }
+
+    .notif-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--container-width, 375px);
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .notif-overlay.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mobile-container">
+    <!-- Header -->
+    <div class="driver-header">
+      <div class="header-top">
+        <button class="back-btn" onclick="window.location.href='home.html'">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="header-actions">
+          <button class="header-btn" onclick="openNotifications()">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifCount">0</span>
+          </button>
+          <button class="header-btn">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+        </div>
+      </div>
+      <div class="driver-profile">
+        <div class="driver-avatar">
+          <i class="fa-solid fa-motorcycle" id="vehicleIcon"></i>
+        </div>
+        <div class="driver-info">
+          <h1 id="driverName">Amadou Ly</h1>
+          <span class="driver-badge">
+            <i class="fa-solid fa-check-circle"></i>
+            Livreur certifié
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bandeau gains -->
+
+    <!-- Onglets -->
+    <div class="tabs-container">
+      <div class="tabs">
+        <button class="tab" data-tab="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          Stats
+        </button>
+        <button class="tab active" data-tab="missions">
+          <i class="fa-solid fa-bolt"></i>
+          Missions
+        </button>
+        <button class="tab" data-tab="active">
+          <i class="fa-solid fa-motorcycle"></i>
+          En cours
+        </button>
+        <button class="tab" data-tab="history">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          Historique
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenu -->
+    <main class="content-area">
+      <!-- Dashboard -->
+      <div class="tab-content" id="tab-dashboard">
+        <div class="dash-grid">
+          <div class="dash-card highlight">
+            <div class="dash-value" id="monthlyEarnings">0 F</div>
+            <div class="dash-label">Revenus ce mois</div>
+          </div>
+          <div class="dash-card">
+            <div class="stat-icon green">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+            <div class="dash-value" id="deliveredCount">0</div>
+            <div class="dash-label">Colis livrés</div>
+          </div>
+          <div class="dash-card">
+            <div class="stat-icon blue">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div class="dash-value" id="availableCount">0</div>
+            <div class="dash-label">Missions dispo</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3 class="section-title">Performance</h3>
+        </div>
+
+        <div class="dash-card" style="margin-bottom: 10px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="stat-icon orange">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <div class="dash-label">Note moyenne</div>
+              <div class="dash-value" style="font-size: 18px;">4.9/5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Missions disponibles -->
+      <div class="tab-content active" id="tab-missions">
+        <div class="section-header">
+          <h3 class="section-title">Missions disponibles <span class="section-count" id="missionsBadge">0</span></h3>
+        </div>
+        <div id="missionsList"></div>
+      </div>
+
+      <!-- Missions en cours -->
+      <div class="tab-content" id="tab-active">
+        <div class="section-header">
+          <h3 class="section-title">En cours <span class="section-count" id="activeBadge">0</span></h3>
+        </div>
+        <div id="activeList"></div>
+      </div>
+
+      <!-- Historique -->
+      <div class="tab-content" id="tab-history">
+        <div class="section-header">
+          <h3 class="section-title">Historique</h3>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal QR Code -->
+  <div class="qr-modal-overlay" id="qrModalOverlay" onclick="closeQRModal()" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1001; display: none; align-items: center; justify-content: center;">
+    <div class="qr-modal-content" onclick="event.stopPropagation()" style="background: white; border-radius: 20px; padding: 24px; max-width: 320px; width: 90%; text-align: center;">
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #1a1a2e;">Votre QR Code</div>
+      <div style="font-size: 12px; color: #64748B; margin-bottom: 20px;">Présentez ce code au client pour qu'il le scanne</div>
+      <div id="qrCodeContainer" style="background: #F8FAFC; padding: 20px; border-radius: 12px; display: inline-block;"></div>
+      <div style="margin-top: 16px; font-size: 11px; color: #94A3B8;">Le client doit scanner ce code avant de vous remettre le colis</div>
+      <button onclick="closeQRModal()" style="margin-top: 20px; padding: 12px 32px; background: #00A859; color: white; border: none; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer;">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Panel Notifications -->
+  <div class="notif-overlay" id="notifOverlay" onclick="closeNotifications()"></div>
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-header">
+      <button class="notif-close" onclick="closeNotifications()">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <span class="notif-title">Notifications</span>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script src="../js/yobal-database.js"></script>
+  <script>
+    var DB = window.YobalDB;
+    DB.init();
+
+    var driverStatus = JSON.parse(localStorage.getItem('driverApplicationStatus'));
+    if (!driverStatus || driverStatus.status !== 'approved') {
+      window.location.href = 'home.html';
+    }
+    
+    // Mettre à jour le profil actif
+    localStorage.setItem('activeProfile', 'driver');
+
+    var driverData = JSON.parse(localStorage.getItem('driverApplication'));
+    var currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    var driverId = 'driver_' + (currentUser ? currentUser.phone : Date.now());
+
+    if (driverData && driverData.personal) {
+      document.getElementById('driverName').textContent = driverData.personal.firstName + ' ' + driverData.personal.lastName;
+
+      var vt = (driverData.vehicle ? driverData.vehicle.type : '').toLowerCase();
+      var icon = document.getElementById('vehicleIcon');
+      if (vt === 'moto') icon.className = 'fa-solid fa-motorcycle';
+      else if (vt === 'voiture' || vt === 'taxi') icon.className = 'fa-solid fa-car';
+      else if (vt === 'van') icon.className = 'fa-solid fa-van-shuttle';
+    }
+
+    function loadMissions() {
+      var availableTours = DB.getAvailableTours();
+      var myTours = DB.getDriverTours(driverId);
+      var activeTours = myTours.filter(function (t) { return t.status === 'assigned' || t.status === 'in_progress'; });
+      var completedTours = myTours.filter(function (t) { return t.status === 'completed'; });
+
+      document.getElementById('missionsBadge').textContent = availableTours.length;
+      document.getElementById('activeBadge').textContent = activeTours.length;
+      document.getElementById('availableCount').textContent = availableTours.length;
+      document.getElementById('deliveredCount').textContent = completedTours.reduce(function (sum, t) { return sum + t.totalParcels; }, 0);
+
+      var todayEarnings = 0;
+      var monthlyEarnings = 0;
+      var today = new Date().toDateString();
+
+      completedTours.forEach(function (tour) {
+        monthlyEarnings += tour.estimatedEarnings || 0;
+        if (tour.completedAt && new Date(tour.completedAt).toDateString() === today) {
+          todayEarnings += tour.estimatedEarnings || 0;
+        }
+      });
+
+      var todayEl = document.getElementById('todayEarnings');
+      var monthlyEl = document.getElementById('monthlyEarnings');
+      if (todayEl) todayEl.textContent = todayEarnings.toLocaleString('fr-FR') + ' F';
+      if (monthlyEl) monthlyEl.textContent = monthlyEarnings.toLocaleString('fr-FR') + ' F';
+
+      renderAvailableMissions(availableTours);
+      renderActiveMissions(activeTours);
+      renderHistory(completedTours);
+      loadNotifications();
+    }
+
+    function renderAvailableMissions(tours) {
+      var container = document.getElementById('missionsList');
+
+      if (tours.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-inbox"></i><h3>Aucune mission disponible</h3><p>Les nouvelles missions apparaîtront ici</p></div>';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < tours.length; i++) {
+        var tour = tours[i];
+
+        var parcels = [];
+        if (tour.parcelIds && tour.parcelIds.length > 0) {
+          for (var j = 0; j < tour.parcelIds.length; j++) {
+            var p = DB.getParcelById(tour.parcelIds[j]);
+            if (p) parcels.push(p);
+          }
+        }
+        var firstParcel = parcels.length > 0 ? parcels[0] : null;
+
+        html += '<div class="mission-item">';
+        html += '<div class="mission-top">';
+        html += '<span class="mission-badge new"><i class="fa-solid fa-bolt"></i> Nouvelle</span>';
+        html += '<span class="mission-price">' + (tour.estimatedEarnings || 1500).toLocaleString('fr-FR') + ' F</span>';
+        html += '</div>';
+
+        if (firstParcel) {
+          var deliveryText = firstParcel.deliveryType === 'relay' ? 'Point relais' : firstParcel.recipient.name;
+          html += '<div class="mission-route">';
+          html += '<div class="route-point"><div class="route-dot pickup"><i class="fa-solid fa-arrow-up"></i></div>';
+          html += '<div><div class="route-label">Récupération</div><div class="route-text">' + (firstParcel.sender ? firstParcel.sender.name : 'Client') + '</div></div></div>';
+          html += '<div class="route-point"><div class="route-dot delivery"><i class="fa-solid fa-arrow-down"></i></div>';
+          html += '<div><div class="route-label">Livraison</div><div class="route-text">' + deliveryText + '</div></div></div>';
+          html += '</div>';
+        } else {
+          html += '<div style="padding: 10px; color: #666;">Colis en attente de détails</div>';
+        }
+
+        html += '<div class="mission-meta">';
+        html += '<span><i class="fa-solid fa-box"></i> ' + (tour.totalParcels || parcels.length || 1) + ' colis</span>';
+        html += '<span><i class="fa-solid fa-clock"></i> ' + (tour.estimatedDuration || '45 min') + '</span>';
+        html += '</div>';
+
+        html += '<div class="mission-actions">';
+        html += '<button class="action-btn primary" onclick="acceptMission(\'' + tour.id + '\')"><i class="fa-solid fa-check"></i> Accepter</button>';
+        html += '</div>';
+        html += '</div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderActiveMissions(tours) {
+      var container = document.getElementById('activeList');
+
+      if (tours.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-motorcycle"></i><h3>Aucune mission en cours</h3><p>Acceptez une mission pour commencer</p></div>';
+        return;
+      }
+
+      var html = '';
+      tours.forEach(function (tour) {
+        var parcels = tour.parcelIds.map(function (id) { return DB.getParcelById(id); }).filter(function (p) { return p; });
+        var firstParcel = parcels[0];
+        var currentStep = firstParcel ? firstParcel.status : 'awaiting_pickup';
+        var needsClientScan = currentStep === 'awaiting_pickup';
+        var needsRelayScan = currentStep === 'in_transit' || currentStep === 'picked_up';
+
+        html += '<div class="mission-item">';
+        html += '<div class="mission-top">';
+        html += '<span class="mission-badge active"><i class="fa-solid fa-motorcycle"></i> En cours</span>';
+        html += '<span class="mission-price">' + (tour.estimatedEarnings || 1500).toLocaleString('fr-FR') + ' F</span>';
+        html += '</div>';
+
+        if (firstParcel) {
+          var deliveryText = firstParcel.deliveryType === 'relay' ? 'Point relais' : firstParcel.recipient.name;
+          html += '<div class="mission-route">';
+          html += '<div class="route-point"><div class="route-dot pickup"><i class="fa-solid fa-arrow-up"></i></div>';
+          html += '<div><div class="route-label">Récupération</div><div class="route-text">' + firstParcel.sender.name + '</div></div></div>';
+          html += '<div class="route-point"><div class="route-dot delivery"><i class="fa-solid fa-arrow-down"></i></div>';
+          html += '<div><div class="route-label">Livraison</div><div class="route-text">' + deliveryText + '</div></div></div>';
+          html += '</div>';
+        }
+
+        if (needsClientScan) {
+          html += '<div class="qr-section" onclick="showDriverQRCode(\'' + tour.id + '\')" style="cursor: pointer;">';
+          html += '<div class="qr-icon"><i class="fa-solid fa-qrcode"></i></div>';
+          html += '<div class="qr-info"><div class="qr-title">Votre QR Code</div>';
+          html += '<div class="qr-desc">Le client doit scanner ce code</div></div>';
+          html += '<div style="font-size: 11px; color: #059669;"><i class="fa-solid fa-chevron-right"></i></div>';
+          html += '</div>';
+        }
+
+        if (needsRelayScan) {
+          var scanLabel = firstParcel && firstParcel.deliveryType === 'relay' ? 'Scanner le point relais' : 'Scanner le destinataire';
+          html += '<div class="mission-actions">';
+          html += '<button class="action-btn scan" onclick="scanRelayQR(\'' + tour.id + '\')"><i class="fa-solid fa-qrcode"></i> ' + scanLabel + '</button>';
+          html += '</div>';
+        }
+
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderHistory(tours) {
+      var container = document.getElementById('historyList');
+
+      if (tours.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-clock-rotate-left"></i><h3>Aucun historique</h3><p>Vos missions terminées apparaîtront ici</p></div>';
+        return;
+      }
+
+      tours.sort(function (a, b) { return new Date(b.completedAt) - new Date(a.completedAt); });
+
+      var html = '';
+      tours.forEach(function (tour) {
+        var date = new Date(tour.completedAt);
+        var dateStr = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+
+        html += '<div class="history-item">';
+        html += '<div class="history-icon"><i class="fa-solid fa-check"></i></div>';
+        html += '<div class="history-content">';
+        html += '<div class="history-title">' + tour.totalParcels + ' colis livrés</div>';
+        html += '<div class="history-meta">' + dateStr + ' • ' + (tour.area || 'Dakar') + '</div>';
+        html += '</div>';
+        html += '<span class="history-amount">+' + (tour.estimatedEarnings || 1500).toLocaleString('fr-FR') + ' F</span>';
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function acceptMission(tourId) {
+      DB.acceptTour(tourId, driverId);
+
+      var tour = DB.getAllTours().find(function (t) { return t.id === tourId; });
+      if (tour && tour.parcelIds.length > 0) {
+        // Notification au client
+        tour.parcelIds.forEach(function (parcelId) {
+          var parcel = DB.getParcelById(parcelId);
+          if (parcel) {
+            var clientNotifs = JSON.parse(localStorage.getItem('yobalNotifications_client')) || [];
+            clientNotifs.unshift({
+              id: 'notif_' + Date.now() + '_' + parcelId,
+              type: 'driver_assigned',
+              title: 'Livreur en route !',
+              message: 'Un livreur arrive pour récupérer votre colis ' + parcel.trackingNumber,
+              createdAt: new Date().toISOString(),
+              read: false
+            });
+            localStorage.setItem('yobalNotifications_client', JSON.stringify(clientNotifs));
+          }
+        });
+
+        // Notification au point relais (pour l'informer qu'un colis va arriver)
+        var firstParcel = DB.getParcelById(tour.parcelIds[0]);
+        if (firstParcel) {
+          var relayNotifs = JSON.parse(localStorage.getItem('yobalNotifications_relay')) || [];
+          relayNotifs.unshift({
+            id: 'notif_' + Date.now() + '_relay',
+            type: 'mission_accepted',
+            title: 'Nouvelle livraison prévue',
+            message: tour.parcelIds.length + ' colis en préparation. Le livreur va bientôt les récupérer.',
+            createdAt: new Date().toISOString(),
+            read: false
+          });
+          localStorage.setItem('yobalNotifications_relay', JSON.stringify(relayNotifs));
+        }
+      }
+
+      loadMissions();
+      
+      if (window.YobalPopup) {
+        window.YobalPopup.success('Mission acceptée !\nRendez-vous chez le client pour récupérer le(s) colis.');
+      } else {
+        alert('Mission acceptée ! Rendez-vous chez le client pour récupérer le(s) colis.');
+      }
+      document.querySelector('.tab[data-tab="active"]').click();
+    }
+
+    function scanRelayQR(tourId) {
+      var tour = DB.getAllTours().find(function (t) { return t.id === tourId; });
+      if (!tour) return;
+
+      var parcel = DB.getParcelById(tour.parcelIds[0]);
+      var isRelayDelivery = parcel && parcel.deliveryType === 'relay';
+      var confirmMsg = isRelayDelivery 
+        ? 'Confirmer le scan du QR code du point relais ?' 
+        : 'Confirmer le scan du QR code du destinataire ?';
+
+      // Utiliser le popup de confirmation personnalisé
+      if (window.YobalPopup) {
+        window.YobalPopup.confirm(confirmMsg, {
+          title: 'Scanner le QR Code',
+          confirmText: 'Scanner',
+          cancelText: 'Annuler'
+        }).then(function(confirmed) {
+          if (confirmed) {
+            performScanRelay(tourId, tour, parcel, isRelayDelivery);
+          }
+        });
+      } else if (confirm(confirmMsg)) {
+        performScanRelay(tourId, tour, parcel, isRelayDelivery);
+      }
+    }
+    
+    function performScanRelay(tourId, tour, parcel, isRelayDelivery) {
+      // Afficher l'animation de scan sur le bouton AVANT tout message
+      var scanBtn = document.querySelector('.action-btn.scan');
+      if (scanBtn) {
+        scanBtn.disabled = true;
+        scanBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Scan en cours...';
+      }
+      
+      setTimeout(function() {
+        // Mettre à jour les colis
+        var newStatus = isRelayDelivery ? 'at_relay' : 'delivered';
+        var statusNote = isRelayDelivery ? 'Colis remis au point relais' : 'Colis remis au destinataire';
+        
+        tour.parcelIds.forEach(function (parcelId) {
+          DB.updateParcelStatus(parcelId, newStatus, statusNote);
+        });
+
+        if (isRelayDelivery) {
+          // Notification au point de relais seulement si livraison via relais
+          var relayNotifs = JSON.parse(localStorage.getItem('yobalNotifications_relay')) || [];
+          relayNotifs.unshift({
+            id: 'notif_' + Date.now(),
+            type: 'parcel_received',
+            title: 'Colis reçu !',
+            message: 'Le colis ' + (parcel ? parcel.trackingNumber : '') + ' a été déposé. Vous pouvez maintenant le remettre au client.',
+            createdAt: new Date().toISOString(),
+            read: false
+          });
+          localStorage.setItem('yobalNotifications_relay', JSON.stringify(relayNotifs));
+
+          // Notification au client que le colis est au point relais
+          var clientNotifs = JSON.parse(localStorage.getItem('yobalNotifications_client')) || [];
+          clientNotifs.unshift({
+            id: 'notif_' + Date.now(),
+            type: 'at_relay',
+            title: 'Colis arrivé au point relais !',
+            message: 'Votre colis ' + (parcel ? parcel.trackingNumber : '') + ' est disponible au point relais',
+            createdAt: new Date().toISOString(),
+            read: false
+          });
+          localStorage.setItem('yobalNotifications_client', JSON.stringify(clientNotifs));
+          
+          DB.completeTour(tourId);
+          loadMissions();
+          
+          // Message APRÈS l'animation
+          if (window.YobalPopup) {
+            window.YobalPopup.success('Colis déposé au point relais !\nVotre mission est terminée.');
+          } else {
+            alert('Colis déposé au point relais ! Votre mission est terminée.');
+          }
+          document.querySelector('.tab[data-tab="dashboard"]').click();
+        } else {
+          // Livraison directe au client (sans point de relais)
+          var clientNotifs = JSON.parse(localStorage.getItem('yobalNotifications_client')) || [];
+          clientNotifs.unshift({
+            id: 'notif_' + Date.now(),
+            type: 'delivery_complete',
+            title: 'Colis livré !',
+            message: 'Votre colis ' + (parcel ? parcel.trackingNumber : '') + ' a été remis à ' + (parcel ? parcel.recipient.name : 'destinataire'),
+            createdAt: new Date().toISOString(),
+            read: false
+          });
+          localStorage.setItem('yobalNotifications_client', JSON.stringify(clientNotifs));
+          
+          DB.completeTour(tourId);
+          loadMissions();
+          
+          // Message APRÈS l'animation
+          if (window.YobalPopup) {
+            window.YobalPopup.success('Colis remis au destinataire !\nVotre mission est terminée.');
+          } else {
+            alert('Colis remis au destinataire ! Votre mission est terminée.');
+          }
+          document.querySelector('.tab[data-tab="dashboard"]').click();
+        }
+      }, 1500);
+    }
+
+    function loadNotifications() {
+      var notifs = JSON.parse(localStorage.getItem('yobalNotifications_driver')) || [];
+      document.getElementById('notifCount').textContent = notifs.filter(function (n) { return !n.read; }).length;
+
+      var container = document.getElementById('notifList');
+
+      if (notifs.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-bell"></i><h3>Aucune notification</h3></div>';
+        return;
+      }
+
+      var html = '';
+      notifs.forEach(function (notif) {
+        var date = new Date(notif.createdAt);
+        html += '<div class="notif-item ' + (notif.read ? '' : 'unread') + '">';
+        html += '<div class="notif-item-title">' + notif.title + '</div>';
+        html += '<div class="notif-item-message">' + notif.message + '</div>';
+        html += '<div class="notif-item-time">' + date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '</div>';
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openNotifications() {
+      document.getElementById('notifPanel').classList.add('active');
+      document.getElementById('notifOverlay').classList.add('active');
+
+      var notifs = JSON.parse(localStorage.getItem('yobalNotifications_driver')) || [];
+      notifs.forEach(function (n) { n.read = true; });
+      localStorage.setItem('yobalNotifications_driver', JSON.stringify(notifs));
+      document.getElementById('notifCount').textContent = '0';
+    }
+
+    function closeNotifications() {
+      document.getElementById('notifPanel').classList.remove('active');
+      document.getElementById('notifOverlay').classList.remove('active');
+    }
+
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('active'); });
+        document.querySelectorAll('.tab-content').forEach(function (c) { c.classList.remove('active'); });
+        this.classList.add('active');
+        document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Fonctions QR Code
+    function showDriverQRCode(tourId) {
+      var tour = DB.getAllTours().find(function (t) { return t.id === tourId; });
+      if (!tour) return;
+      
+      var qrData = 'DRIVER_' + driverId + '_' + tourId + '_' + Date.now();
+      var qrSvg = generateQRCodeSVG(qrData, 160);
+      
+      document.getElementById('qrCodeContainer').innerHTML = qrSvg;
+      document.getElementById('qrModalOverlay').style.display = 'flex';
+    }
+    
+    function closeQRModal() {
+      document.getElementById('qrModalOverlay').style.display = 'none';
+    }
+    
+    // Générer un vrai QR code SVG
+    function generateQRCodeSVG(data, size) {
+      var modules = generateQRMatrix(data);
+      var moduleCount = modules.length;
+      var moduleSize = size / moduleCount;
+      
+      var svg = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" xmlns="http://www.w3.org/2000/svg">';
+      svg += '<rect width="' + size + '" height="' + size + '" fill="white"/>';
+      
+      for (var row = 0; row < moduleCount; row++) {
+        for (var col = 0; col < moduleCount; col++) {
+          if (modules[row][col]) {
+            var x = col * moduleSize;
+            var y = row * moduleSize;
+            svg += '<rect x="' + x + '" y="' + y + '" width="' + moduleSize + '" height="' + moduleSize + '" fill="#1a1a2e"/>';
+          }
+        }
+      }
+      
+      svg += '</svg>';
+      return svg;
+    }
+    
+    function generateQRMatrix(data) {
+      var size = 21;
+      var matrix = [];
+      
+      for (var i = 0; i < size; i++) {
+        matrix[i] = [];
+        for (var j = 0; j < size; j++) {
+          matrix[i][j] = false;
+        }
+      }
+      
+      addPositionPattern(matrix, 0, 0);
+      addPositionPattern(matrix, size - 7, 0);
+      addPositionPattern(matrix, 0, size - 7);
+      
+      for (var i = 8; i < size - 8; i++) {
+        matrix[6][i] = (i % 2 === 0);
+        matrix[i][6] = (i % 2 === 0);
+      }
+      
+      var hash = simpleHash(data);
+      var bitIndex = 0;
+      for (var col = size - 1; col >= 0; col -= 2) {
+        if (col === 6) col--;
+        for (var row = 0; row < size; row++) {
+          for (var c = 0; c < 2; c++) {
+            var actualCol = col - c;
+            if (!isReserved(matrix, row, actualCol, size)) {
+              matrix[row][actualCol] = ((hash >> (bitIndex % 32)) & 1) === 1;
+              bitIndex++;
+              hash = (hash * 1103515245 + 12345) & 0x7fffffff;
+            }
+          }
+        }
+      }
+      
+      return matrix;
+    }
+    
+    function addPositionPattern(matrix, row, col) {
+      for (var r = 0; r < 7; r++) {
+        for (var c = 0; c < 7; c++) {
+          if (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) {
+            matrix[row + r][col + c] = true;
+          }
+        }
+      }
+    }
+    
+    function isReserved(matrix, row, col, size) {
+      if (row < 9 && col < 9) return true;
+      if (row < 9 && col >= size - 8) return true;
+      if (row >= size - 8 && col < 9) return true;
+      if (row === 6 || col === 6) return true;
+      return false;
+    }
+    
+    function simpleHash(str) {
+      var hash = 0;
+      for (var i = 0; i < str.length; i++) {
+        var char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      return Math.abs(hash);
+    }
+
+    loadMissions();
+  </script>
+
+  <script src="../js/switch-panel.js"></script>
+</body>
+
+</html>

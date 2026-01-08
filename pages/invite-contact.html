@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inviter un contact - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container { background: #F5F7FA; }
+    .main-content { padding: 0; }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .content-area {
+      padding: var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .invite-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, #E0E5EB 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: var(--font-weight-bold);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .invite-name {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .invite-phone {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .invite-message {
+      background: white;
+      padding: var(--spacing-lg);
+      border-radius: var(--border-radius);
+      margin-bottom: var(--spacing-xl);
+      width: 100%;
+    }
+
+    .invite-message p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .invite-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .invite-options {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .invite-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-lg);
+      border-radius: var(--border-radius);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      border: none;
+      width: 100%;
+    }
+
+    .invite-btn-whatsapp {
+      background: #25D366;
+      color: white;
+    }
+    .invite-btn-whatsapp:hover {
+      background: #1DA851;
+    }
+    .invite-btn-whatsapp i {
+      font-size: var(--font-size-xl);
+    }
+
+    .invite-btn-sms {
+      background: var(--color-primary);
+      color: white;
+    }
+    .invite-btn-sms:hover {
+      background: var(--color-primary-dark);
+    }
+
+    /* Confirmation overlay */
+    .confirm-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: var(--spacing-lg);
+    }
+    .confirm-overlay.active { display: flex; }
+    
+    .confirm-modal {
+      background: white;
+      border-radius: var(--border-radius-large);
+      padding: var(--spacing-xl);
+      max-width: 320px;
+      text-align: center;
+    }
+    .confirm-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-lg);
+      color: white;
+      font-size: 36px;
+    }
+    .confirm-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-sm);
+    }
+    .confirm-text {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='send-package.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Inviter un contact</h1>
+    </header>
+
+    <main class="content-area">
+      <div class="invite-avatar" id="inviteAvatar">A</div>
+      <div class="invite-name" id="inviteName">Aissatou Ba</div>
+      <div class="invite-phone" id="invitePhone">+221 76 456 78 90</div>
+
+      <div class="invite-message">
+        <p><strong id="contactFirstName">Aissatou</strong> n'est pas encore sur Yobal.</p>
+        <p>Invitez-le à rejoindre l'application pour lui envoyer des colis facilement !</p>
+      </div>
+
+      <h3 class="invite-title">Choisissez comment inviter</h3>
+
+      <div class="invite-options">
+        <button class="invite-btn invite-btn-whatsapp" onclick="sendInvite('whatsapp')">
+          <i class="fa-brands fa-whatsapp"></i>
+          Inviter via WhatsApp
+        </button>
+        <button class="invite-btn invite-btn-sms" onclick="sendInvite('sms')">
+          <i class="fa-solid fa-comment-sms"></i>
+          Inviter par SMS
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-modal">
+      <div class="confirm-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div class="confirm-title">Invitation envoyée !</div>
+      <p class="confirm-text">Votre invitation a été envoyée avec succès. Vous serez notifié quand <span id="confirmName">Aissatou</span> rejoindra Yobal.</p>
+      <button class="btn btn-primary" onclick="window.location.href='send-package.html'">Retour aux contacts</button>
+    </div>
+  </div>
+
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    var contact = JSON.parse(localStorage.getItem('inviteContact'));
+    
+    if (contact) {
+      var initial = contact.name.charAt(0).toUpperCase();
+      var firstName = contact.name.split(' ')[0];
+      
+      document.getElementById('inviteAvatar').textContent = initial;
+      document.getElementById('inviteName').textContent = contact.name;
+      document.getElementById('invitePhone').textContent = contact.phone;
+      document.getElementById('contactFirstName').textContent = firstName;
+      document.getElementById('confirmName').textContent = firstName;
+    }
+
+    function sendInvite(method) {
+      var message = "Salut ! Je t'invite à rejoindre Yobal pour envoyer et recevoir des colis facilement. Télécharge l'app ici : https://yobal.sn/app";
+      
+      if (method === 'whatsapp') {
+        // Simuler l'ouverture de WhatsApp
+        var phone = contact.phone.replace(/\s/g, '').replace('+', '');
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(message), '_blank');
+      } else {
+        // Simuler l'ouverture de SMS
+        window.open('sms:' + contact.phone + '?body=' + encodeURIComponent(message), '_blank');
+      }
+      
+      // Afficher la confirmation après un délai
+      setTimeout(function() {
+        document.getElementById('confirmOverlay').classList.add('active');
+      }, 500);
+    }
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>
+

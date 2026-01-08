@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    ::-webkit-scrollbar { display: none; }
+    * { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F5F7FA;
+      min-height: 100vh;
+    }
+    
+    .mobile-container { 
+      background: #F5F7FA; 
+      min-height: 100vh;
+      max-width: var(--container-width, 375px);
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    }
+    
+    .page-header {
+      background: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #F5F7FA;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #1a1a2e;
+    }
+    
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      flex: 1;
+    }
+    
+    .content-area {
+      padding: 16px;
+      padding-bottom: 100px;
+    }
+    
+    .settings-section {
+      margin-bottom: 24px;
+    }
+    
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+    
+    .settings-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    
+    .settings-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-bottom: 1px solid #F1F5F9;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .settings-item:last-child {
+      border-bottom: none;
+    }
+    
+    .settings-item:hover {
+      background: #F8FAFC;
+    }
+    
+    .settings-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    
+    .settings-icon.blue { background: #DBEAFE; color: #2563EB; }
+    .settings-icon.green { background: #D1FAE5; color: #059669; }
+    .settings-icon.orange { background: #FEF3C7; color: #D97706; }
+    .settings-icon.red { background: #FEE2E2; color: #DC2626; }
+    .settings-icon.purple { background: #EDE9FE; color: #7C3AED; }
+    
+    .settings-info {
+      flex: 1;
+    }
+    
+    .settings-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a2e;
+    }
+    
+    .settings-desc {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 2px;
+    }
+    
+    .settings-arrow {
+      color: #94A3B8;
+      font-size: 14px;
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .modal-overlay.active { display: flex; }
+    
+    .modal-content {
+      background: white;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 340px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .modal-header {
+      padding: 16px;
+      border-bottom: 1px solid #E5E7EB;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal-body {
+      padding: 16px;
+    }
+    
+    .form-group {
+      margin-bottom: 16px;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    .form-input:focus {
+      border-color: #00A859;
+    }
+    
+    .modal-actions {
+      padding: 16px;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn {
+      flex: 1;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    
+    .btn-primary {
+      background: #00A859;
+      color: white;
+    }
+    
+    .btn-secondary {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+    
+    .user-profile-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    
+    .user-avatar-large {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00A859 0%, #00C96A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: white;
+    }
+    
+    .user-details h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+    
+    .user-details p {
+      font-size: 13px;
+      color: #64748B;
+    }
+    
+    .version-info {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    
+    /* Réclamation Modal Styles */
+    .reclamation-step {
+      display: none;
+    }
+    
+    .reclamation-step.active {
+      display: block;
+    }
+    
+    .parcel-select-item {
+      background: #F8FAFC;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .parcel-select-item:hover {
+      border-color: #00A859;
+      background: #F0FDF4;
+    }
+    
+    .parcel-select-item.selected {
+      border-color: #00A859;
+      background: #F0FDF4;
+    }
+    
+    .parcel-select-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    
+    .parcel-select-tracking {
+      font-family: monospace;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+    
+    .parcel-select-status {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    
+    .parcel-select-status.delivered { background: #D1FAE5; color: #059669; }
+    .parcel-select-status.in_transit { background: #DBEAFE; color: #2563EB; }
+    .parcel-select-status.at_relay { background: #EDE9FE; color: #7C3AED; }
+    .parcel-select-status.awaiting_pickup { background: #FEF3C7; color: #D97706; }
+    .parcel-select-status.created { background: #F1F5F9; color: #64748B; }
+    
+    .parcel-select-info {
+      font-size: 12px;
+      color: #64748B;
+    }
+    
+    .motif-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      background: #F8FAFC;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 14px;
+      color: #1a1a2e;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.2s;
+    }
+    
+    .motif-btn:hover {
+      border-color: #00A859;
+      background: #F0FDF4;
+    }
+    
+    .motif-btn.selected {
+      border-color: #00A859;
+      background: #F0FDF4;
+    }
+    
+    .motif-btn i {
+      margin-right: 10px;
+      color: #64748B;
+    }
+    
+    .motif-btn.selected i {
+      color: #00A859;
+    }
+    
+    .custom-message-area {
+      margin-top: 16px;
+    }
+    
+    .custom-message-area textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      font-size: 14px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    
+    .custom-message-area textarea:focus {
+      outline: none;
+      border-color: #00A859;
+    }
+    
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 16px;
+    }
+    
+    .empty-parcels {
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748B;
+    }
+    
+    .empty-parcels i {
+      font-size: 40px;
+      opacity: 0.3;
+      margin-bottom: 12px;
+    }
+    
+    .success-animation {
+      text-align: center;
+      padding: 30px;
+    }
+    
+    .success-animation i {
+      font-size: 64px;
+      color: #00A859;
+      margin-bottom: 16px;
+    }
+    
+    .success-animation h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+    
+    .success-animation p {
+      font-size: 14px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <div class="page-header">
+      <button class="back-btn" onclick="window.location.href='home.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Paramètres</h1>
+    </div>
+    
+    <main class="content-area">
+      <!-- Profil utilisateur -->
+      <div class="user-profile-card">
+        <div class="user-avatar-large" id="userAvatar">A</div>
+        <div class="user-details">
+          <h2 id="userName">Amadou Diallo</h2>
+          <p id="userEmail">amadou@yobal.sn</p>
+        </div>
+      </div>
+      
+      <!-- Compte -->
+      <div class="settings-section">
+        <div class="section-title">Compte</div>
+        <div class="settings-card">
+          <div class="settings-item" onclick="openEditProfile()">
+            <div class="settings-icon blue">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="settings-info">
+              <div class="settings-label">Modifier mon profil</div>
+              <div class="settings-desc">Nom, prénom, téléphone</div>
+            </div>
+            <i class="fa-solid fa-chevron-right settings-arrow"></i>
+          </div>
+          <div class="settings-item" onclick="openChangePassword()">
+            <div class="settings-icon green">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <div class="settings-info">
+              <div class="settings-label">Changer le mot de passe</div>
+              <div class="settings-desc">Modifier votre mot de passe</div>
+            </div>
+            <i class="fa-solid fa-chevron-right settings-arrow"></i>
+          </div>
+          <div class="settings-item" onclick="showNotImplemented()">
+            <div class="settings-icon orange">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="settings-info">
+              <div class="settings-label">Mes adresses</div>
+              <div class="settings-desc">Gérer mes adresses de livraison</div>
+            </div>
+            <i class="fa-solid fa-chevron-right settings-arrow"></i>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Préférences -->
+      <div class="settings-section">
+        <div class="section-title">Préférences</div>
+        <div class="settings-card">
+          <div class="settings-item" onclick="toggleNotifications()">
+            <div class="settings-icon purple">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <div class="settings-info">
+              <div class="settings-label">Notifications</div>
+              <div class="settings-desc" id="notifStatus">Activées</div>
+            </div>
+            <i class="fa-solid fa-chevron-right settings-arrow"></i>
+          </div>
+          <div class="settings-item" onclick="showLanguage()">
+            <div class="settings-icon blue">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <div class="settings-info">
+              <div class="settings-label">Langue</div>
+              <div class="settings-desc">Français</div>
+            </div>
+            <i class="fa-solid fa-chevron-right settings-arrow"></i>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Aide et support -->
+      <div class="settings-section">
+        <div class="section-title">Aide et support</div>
+        <div class="settings-card">
+          <div class="settings-item" onclick="showHelp()">
+            <div class="settings-icon green">
+              <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <div class="settings-info">
+              <div class="settings-label">Centre d'aide</div>
+              <div class="settings-desc">FAQ et tutoriels</div>
+            </div>
+            <i class="fa-solid fa-chevron-right settings-arrow"></i>
+          </div>
+          <div class="settings-item" onclick="contactSupport()">
+            <div class="settings-icon orange">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <div class="settings-info">
+              <div class="settings-label">Contacter le support</div>
+              <div class="settings-desc">Besoin d'aide ?</div>
+            </div>
+            <i class="fa-solid fa-chevron-right settings-arrow"></i>
+          </div>
+          <div class="settings-item" onclick="openReclamation()">
+            <div class="settings-icon red">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="settings-info">
+              <div class="settings-label">Faire une réclamation</div>
+              <div class="settings-desc">Signaler un problème avec un colis</div>
+            </div>
+            <i class="fa-solid fa-chevron-right settings-arrow"></i>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Déconnexion -->
+      <div class="settings-section">
+        <div class="settings-card">
+          <div class="settings-item" onclick="logout()" style="justify-content: center;">
+            <div class="settings-icon red">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+            <div class="settings-info">
+              <div class="settings-label" style="color: #DC2626;">Se déconnecter</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="version-info">
+        Yobal v1.0 - Prototype
+      </div>
+    </main>
+  </div>
+  
+  <!-- Modal Modifier profil -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title">Modifier mon profil</span>
+        <button class="modal-close" onclick="closeModal('editProfileModal')">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Prénom</label>
+          <input type="text" class="form-input" id="editFirstName" placeholder="Votre prénom">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nom</label>
+          <input type="text" class="form-input" id="editLastName" placeholder="Votre nom">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Téléphone</label>
+          <input type="tel" class="form-input" id="editPhone" placeholder="+221 XX XXX XX XX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="editEmail" placeholder="votre@email.com">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('editProfileModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="saveProfile()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Changer mot de passe -->
+  <div class="modal-overlay" id="changePasswordModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title">Changer le mot de passe</span>
+        <button class="modal-close" onclick="closeModal('changePasswordModal')">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Mot de passe actuel</label>
+          <input type="password" class="form-input" id="currentPassword" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nouveau mot de passe</label>
+          <input type="password" class="form-input" id="newPassword" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirmer le nouveau mot de passe</label>
+          <input type="password" class="form-input" id="confirmPassword" placeholder="••••••••">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('changePasswordModal')">Annuler</button>
+        <button class="btn btn-primary" onclick="savePassword()">Modifier</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Réclamation -->
+  <div class="modal-overlay" id="reclamationModal">
+    <div class="modal-content" style="max-height: 85vh;">
+      <div class="modal-header">
+        <span class="modal-title" id="reclamationTitle">Faire une réclamation</span>
+        <button class="modal-close" onclick="closeModal('reclamationModal')">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body" style="max-height: 60vh; overflow-y: auto;">
+        <!-- Étape 1: Sélection du colis -->
+        <div class="reclamation-step active" id="reclamationStep1">
+          <p class="step-title">1. Sélectionnez le colis concerné</p>
+          <div id="parcelSelectList"></div>
+        </div>
+        
+        <!-- Étape 2: Motif de la réclamation -->
+        <div class="reclamation-step" id="reclamationStep2">
+          <p class="step-title">2. Quel est le problème ?</p>
+          
+          <button type="button" class="motif-btn" data-motif="non_recu" onclick="selectMotif(this)">
+            <i class="fa-solid fa-box-open"></i> Colis non reçu
+          </button>
+          <button type="button" class="motif-btn" data-motif="endommage" onclick="selectMotif(this)">
+            <i class="fa-solid fa-box-tissue"></i> Colis endommagé
+          </button>
+          <button type="button" class="motif-btn" data-motif="manque" onclick="selectMotif(this)">
+            <i class="fa-solid fa-box"></i> Contenu manquant
+          </button>
+          <button type="button" class="motif-btn" data-motif="retard" onclick="selectMotif(this)">
+            <i class="fa-solid fa-clock"></i> Retard important de livraison
+          </button>
+          <button type="button" class="motif-btn" data-motif="mauvais_destinataire" onclick="selectMotif(this)">
+            <i class="fa-solid fa-user-xmark"></i> Livré à la mauvaise personne
+          </button>
+          <button type="button" class="motif-btn" data-motif="autre" onclick="selectMotif(this)">
+            <i class="fa-solid fa-comment-dots"></i> Autre problème
+          </button>
+          
+          <div class="custom-message-area">
+            <label class="form-label">Décrivez votre problème (optionnel)</label>
+            <textarea id="reclamationMessage" placeholder="Ajoutez des détails sur votre réclamation..."></textarea>
+          </div>
+        </div>
+        
+        <!-- Étape 3: Confirmation -->
+        <div class="reclamation-step" id="reclamationStep3">
+          <div class="success-animation">
+            <i class="fa-solid fa-check-circle"></i>
+            <h3>Réclamation envoyée !</h3>
+            <p>Votre réclamation a été transmise à notre équipe. Nous vous contacterons dans les plus brefs délais.</p>
+            <p style="margin-top: 12px; font-weight: 600; color: #00A859;" id="reclamationRef"></p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions" id="reclamationActions">
+        <button class="btn btn-secondary" id="reclamationBackBtn" onclick="reclamationBack()" style="display: none;">Retour</button>
+        <button class="btn btn-primary" id="reclamationNextBtn" onclick="reclamationNext()" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script src="../js/yobal-database.js"></script>
+  <script>
+    var currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('userAvatar').textContent = (currentUser.firstName || 'U').charAt(0).toUpperCase();
+      document.getElementById('userName').textContent = (currentUser.firstName || '') + ' ' + (currentUser.lastName || '');
+      document.getElementById('userEmail').textContent = currentUser.email || currentUser.phone || '';
+    }
+    
+    function openEditProfile() {
+      document.getElementById('editFirstName').value = currentUser.firstName || '';
+      document.getElementById('editLastName').value = currentUser.lastName || '';
+      document.getElementById('editPhone').value = currentUser.phone || '';
+      document.getElementById('editEmail').value = currentUser.email || '';
+      document.getElementById('editProfileModal').classList.add('active');
+    }
+    
+    function openChangePassword() {
+      document.getElementById('currentPassword').value = '';
+      document.getElementById('newPassword').value = '';
+      document.getElementById('confirmPassword').value = '';
+      document.getElementById('changePasswordModal').classList.add('active');
+    }
+    
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+    
+    function saveProfile() {
+      var firstName = document.getElementById('editFirstName').value.trim();
+      var lastName = document.getElementById('editLastName').value.trim();
+      var phone = document.getElementById('editPhone').value.trim();
+      var email = document.getElementById('editEmail').value.trim();
+      
+      if (!firstName) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez entrer votre prénom');
+        } else {
+          alert('Veuillez entrer votre prénom');
+        }
+        return;
+      }
+      
+      currentUser.firstName = firstName;
+      currentUser.lastName = lastName;
+      currentUser.phone = phone;
+      currentUser.email = email;
+      
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+      
+      document.getElementById('userAvatar').textContent = firstName.charAt(0).toUpperCase();
+      document.getElementById('userName').textContent = firstName + ' ' + lastName;
+      document.getElementById('userEmail').textContent = email || phone;
+      
+      closeModal('editProfileModal');
+      if (window.YobalPopup) {
+        window.YobalPopup.success('Profil mis à jour avec succès !');
+      } else {
+        alert('Profil mis à jour avec succès !');
+      }
+    }
+    
+    function savePassword() {
+      var currentPwd = document.getElementById('currentPassword').value;
+      var newPwd = document.getElementById('newPassword').value;
+      var confirmPwd = document.getElementById('confirmPassword').value;
+      
+      if (!currentPwd || !newPwd || !confirmPwd) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez remplir tous les champs');
+        } else {
+          alert('Veuillez remplir tous les champs');
+        }
+        return;
+      }
+      
+      if (newPwd !== confirmPwd) {
+        if (window.YobalPopup) {
+          window.YobalPopup.error('Les mots de passe ne correspondent pas');
+        } else {
+          alert('Les mots de passe ne correspondent pas');
+        }
+        return;
+      }
+      
+      if (newPwd.length < 6) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Le mot de passe doit contenir au moins 6 caractères');
+        } else {
+          alert('Le mot de passe doit contenir au moins 6 caractères');
+        }
+        return;
+      }
+      
+      // Simuler la modification (en vrai, on vérifierait le mot de passe actuel)
+      currentUser.password = newPwd;
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+      
+      closeModal('changePasswordModal');
+      if (window.YobalPopup) {
+        window.YobalPopup.success('Mot de passe modifié avec succès !');
+      } else {
+        alert('Mot de passe modifié avec succès !');
+      }
+    }
+    
+    function toggleNotifications() {
+      var status = document.getElementById('notifStatus');
+      if (status.textContent === 'Activées') {
+        status.textContent = 'Désactivées';
+        localStorage.setItem('notificationsEnabled', 'false');
+      } else {
+        status.textContent = 'Activées';
+        localStorage.setItem('notificationsEnabled', 'true');
+      }
+    }
+    
+    function showLanguage() {
+      if (window.YobalPopup) {
+        window.YobalPopup.info('Actuellement, seul le français est disponible.\n\nD\'autres langues seront ajoutées prochainement (Wolof, Anglais).', 'Langue');
+      } else {
+        alert('Langue\n\nActuellement, seul le français est disponible.\n\nD\'autres langues seront ajoutées prochainement (Wolof, Anglais).');
+      }
+    }
+    
+    function showHelp() {
+      if (window.YobalPopup) {
+        window.YobalPopup.info('Comment envoyer un colis ?\n\n1. Cliquez sur "Envoyer un colis"\n2. Sélectionnez le destinataire\n3. Ajoutez les articles\n4. Choisissez le mode de livraison\n5. Confirmez l\'envoi\n\nPour plus d\'aide, contactez notre support.', 'Centre d\'aide');
+      } else {
+        alert('Centre d\'aide\n\nComment envoyer un colis ?\n1. Cliquez sur "Envoyer un colis"\n2. Sélectionnez le destinataire\n3. Ajoutez les articles\n4. Choisissez le mode de livraison\n5. Confirmez l\'envoi\n\nPour plus d\'aide, contactez notre support.');
+      }
+    }
+    
+    function contactSupport() {
+      if (window.YobalPopup) {
+        window.YobalPopup.info('Email: support@yobal.sn\nTéléphone: +221 33 XXX XX XX\nWhatsApp: +221 77 XXX XX XX\n\nNos équipes sont disponibles du lundi au vendredi de 8h à 18h.', 'Support Yobal');
+      } else {
+        alert('Support Yobal\n\nEmail: support@yobal.sn\nTéléphone: +221 33 XXX XX XX\nWhatsApp: +221 77 XXX XX XX\n\nNos équipes sont disponibles du lundi au vendredi de 8h à 18h.');
+      }
+    }
+    
+    function showNotImplemented() {
+      if (window.YobalPopup) {
+        window.YobalPopup.info('Cette fonctionnalité n\'est pas encore implémentée.', 'Bientôt disponible');
+      }
+    }
+    
+    function logout() {
+      if (window.YobalPopup) {
+        window.YobalPopup.confirm('Êtes-vous sûr de vouloir vous déconnecter ?', {
+          title: 'Déconnexion',
+          confirmText: 'Se déconnecter',
+          cancelText: 'Annuler'
+        }).then(function(confirmed) {
+          if (confirmed) {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('profileCompleted');
+            localStorage.removeItem('userAddresses');
+            localStorage.removeItem('contactsSynced');
+            localStorage.removeItem('activeProfile');
+            window.location.href = 'login.html';
+          }
+        });
+      } else if (confirm('Êtes-vous sûr de vouloir vous déconnecter ?')) {
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('profileCompleted');
+        localStorage.removeItem('userAddresses');
+        localStorage.removeItem('contactsSynced');
+        localStorage.removeItem('activeProfile');
+        window.location.href = 'login.html';
+      }
+    }
+    
+    // Charger le statut des notifications
+    var notifEnabled = localStorage.getItem('notificationsEnabled');
+    if (notifEnabled === 'false') {
+      document.getElementById('notifStatus').textContent = 'Désactivées';
+    }
+    
+    // ===== RÉCLAMATION =====
+    var DB = window.YobalDB;
+    DB.init();
+    
+    var reclamationData = {
+      step: 1,
+      selectedParcel: null,
+      selectedMotif: null,
+      message: ''
+    };
+    
+    var motifLabels = {
+      'non_recu': 'Colis non reçu',
+      'endommage': 'Colis endommagé',
+      'manque': 'Contenu manquant',
+      'retard': 'Retard important de livraison',
+      'mauvais_destinataire': 'Livré à la mauvaise personne',
+      'autre': 'Autre problème'
+    };
+    
+    function openReclamation() {
+      reclamationData = {
+        step: 1,
+        selectedParcel: null,
+        selectedMotif: null,
+        message: ''
+      };
+      
+      loadParcelList();
+      showReclamationStep(1);
+      document.getElementById('reclamationModal').classList.add('active');
+    }
+    
+    function loadParcelList() {
+      var parcels = DB.getClientParcels();
+      var container = document.getElementById('parcelSelectList');
+      
+      if (!parcels || parcels.length === 0) {
+        container.innerHTML = '<div class="empty-parcels">' +
+          '<i class="fa-solid fa-box-open"></i>' +
+          '<p>Vous n\'avez aucun colis dans votre historique</p>' +
+        '</div>';
+        return;
+      }
+      
+      // Trier par date (plus récent en premier)
+      parcels.sort(function(a, b) {
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+      
+      var html = '';
+      parcels.forEach(function(parcel) {
+        var statusLabel = DB.STATUS_LABELS[parcel.status] || parcel.status;
+        var date = new Date(parcel.createdAt);
+        var dateStr = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+        
+        html += '<div class="parcel-select-item" data-parcel-id="' + parcel.id + '" onclick="selectParcel(this, \'' + parcel.id + '\')">';
+        html += '<div class="parcel-select-header">';
+        html += '<span class="parcel-select-tracking">' + parcel.trackingNumber + '</span>';
+        html += '<span class="parcel-select-status ' + parcel.status + '">' + statusLabel + '</span>';
+        html += '</div>';
+        html += '<div class="parcel-select-info">Destinataire: ' + parcel.recipient.name + ' • ' + dateStr + '</div>';
+        html += '</div>';
+      });
+      
+      container.innerHTML = html;
+    }
+    
+    function selectParcel(element, parcelId) {
+      // Désélectionner tous
+      document.querySelectorAll('.parcel-select-item').forEach(function(item) {
+        item.classList.remove('selected');
+      });
+      
+      // Sélectionner celui-ci
+      element.classList.add('selected');
+      reclamationData.selectedParcel = parcelId;
+      
+      // Activer le bouton continuer
+      document.getElementById('reclamationNextBtn').disabled = false;
+    }
+    
+    function selectMotif(element) {
+      // Désélectionner tous
+      document.querySelectorAll('.motif-btn').forEach(function(btn) {
+        btn.classList.remove('selected');
+      });
+      
+      // Sélectionner celui-ci
+      element.classList.add('selected');
+      reclamationData.selectedMotif = element.dataset.motif;
+      
+      // Activer le bouton continuer
+      document.getElementById('reclamationNextBtn').disabled = false;
+    }
+    
+    function showReclamationStep(step) {
+      reclamationData.step = step;
+      
+      // Masquer tous les steps
+      document.querySelectorAll('.reclamation-step').forEach(function(s) {
+        s.classList.remove('active');
+      });
+      
+      // Afficher le step actuel
+      document.getElementById('reclamationStep' + step).classList.add('active');
+      
+      // Gérer les boutons
+      var backBtn = document.getElementById('reclamationBackBtn');
+      var nextBtn = document.getElementById('reclamationNextBtn');
+      
+      if (step === 1) {
+        backBtn.style.display = 'none';
+        nextBtn.textContent = 'Continuer';
+        nextBtn.disabled = !reclamationData.selectedParcel;
+      } else if (step === 2) {
+        backBtn.style.display = 'inline-flex';
+        nextBtn.textContent = 'Envoyer la réclamation';
+        nextBtn.disabled = !reclamationData.selectedMotif;
+      } else if (step === 3) {
+        backBtn.style.display = 'none';
+        nextBtn.textContent = 'Fermer';
+        nextBtn.disabled = false;
+      }
+    }
+    
+    function reclamationBack() {
+      if (reclamationData.step > 1) {
+        showReclamationStep(reclamationData.step - 1);
+      }
+    }
+    
+    function reclamationNext() {
+      if (reclamationData.step === 1) {
+        if (!reclamationData.selectedParcel) {
+          if (window.YobalPopup) {
+            window.YobalPopup.warning('Veuillez sélectionner un colis');
+          }
+          return;
+        }
+        showReclamationStep(2);
+      } else if (reclamationData.step === 2) {
+        if (!reclamationData.selectedMotif) {
+          if (window.YobalPopup) {
+            window.YobalPopup.warning('Veuillez sélectionner un motif');
+          }
+          return;
+        }
+        submitReclamation();
+      } else if (reclamationData.step === 3) {
+        closeModal('reclamationModal');
+      }
+    }
+    
+    function submitReclamation() {
+      reclamationData.message = document.getElementById('reclamationMessage').value.trim();
+      
+      var parcel = DB.getParcelById(reclamationData.selectedParcel);
+      if (!parcel) return;
+      
+      // Créer la réclamation
+      var reclamation = {
+        id: 'RCL-' + Date.now(),
+        parcelId: reclamationData.selectedParcel,
+        trackingNumber: parcel.trackingNumber,
+        clientName: parcel.sender.name,
+        clientPhone: parcel.sender.phone || currentUser.phone,
+        recipientName: parcel.recipient.name,
+        motif: reclamationData.selectedMotif,
+        motifLabel: motifLabels[reclamationData.selectedMotif],
+        message: reclamationData.message,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      };
+      
+      // Sauvegarder dans localStorage
+      var reclamations = JSON.parse(localStorage.getItem('yobalReclamations')) || [];
+      reclamations.unshift(reclamation);
+      localStorage.setItem('yobalReclamations', JSON.stringify(reclamations));
+      
+      // Afficher le numéro de référence
+      document.getElementById('reclamationRef').textContent = 'Référence: ' + reclamation.id;
+      
+      // Passer à l'étape de confirmation
+      showReclamationStep(3);
+    }
+  </script>
+  
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>
+

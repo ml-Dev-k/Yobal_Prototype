@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir livreur - Documents - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container { background: #F5F7FA; position: relative; overflow: hidden; }
+    .main-content { padding: 0; }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .back-btn:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .progress-bar {
+      display: flex;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: white;
+      gap: var(--spacing-xs);
+    }
+    .progress-step {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+    }
+    .progress-step.active { background: var(--color-primary); }
+    .progress-step.completed { background: var(--color-primary); }
+
+    .content-area {
+      padding: var(--spacing-lg);
+      padding-bottom: var(--spacing-md);
+    }
+
+    .section-intro {
+      text-align: center;
+      margin-bottom: var(--spacing-lg);
+    }
+    .section-intro-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--color-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-md);
+      font-size: 28px;
+      color: var(--color-primary);
+    }
+    .section-intro-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-xs);
+    }
+    .section-intro-text {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Document items */
+    .documents-list {
+      background: white;
+      border-radius: var(--border-radius-large);
+      overflow: hidden;
+      margin-bottom: var(--spacing-md);
+    }
+    .document-item {
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-md);
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--bg-secondary);
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+    .document-item:last-child {
+      border-bottom: none;
+    }
+    .document-item:hover {
+      background: var(--bg-secondary);
+    }
+    .document-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: var(--font-size-lg);
+      flex-shrink: 0;
+    }
+    .document-icon.uploaded {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    .document-info {
+      flex: 1;
+    }
+    .document-name {
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 2px;
+      font-size: var(--font-size-sm);
+    }
+    .document-status {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+    }
+    .document-status.uploaded {
+      color: var(--color-primary);
+    }
+    .document-badge {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-weight: var(--font-weight-medium);
+    }
+    .badge-required {
+      background: #FFF3E0;
+      color: #E65100;
+    }
+    .badge-optional {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+    .badge-done {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    .document-action {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+    .document-action.uploaded {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    /* Info box */
+    .info-box {
+      background: #E3F2FD;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      gap: var(--spacing-md);
+    }
+    .info-box i {
+      color: #1976D2;
+      font-size: var(--font-size-lg);
+      flex-shrink: 0;
+    }
+    .info-box p {
+      font-size: var(--font-size-sm);
+      color: #1565C0;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Hidden file input */
+    .file-input {
+      display: none;
+    }
+
+    /* Footer avec bouton */
+    .footer-actions {
+      padding: var(--spacing-md) var(--spacing-lg);
+      padding-bottom: var(--spacing-lg);
+      background: #F5F7FA;
+    }
+    .btn-next {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+    }
+    .btn-next:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='become-driver-step1.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Documents requis</h1>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-step completed"></div>
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    </div>
+
+    <main class="content-area">
+      <div class="section-intro">
+        <div class="section-intro-icon">
+          <i class="fa-solid fa-file-arrow-up"></i>
+        </div>
+        <h2 class="section-intro-title">Téléversez vos documents</h2>
+        <p class="section-intro-text">Ces documents nous permettent de vérifier votre identité et votre véhicule</p>
+      </div>
+
+      <div class="documents-list" id="documentsList">
+        <!-- Documents générés dynamiquement -->
+      </div>
+
+      <div class="info-box">
+        <i class="fa-solid fa-circle-info"></i>
+        <p>Les documents marqués comme obligatoires sont nécessaires pour valider votre candidature. Le casier judiciaire est optionnel mais accélère le traitement.</p>
+      </div>
+    </main>
+
+    <div class="footer-actions">
+      <button class="btn btn-primary btn-next" id="btnNext" onclick="goToStep3()">
+        Continuer <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="file-carte-identite-recto" class="file-input" accept="image/*,.pdf" onchange="handleFileUpload('carte-identite-recto', this)">
+    <input type="file" id="file-carte-identite-verso" class="file-input" accept="image/*,.pdf" onchange="handleFileUpload('carte-identite-verso', this)">
+    <input type="file" id="file-carte-grise" class="file-input" accept="image/*,.pdf" onchange="handleFileUpload('carte-grise', this)">
+    <input type="file" id="file-permis" class="file-input" accept="image/*,.pdf" onchange="handleFileUpload('permis', this)">
+    <input type="file" id="file-casier" class="file-input" accept="image/*,.pdf" onchange="handleFileUpload('casier', this)">
+  </div>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    var documents = [
+      { id: 'carte-identite-recto', name: 'Carte d\'identité (Recto)', icon: 'fa-id-card', required: true, uploaded: false },
+      { id: 'carte-identite-verso', name: 'Carte d\'identité (Verso)', icon: 'fa-id-card', required: true, uploaded: false },
+      { id: 'carte-grise', name: 'Carte grise', icon: 'fa-file-lines', required: true, uploaded: false },
+      { id: 'permis', name: 'Permis de conduire', icon: 'fa-car', required: true, uploaded: false },
+      { id: 'casier', name: 'Casier judiciaire', icon: 'fa-file-shield', required: false, uploaded: false }
+    ];
+
+    // Charger l'état sauvegardé
+    function loadSavedDocuments() {
+      var saved = localStorage.getItem('driverDocuments');
+      if (saved) {
+        var savedDocs = JSON.parse(saved);
+        documents.forEach(function(doc) {
+          if (savedDocs[doc.id]) {
+            doc.uploaded = true;
+            doc.fileName = savedDocs[doc.id];
+          }
+        });
+      }
+    }
+
+    function renderDocuments() {
+      var list = document.getElementById('documentsList');
+      var html = '';
+
+      documents.forEach(function(doc) {
+        var iconClass = doc.uploaded ? 'uploaded' : '';
+        var statusClass = doc.uploaded ? 'uploaded' : '';
+        var statusText = doc.uploaded ? 'Document téléversé' : (doc.required ? 'Obligatoire' : 'Optionnel');
+        var badgeClass = doc.uploaded ? 'badge-done' : (doc.required ? 'badge-required' : 'badge-optional');
+        var badgeText = doc.uploaded ? '✓ OK' : (doc.required ? 'Requis' : 'Optionnel');
+        var actionIcon = doc.uploaded ? 'fa-check' : 'fa-plus';
+        var actionClass = doc.uploaded ? 'uploaded' : '';
+
+        html += '<div class="document-item" onclick="triggerUpload(\'' + doc.id + '\')">';
+        html += '<div class="document-icon ' + iconClass + '"><i class="fa-solid ' + doc.icon + '"></i></div>';
+        html += '<div class="document-info">';
+        html += '<div class="document-name">' + doc.name + '</div>';
+        html += '<div class="document-status ' + statusClass + '">' + (doc.uploaded ? doc.fileName : statusText) + '</div>';
+        html += '</div>';
+        html += '<span class="document-badge ' + badgeClass + '">' + badgeText + '</span>';
+        html += '<div class="document-action ' + actionClass + '"><i class="fa-solid ' + actionIcon + '"></i></div>';
+        html += '</div>';
+      });
+
+      list.innerHTML = html;
+      updateButtonState();
+    }
+
+    function triggerUpload(docId) {
+      document.getElementById('file-' + docId).click();
+    }
+
+    function handleFileUpload(docId, input) {
+      if (input.files && input.files[0]) {
+        var file = input.files[0];
+        var doc = documents.find(function(d) { return d.id === docId; });
+        if (doc) {
+          doc.uploaded = true;
+          doc.fileName = file.name.length > 20 ? file.name.substring(0, 17) + '...' : file.name;
+          saveDocuments();
+          renderDocuments();
+        }
+      }
+    }
+
+    function saveDocuments() {
+      var savedDocs = {};
+      documents.forEach(function(doc) {
+        if (doc.uploaded) {
+          savedDocs[doc.id] = doc.fileName;
+        }
+      });
+      localStorage.setItem('driverDocuments', JSON.stringify(savedDocs));
+    }
+
+    function updateButtonState() {
+      var requiredDocs = documents.filter(function(d) { return d.required; });
+      var allRequiredUploaded = requiredDocs.every(function(d) { return d.uploaded; });
+      document.getElementById('btnNext').disabled = !allRequiredUploaded;
+    }
+
+    function goToStep3() {
+      var requiredDocs = documents.filter(function(d) { return d.required; });
+      var allRequiredUploaded = requiredDocs.every(function(d) { return d.uploaded; });
+      
+      if (!allRequiredUploaded) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez téléverser tous les documents obligatoires');
+        } else {
+          alert('Veuillez téléverser tous les documents obligatoires');
+        }
+        return;
+      }
+
+      window.location.href = 'become-driver-step3.html';
+    }
+
+    loadSavedDocuments();
+    renderDocuments();
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>

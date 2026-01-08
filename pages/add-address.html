@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajouter une adresse - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #map {
+      width: 100%;
+      height: 300px;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+      margin-bottom: var(--spacing-md);
+    }
+    .search-container {
+      position: relative;
+      margin-bottom: var(--spacing-md);
+    }
+    .search-input {
+      width: 100%;
+      padding: var(--spacing-md);
+      padding-left: 44px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-size: var(--font-size-base);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+    .search-icon {
+      position: absolute;
+      left: var(--spacing-md);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+    }
+    .location-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      width: 100%;
+      padding: var(--spacing-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: var(--font-size-base);
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-md);
+    }
+    .location-btn:hover {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary);
+    }
+    .address-preview {
+      background: var(--bg-secondary);
+      padding: var(--spacing-md);
+      border-radius: var(--border-radius);
+      border-left: 4px solid var(--color-primary);
+    }
+    .map-hint {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+      margin-bottom: var(--spacing-sm);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="header">
+      <a href="profile-completion.html" class="logo">YOBAL</a>
+    </header>
+
+    <main class="main-content">
+      <h1>Ajouter une adresse</h1>
+
+      <!-- Recherche -->
+      <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="Rechercher une adresse..." onkeyup="searchAddress(event)">
+      </div>
+
+      <!-- Bouton position actuelle -->
+      <button class="location-btn" onclick="useCurrentLocation()">
+        <i class="fa-solid fa-location-crosshairs"></i>
+        Utiliser ma position actuelle
+      </button>
+
+      <!-- Carte -->
+      <p class="map-hint">Cliquez sur la carte pour sélectionner un point</p>
+      <div id="map"></div>
+
+      <!-- Adresse générée -->
+      <div id="addressPreview" class="card" style="display: none;">
+        <h3 style="margin-bottom: var(--spacing-sm);">Adresse sélectionnée</h3>
+        <div class="address-preview">
+          <p id="addressText" style="margin: 0;"></p>
+        </div>
+        <button class="btn btn-primary" onclick="saveAddress()" style="margin-top: var(--spacing-md);">
+          <i class="fa-solid fa-check"></i> Ajouter cette adresse
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    var selectedAddress = null;
+    var marker = null;
+
+    // Coordonnées de Dakar
+    var dakarLat = 14.6937;
+    var dakarLng = -17.4441;
+
+    // Initialiser la carte
+    var map = L.map('map').setView([dakarLat, dakarLng], 13);
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Clic sur la carte
+    map.on('click', function(e) {
+      setMarker(e.latlng.lat, e.latlng.lng);
+      generateAddressFromCoords(e.latlng.lat, e.latlng.lng);
+    });
+
+    function setMarker(lat, lng) {
+      if (marker) {
+        map.removeLayer(marker);
+      }
+      marker = L.marker([lat, lng]).addTo(map);
+      map.setView([lat, lng], 15);
+    }
+
+    function generateAddressFromCoords(lat, lng) {
+      // Simulation d'adresses réalistes à Dakar
+      var quartiers = ['Plateau', 'Médina', 'Fann', 'Point E', 'Mermoz', 'Almadies', 'Ouakam', 'Ngor', 'Yoff', 'Parcelles Assainies'];
+      var rues = ['Rue de Thiong', 'Avenue Bourguiba', 'Rue Carnot', 'Avenue Cheikh Anta Diop', 'Boulevard de la République', 'Rue Moussé Diop'];
+      
+      var quartier = quartiers[Math.floor(Math.random() * quartiers.length)];
+      var rue = rues[Math.floor(Math.random() * rues.length)];
+      var number = Math.floor(Math.random() * 150) + 1;
+
+      selectedAddress = {
+        street: number + ' ' + rue,
+        city: 'Dakar - ' + quartier,
+        country: 'Sénégal',
+        lat: lat,
+        lng: lng,
+        isPrimary: false
+      };
+
+      document.getElementById('addressText').innerHTML = 
+        '<strong>' + selectedAddress.street + '</strong><br>' +
+        '<span style="color: var(--text-secondary);">' + selectedAddress.city + ', ' + selectedAddress.country + '</span>';
+      document.getElementById('addressPreview').style.display = 'block';
+    }
+
+    function searchAddress(event) {
+      if (event.key === 'Enter') {
+        var query = document.getElementById('searchInput').value;
+        if (query.length > 2) {
+          // Simuler une recherche - dans un vrai projet, utiliser l'API Nominatim
+          var lat = dakarLat + (Math.random() - 0.5) * 0.1;
+          var lng = dakarLng + (Math.random() - 0.5) * 0.1;
+          setMarker(lat, lng);
+          generateAddressFromCoords(lat, lng);
+        }
+      }
+    }
+
+    function useCurrentLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          var lat = position.coords.latitude;
+          var lng = position.coords.longitude;
+          setMarker(lat, lng);
+          generateAddressFromCoords(lat, lng);
+        }, function(error) {
+          // Fallback si la géolocalisation échoue
+          if (window.YobalPopup) {
+            window.YobalPopup.info('Position non disponible. Sélection d\'un point à Dakar.');
+          } else {
+            alert('Position non disponible. Sélection d\'un point à Dakar.');
+          }
+          var lat = dakarLat + (Math.random() - 0.5) * 0.05;
+          var lng = dakarLng + (Math.random() - 0.5) * 0.05;
+          setMarker(lat, lng);
+          generateAddressFromCoords(lat, lng);
+        });
+      } else {
+        if (window.YobalPopup) {
+          window.YobalPopup.error('La géolocalisation n\'est pas supportée par ce navigateur.');
+        } else {
+          alert('La géolocalisation n\'est pas supportée par ce navigateur.');
+        }
+      }
+    }
+
+    function saveAddress() {
+      if (!selectedAddress) return;
+
+      var addresses = JSON.parse(localStorage.getItem('userAddresses')) || [];
+      
+      if (addresses.length === 0) {
+        selectedAddress.isPrimary = true;
+      }
+
+      addresses.push(selectedAddress);
+      localStorage.setItem('userAddresses', JSON.stringify(addresses));
+      window.location.href = 'profile-completion.html';
+    }
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>

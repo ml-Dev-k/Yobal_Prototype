@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container {
+      background: #F5F7FA;
+    }
+
+    .main-content {
+      padding: 0;
+    }
+
+    /* Header inspiré Wave/Orange Money */
+    .app-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+
+    .user-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      color: white;
+    }
+
+    .user-greeting {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    .user-name {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-primary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .header-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .header-btn:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+
+    /* Banner Yobal */
+    .brand-banner {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      padding: var(--spacing-lg);
+      text-align: center;
+      color: white;
+    }
+
+    .brand-logo {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: 2px;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .brand-tagline {
+      font-size: var(--font-size-sm);
+      opacity: 0.9;
+    }
+
+    /* Contenu */
+    .content-area {
+      padding: var(--spacing-lg);
+    }
+
+    /* Carte d'envoi améliorée */
+    .send-card {
+      background: white;
+      border-radius: var(--border-radius-large);
+      padding: var(--spacing-lg);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .send-card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .send-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-primary-light) 0%, #E0F5EB 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      font-size: var(--font-size-xl);
+    }
+
+    .send-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .send-subtitle {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .recipient-selector {
+      background: var(--bg-secondary);
+      border: 2px dashed var(--border-color);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .recipient-selector:hover {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+
+    .recipient-icon {
+      font-size: 32px;
+      color: var(--text-light);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .recipient-text {
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+    }
+
+    /* Actions rapides */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .quick-action {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-decoration: none;
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .quick-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .quick-action-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-sm);
+      font-size: var(--font-size-xl);
+      color: var(--color-primary);
+    }
+
+    .quick-action-text {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Section titre */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .section-title {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .see-all {
+      font-size: var(--font-size-sm);
+      color: var(--color-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Statistiques */
+    .stats-container {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-sm);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: var(--spacing-sm);
+    }
+
+    .stat-value {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+    }
+
+    .stat-label {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Historique */
+    .history-container {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-md);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-md) 0;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--bg-secondary);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFE5DD 0%, #FFF0EB 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-secondary);
+      flex-shrink: 0;
+      font-size: var(--font-size-sm);
+    }
+
+    .history-info {
+      flex: 1;
+    }
+
+    .history-name {
+      font-weight: var(--font-weight-medium);
+      font-size: var(--font-size-sm);
+      margin-bottom: 2px;
+    }
+
+    .history-date {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+    }
+
+    .history-status {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: var(--font-weight-medium);
+    }
+
+    .status-delivered {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+
+    .status-pending {
+      background: #FFF8E1;
+      color: #F57C00;
+    }
+
+    .empty-history {
+      text-align: center;
+      padding: var(--spacing-xl) var(--spacing-md);
+      color: var(--text-secondary);
+    }
+
+    .empty-history i {
+      font-size: 48px;
+      opacity: 0.3;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .empty-history p {
+      margin: 0;
+    }
+
+    .empty-history .empty-title {
+      font-weight: var(--font-weight-medium);
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    /* Panel Notifications */
+    .notif-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .notif-overlay.active {
+      display: block;
+    }
+
+    .notif-panel {
+      position: absolute;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100%;
+      background: white;
+      z-index: 1000;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+    }
+
+    .notif-panel.active {
+      right: 0;
+    }
+
+    .notif-panel-header {
+      background: var(--color-primary);
+      padding: 16px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notif-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .notif-panel-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .notif-list {
+      padding: 16px;
+    }
+
+    .notif-item {
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-left: 3px solid var(--color-primary);
+    }
+
+    .notif-item.unread {
+      background: #F0FDF4;
+    }
+
+    .notif-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .notif-item-message {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    .notif-item-time {
+      font-size: 10px;
+      color: #94A3B8;
+      margin-top: 6px;
+    }
+
+    .notif-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748B;
+    }
+
+    .notif-empty i {
+      font-size: 40px;
+      opacity: 0.3;
+      margin-bottom: 12px;
+    }
+
+    .mobile-container {
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mobile-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div>
+          <div class="user-greeting">Bonjour</div>
+          <div class="user-name" id="userName">Amadou</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="header-btn" title="Notifications" onclick="openNotifications()" style="position: relative;">
+          <i class="fa-regular fa-bell"></i>
+          <span id="notifBadge"
+            style="display: none; position: absolute; top: -2px; right: -2px; min-width: 16px; height: 16px; background: #EF4444; color: white; font-size: 10px; font-weight: 700; border-radius: 8px; display: flex; align-items: center; justify-content: center;">0</span>
+        </button>
+        <button class="header-btn" title="Paramètres" onclick="openSettings()">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Banner Yobal -->
+    <div class="brand-banner">
+      <div class="brand-logo">YOBAL</div>
+      <div class="brand-tagline">Vos colis, livrés simplement</div>
+    </div>
+
+    <main class="content-area">
+      <!-- Carte d'envoi de colis -->
+      <div class="send-card" id="sendCardContainer">
+        <div class="send-card-header">
+          <div class="send-icon">
+            <i class="fa-solid fa-paper-plane"></i>
+          </div>
+          <div>
+            <h2 class="send-title">Envoyer un colis</h2>
+            <p class="send-subtitle">Choisissez votre destinataire</p>
+          </div>
+        </div>
+        <div class="recipient-selector" id="recipientSelector" onclick="handleSendPackage()">
+          <div class="recipient-icon">
+            <i class="fa-solid fa-user-plus"></i>
+          </div>
+          <p class="recipient-text">Appuyez pour sélectionner un destinataire</p>
+        </div>
+      </div>
+
+      <!-- Actions rapides -->
+      <div class="quick-actions" id="quickActionsContainer">
+        <a href="#" class="quick-action" id="driverAction" onclick="goToDriverApplication(event)">
+          <div class="quick-action-icon" id="driverActionIcon">
+            <i class="fa-solid fa-truck"></i>
+          </div>
+          <span class="quick-action-text" id="driverActionText">Devenir livreur</span>
+        </a>
+        <a href="#" class="quick-action" id="relayAction" onclick="goToRelayApplication(event)">
+          <div class="quick-action-icon" id="relayActionIcon">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <span class="quick-action-text" id="relayActionText">Point relais</span>
+        </a>
+      </div>
+      
+      <!-- Bouton d'accès à l'espace partenaire (affiché selon le profil actif) -->
+      <div id="partnerSpaceBtn" style="display: none; margin-bottom: var(--spacing-lg);">
+        <a href="#" class="quick-action" id="partnerSpaceAction" onclick="goToPartnerSpace(event)" style="width: 100%; flex-direction: row; justify-content: flex-start; gap: 16px; padding: 20px;">
+          <div class="quick-action-icon" id="partnerSpaceIcon" style="width: 56px; height: 56px; font-size: 24px;">
+            <i class="fa-solid fa-motorcycle"></i>
+          </div>
+          <div style="text-align: left;">
+            <span class="quick-action-text" id="partnerSpaceText" style="font-size: 16px; font-weight: 600;">Mon espace livreur</span>
+            <p style="margin: 4px 0 0; font-size: 12px; color: var(--text-secondary);" id="partnerSpaceDesc">Gérer mes missions et mes gains</p>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="margin-left: auto; color: var(--text-secondary);"></i>
+        </a>
+      </div>
+
+      <!-- Statistiques -->
+      <div class="section-header">
+        <h3 class="section-title">Mes statistiques</h3>
+      </div>
+      <div class="stats-container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Envoyés</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Reçus</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">0</div>
+            <div class="stat-label">En cours</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historique -->
+      <div class="section-header">
+        <h3 class="section-title">Historique récent</h3>
+        <a href="my-parcels.html" class="see-all">
+          Voir tout <i class="fa-solid fa-chevron-right"></i>
+        </a>
+      </div>
+      <div class="history-container">
+        <div id="historyList">
+          <div class="empty-history">
+            <i class="fa-regular fa-box-open"></i>
+            <p class="empty-title">Aucun envoi pour le moment</p>
+            <p>Vos transferts apparaîtront ici</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Panel Notifications -->
+    <div class="notif-overlay" id="notifOverlay" onclick="closeNotifications()"></div>
+    <div class="notif-panel" id="notifPanel">
+      <div class="notif-panel-header">
+        <button class="notif-close-btn" onclick="closeNotifications()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="notif-panel-title">Notifications</span>
+      </div>
+      <div class="notif-list" id="notifList"></div>
+    </div>
+
+  </div>
+
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script src="../js/yobal-database.js"></script>
+  <script>
+    var DB = window.YobalDB;
+    DB.init();
+
+    var currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    } else {
+      var initial = currentUser.firstName ? currentUser.firstName.charAt(0).toUpperCase() : 'U';
+      document.getElementById('userAvatar').textContent = initial;
+      document.getElementById('userName').textContent = currentUser.firstName || 'Utilisateur';
+      loadParcelsAndStats();
+    }
+
+    function loadParcelsAndStats() {
+      // Charger les colis depuis la base de données
+      var clientParcels = DB.getClientParcels();
+
+      // Calculer les stats
+      var inProgress = clientParcels.filter(function (p) {
+        return p.status !== 'delivered' && p.status !== 'cancelled';
+      });
+      var delivered = clientParcels.filter(function (p) {
+        return p.status === 'delivered';
+      });
+
+      // Mettre à jour les stats
+      var statValues = document.querySelectorAll('.stat-value');
+      if (statValues.length >= 3) {
+        statValues[0].textContent = clientParcels.length; // Envoyés
+        statValues[1].textContent = delivered.length;     // Livrés
+        statValues[2].textContent = inProgress.length;    // En cours
+      }
+
+      // Charger l'historique
+      loadHistory(clientParcels);
+    }
+
+    function loadHistory(parcels) {
+      var historyList = document.getElementById('historyList');
+
+      if (parcels && parcels.length > 0) {
+        // Trier par date (plus récent en premier)
+        parcels.sort(function (a, b) {
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        });
+
+        var html = '';
+        for (var i = 0; i < Math.min(parcels.length, 3); i++) {
+          var item = parcels[i];
+          var initial = item.recipient.name.charAt(0).toUpperCase();
+          var statusClass = item.status === 'delivered' ? 'status-delivered' : 'status-pending';
+          var statusText = DB.STATUS_LABELS[item.status] || 'En cours';
+          var date = new Date(item.createdAt);
+          var dateStr = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+
+          html += '<div class="history-item" onclick="window.location.href=\'my-parcels.html\'" style="cursor:pointer">';
+          html += '<div class="history-avatar">' + initial + '</div>';
+          html += '<div class="history-info">';
+          html += '<div class="history-name">' + item.recipient.name + '</div>';
+          html += '<div class="history-date">' + dateStr + ' - ' + item.trackingNumber + '</div>';
+          html += '</div>';
+          html += '<span class="history-status ' + statusClass + '">' + statusText + '</span>';
+          html += '</div>';
+        }
+        historyList.innerHTML = html;
+      }
+    }
+
+    function openSettings() {
+      window.location.href = 'settings.html';
+    }
+
+    function logout() {
+      localStorage.removeItem('currentUser');
+      localStorage.removeItem('profileCompleted');
+      localStorage.removeItem('userAddresses');
+      localStorage.removeItem('contactsSynced');
+      window.location.href = 'login.html';
+    }
+
+    function goToDriverApplication(e) {
+      e.preventDefault();
+      // Vérifier si une candidature existe déjà
+      var status = JSON.parse(localStorage.getItem('driverApplicationStatus'));
+      if (status && status.status === 'approved') {
+        // Profil déjà validé - afficher un message et rediriger vers le sidebar
+        if (window.YobalPopup) {
+          window.YobalPopup.info('Vous avez déjà créé un profil livreur validé.\n\nAccédez à votre Espace Livreur via le bouton de changement de profil sur la droite de l\'écran.', 'Action inutile');
+        } else {
+          alert('📋 Action inutile\n\nVous avez déjà créé un profil livreur validé.\n\nAccédez à votre Espace Livreur via le bouton de changement de profil sur la droite de l\'écran.');
+        }
+        toggleSwitchPanel();
+        return;
+      } else if (status && (status.status === 'pending' || status.status === 'documents-required')) {
+        // Candidature en cours ou documents à renvoyer
+        window.location.href = 'become-driver-status.html';
+      } else {
+        window.location.href = 'become-driver-step1.html';
+      }
+    }
+
+    function goToRelayApplication(e) {
+      e.preventDefault();
+      // Vérifier si une candidature existe déjà
+      var status = JSON.parse(localStorage.getItem('relayApplicationStatus'));
+      if (status && status.status === 'approved') {
+        // Profil déjà validé - afficher un message et rediriger vers le sidebar
+        if (window.YobalPopup) {
+          window.YobalPopup.info('Vous avez déjà créé un profil point relais validé.\n\nAccédez à votre Espace Point Relais via le bouton de changement de profil sur la droite de l\'écran.', 'Action inutile');
+        } else {
+          alert('📋 Action inutile\n\nVous avez déjà créé un profil point relais validé.\n\nAccédez à votre Espace Point Relais via le bouton de changement de profil sur la droite de l\'écran.');
+        }
+        toggleSwitchPanel();
+        return;
+      } else if (status && (status.status === 'pending' || status.status === 'documents-required')) {
+        // Candidature en cours ou documents à renvoyer
+        window.location.href = 'become-relay-status.html';
+      } else {
+        window.location.href = 'become-relay-step1.html';
+      }
+    }
+
+    /**
+     * Le profil CLIENT STANDARD reste TOUJOURS inchangé :
+     * - Affiche toujours "Devenir livreur" et "Devenir point relais"
+     * - Les profils créés sont accessibles via le SIDEBAR (bouton à droite)
+     * - On montre juste "Candidature en cours" si une candidature existe
+     */
+    function updatePartnerButtons() {
+      var driverStatus = JSON.parse(localStorage.getItem('driverApplicationStatus'));
+      var relayStatus = JSON.parse(localStorage.getItem('relayApplicationStatus'));
+
+      var isDriverPending = driverStatus && driverStatus.status === 'pending';
+      var isDriverDocsRequired = driverStatus && driverStatus.status === 'documents-required';
+      var isRelayPending = relayStatus && relayStatus.status === 'pending';
+      var isRelayDocsRequired = relayStatus && relayStatus.status === 'documents-required';
+
+      // Bouton livreur
+      if (isDriverDocsRequired) {
+        // Documents à renvoyer - urgent
+        document.getElementById('driverActionText').textContent = 'Docs à renvoyer';
+        document.getElementById('driverActionIcon').innerHTML = '<i class="fa-solid fa-exclamation-triangle"></i>';
+        document.getElementById('driverActionIcon').style.background = '#FEE2E2';
+        document.getElementById('driverActionIcon').style.color = '#DC2626';
+      } else if (isDriverPending) {
+        document.getElementById('driverActionText').textContent = 'Candidature livreur';
+        document.getElementById('driverActionIcon').innerHTML = '<i class="fa-solid fa-hourglass-half"></i>';
+        document.getElementById('driverActionIcon').style.background = '#FEF3C7';
+        document.getElementById('driverActionIcon').style.color = '#D97706';
+      }
+      // Sinon, garder "Devenir livreur" (valeur par défaut HTML)
+      // Les profils validés sont accessibles via le SIDEBAR, pas ici
+
+      // Bouton point relais
+      if (isRelayDocsRequired) {
+        // Documents à renvoyer - urgent
+        document.getElementById('relayActionText').textContent = 'Docs à renvoyer';
+        document.getElementById('relayActionIcon').innerHTML = '<i class="fa-solid fa-exclamation-triangle"></i>';
+        document.getElementById('relayActionIcon').style.background = '#FEE2E2';
+        document.getElementById('relayActionIcon').style.color = '#DC2626';
+      } else if (isRelayPending) {
+        document.getElementById('relayActionText').textContent = 'Candidature relais';
+        document.getElementById('relayActionIcon').innerHTML = '<i class="fa-solid fa-hourglass-half"></i>';
+        document.getElementById('relayActionIcon').style.background = '#FEF3C7';
+        document.getElementById('relayActionIcon').style.color = '#D97706';
+      }
+      // Sinon, garder "Point relais" (valeur par défaut HTML)
+    }
+
+    // Appeler la mise à jour au chargement
+    updatePartnerButtons();
+    loadNotifications();
+    setupActiveProfile();
+    
+    /**
+     * Configurer l'affichage selon le profil actif
+     */
+    function setupActiveProfile() {
+      var activeProfile = localStorage.getItem('activeProfile') || 'client';
+      var driverStatus = JSON.parse(localStorage.getItem('driverApplicationStatus'));
+      var relayStatus = JSON.parse(localStorage.getItem('relayApplicationStatus'));
+      var driverData = JSON.parse(localStorage.getItem('driverApplication'));
+      var relayData = JSON.parse(localStorage.getItem('relayApplication'));
+      
+      var isDriverApproved = driverStatus && driverStatus.status === 'approved';
+      var isRelayApproved = relayStatus && relayStatus.status === 'approved';
+      
+      // Si le profil actif n'est pas validé, revenir au client
+      if (activeProfile === 'driver' && !isDriverApproved) {
+        activeProfile = 'client';
+        localStorage.setItem('activeProfile', 'client');
+      }
+      if (activeProfile === 'relay' && !isRelayApproved) {
+        activeProfile = 'client';
+        localStorage.setItem('activeProfile', 'client');
+      }
+      
+      var partnerSpaceBtn = document.getElementById('partnerSpaceBtn');
+      var partnerSpaceIcon = document.getElementById('partnerSpaceIcon');
+      var partnerSpaceText = document.getElementById('partnerSpaceText');
+      var partnerSpaceDesc = document.getElementById('partnerSpaceDesc');
+      var quickActionsContainer = document.getElementById('quickActionsContainer');
+      var userAvatarEl = document.getElementById('userAvatar');
+      var userNameEl = document.getElementById('userName');
+      
+      if (activeProfile === 'driver' && isDriverApproved) {
+        // Afficher le bouton "Mon espace livreur"
+        partnerSpaceBtn.style.display = 'block';
+        partnerSpaceIcon.innerHTML = '<i class="fa-solid fa-motorcycle"></i>';
+        partnerSpaceIcon.style.background = 'linear-gradient(135deg, #E8F5E9, #C8E6C9)';
+        partnerSpaceIcon.style.color = '#2E7D32';
+        partnerSpaceText.textContent = 'Mon espace livreur';
+        partnerSpaceDesc.textContent = 'Gérer mes missions et mes gains';
+        
+        // Cacher les boutons "Devenir livreur/relais"
+        quickActionsContainer.style.display = 'none';
+        
+        // Mettre à jour le nom et avatar
+        if (driverData && driverData.personal) {
+          userNameEl.textContent = driverData.personal.firstName || 'Livreur';
+          userAvatarEl.textContent = (driverData.personal.firstName || 'L').charAt(0).toUpperCase();
+        }
+        
+        // Statistiques à 0 et historique vide pour les profils partenaires
+        resetStatsAndHistory();
+        
+      } else if (activeProfile === 'relay' && isRelayApproved) {
+        // Afficher le bouton "Mon espace point relais"
+        partnerSpaceBtn.style.display = 'block';
+        partnerSpaceIcon.innerHTML = '<i class="fa-solid fa-store"></i>';
+        partnerSpaceIcon.style.background = 'linear-gradient(135deg, #FFF3E0, #FFE0B2)';
+        partnerSpaceIcon.style.color = '#F57C00';
+        partnerSpaceText.textContent = 'Mon espace point relais';
+        partnerSpaceDesc.textContent = 'Gérer les colis et mes commissions';
+        
+        // Cacher les boutons "Devenir livreur/relais"
+        quickActionsContainer.style.display = 'none';
+        
+        // Mettre à jour le nom et avatar avec le nom du gérant (pas du commerce)
+        if (relayData && relayData.manager) {
+          userNameEl.textContent = relayData.manager.firstName || 'Gérant';
+          userAvatarEl.textContent = (relayData.manager.firstName || 'G').charAt(0).toUpperCase();
+        }
+        
+        // Statistiques à 0 et historique vide pour les profils partenaires
+        resetStatsAndHistory();
+        
+      } else {
+        // Profil client standard - afficher les boutons normaux
+        partnerSpaceBtn.style.display = 'none';
+        quickActionsContainer.style.display = 'grid';
+      }
+    }
+    
+    function resetStatsAndHistory() {
+      // Mettre toutes les stats à 0
+      var statValues = document.querySelectorAll('.stat-value');
+      if (statValues.length >= 3) {
+        statValues[0].textContent = '0';
+        statValues[1].textContent = '0';
+        statValues[2].textContent = '0';
+      }
+      
+      // Vider l'historique
+      var historyList = document.getElementById('historyList');
+      historyList.innerHTML = '<div class="empty-history">' +
+        '<i class="fa-regular fa-box-open"></i>' +
+        '<p class="empty-title">Pas de colis sur ce profil</p>' +
+        '<p>Les colis sont gérés via le profil client</p>' +
+      '</div>';
+    }
+    
+    function goToPartnerSpace(e) {
+      e.preventDefault();
+      var activeProfile = localStorage.getItem('activeProfile') || 'client';
+      
+      if (activeProfile === 'driver') {
+        window.location.href = 'driver-space.html';
+      } else if (activeProfile === 'relay') {
+        window.location.href = 'relay-space.html';
+      }
+    }
+    
+    function handleSendPackage() {
+      var activeProfile = localStorage.getItem('activeProfile') || 'client';
+      
+      if (activeProfile === 'driver' || activeProfile === 'relay') {
+        var profileName = activeProfile === 'driver' ? 'livreur' : 'point relais';
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Vous êtes actuellement sur le profil ' + profileName + '.\n\nPour envoyer un colis, veuillez basculer vers votre profil client principal via le bouton de changement de profil (↔️) sur la droite de l\'écran.', 'Action non disponible');
+        } else {
+          alert('📦 Action non disponible\n\nVous êtes actuellement sur le profil ' + profileName + '.\n\nPour envoyer un colis, veuillez basculer vers votre profil client principal via le bouton de changement de profil (↔️) sur la droite de l\'écran.');
+        }
+      } else {
+        window.location.href = 'send-package.html';
+      }
+    }
+
+    function loadNotifications() {
+      var notifs = JSON.parse(localStorage.getItem('yobalNotifications_client')) || [];
+      var unreadCount = notifs.filter(function (n) { return !n.read; }).length;
+
+      var badge = document.getElementById('notifBadge');
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount;
+        badge.style.display = 'flex';
+      } else {
+        badge.style.display = 'none';
+      }
+
+      var container = document.getElementById('notifList');
+
+      if (notifs.length === 0) {
+        container.innerHTML = '<div class="notif-empty"><i class="fa-regular fa-bell"></i><p>Aucune notification</p></div>';
+        return;
+      }
+
+      var html = '';
+      notifs.forEach(function (notif) {
+        var date = new Date(notif.createdAt);
+        var timeStr = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        var dateStr = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+
+        html += '<div class="notif-item ' + (notif.read ? '' : 'unread') + '">';
+        html += '<div class="notif-item-title">' + notif.title + '</div>';
+        html += '<div class="notif-item-message">' + notif.message + '</div>';
+        html += '<div class="notif-item-time">' + dateStr + ' à ' + timeStr + '</div>';
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openNotifications() {
+      document.getElementById('notifPanel').classList.add('active');
+      document.getElementById('notifOverlay').classList.add('active');
+
+      // Marquer toutes comme lues
+      var notifs = JSON.parse(localStorage.getItem('yobalNotifications_client')) || [];
+      notifs.forEach(function (n) { n.read = true; });
+      localStorage.setItem('yobalNotifications_client', JSON.stringify(notifs));
+      document.getElementById('notifBadge').style.display = 'none';
+    }
+
+    function closeNotifications() {
+      document.getElementById('notifPanel').classList.remove('active');
+      document.getElementById('notifOverlay').classList.remove('active');
+    }
+  </script>
+</body>
+
+</html>

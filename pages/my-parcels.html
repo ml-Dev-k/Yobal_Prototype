@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes colis - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    /* Masquer les scrollbars */
+    ::-webkit-scrollbar { display: none; }
+    * { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F5F7FA;
+      min-height: 100vh;
+    }
+    
+    .mobile-container { 
+      background: #F5F7FA; 
+      min-height: 100vh;
+      max-width: var(--container-width, 375px);
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    }
+    
+    .page-header {
+      background: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #F5F7FA;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #1a1a2e;
+    }
+    
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      flex: 1;
+    }
+    
+    .content-area {
+      padding: 16px;
+    }
+    
+    /* Parcel Item - style simple comme historique */
+    .parcel-item {
+      background: white;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .parcel-item:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    
+    .parcel-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    
+    .parcel-avatar.created { background: #F1F5F9; color: #64748B; }
+    .parcel-avatar.awaiting_pickup { background: #FEF3C7; color: #D97706; }
+    .parcel-avatar.picked_up { background: #DBEAFE; color: #2563EB; }
+    .parcel-avatar.in_transit { background: #E0E7FF; color: #4F46E5; }
+    .parcel-avatar.at_relay { background: #EDE9FE; color: #7C3AED; }
+    .parcel-avatar.delivered { background: #D1FAE5; color: #059669; }
+    
+    .parcel-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .parcel-recipient {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 2px;
+    }
+    
+    .parcel-date {
+      font-size: 12px;
+      color: #64748B;
+    }
+    
+    .parcel-status {
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    
+    .parcel-status.created { background: #F1F5F9; color: #64748B; }
+    .parcel-status.awaiting_pickup { background: #FEF3C7; color: #D97706; }
+    .parcel-status.picked_up { background: #DBEAFE; color: #2563EB; }
+    .parcel-status.in_transit { background: #E0E7FF; color: #4F46E5; }
+    .parcel-status.at_relay { background: #EDE9FE; color: #7C3AED; }
+    .parcel-status.delivered { background: #D1FAE5; color: #059669; }
+    
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 24px;
+      color: #64748B;
+    }
+    
+    .empty-state i {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.3;
+    }
+    
+    .empty-state h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+    
+    .empty-state p {
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: #00A859;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    
+    /* Modal de suivi - reste dans le mobile-container */
+    .modal-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    
+    .modal-content {
+      background: white;
+      border-radius: 20px 20px 0 0;
+      width: 100%;
+      max-width: 375px;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+    
+    /* Masquer scrollbar dans modal */
+    .modal-content::-webkit-scrollbar { display: none; }
+    .modal-content { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: #E5E7EB;
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+    
+    .modal-header {
+      padding: 12px 16px;
+      padding-right: 50px;
+      border-bottom: 1px solid #F1F5F9;
+      position: relative;
+    }
+    
+    .modal-tracking {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a2e;
+      font-family: monospace;
+      margin-bottom: 2px;
+    }
+    
+    .modal-recipient {
+      font-size: 12px;
+      color: #64748B;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748B;
+      z-index: 10;
+    }
+    
+    /* Infos colis */
+    .parcel-details-section {
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+    }
+    
+    .detail-label {
+      font-size: 12px;
+      color: #64748B;
+    }
+    
+    .detail-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+    
+    /* Action de scan pour le client */
+    .scan-action-section {
+      padding: 16px;
+      background: #F0FDF4;
+      border-bottom: 1px solid #D1FAE5;
+    }
+    
+    .scan-instruction {
+      font-size: 13px;
+      color: #64748B;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    
+    .scan-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      background: #00A859;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .scan-btn:disabled {
+      background: #94A3B8;
+      cursor: not-allowed;
+    }
+    
+    .scan-done-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      background: #D1FAE5;
+      color: #059669;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    
+    /* Timeline de suivi - compact */
+    .tracking-timeline {
+      padding: 12px 16px;
+    }
+    
+    .timeline-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    
+    .timeline-step {
+      display: flex;
+      gap: 10px;
+      padding-bottom: 14px;
+      position: relative;
+    }
+    
+    .timeline-step:last-child {
+      padding-bottom: 0;
+    }
+    
+    .timeline-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 28px;
+      bottom: 0;
+      width: 2px;
+      background: #E5E7EB;
+    }
+    
+    .timeline-step.completed:not(:last-child)::before {
+      background: #00A859;
+    }
+    
+    .step-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    
+    .step-icon.completed { background: #00A859; color: white; }
+    .step-icon.current { background: #00A859; color: white; }
+    .step-icon.pending { background: #F1F5F9; color: #94A3B8; }
+    
+    .step-content {
+      flex: 1;
+      padding-top: 0;
+    }
+    
+    .step-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 1px;
+    }
+    
+    .step-title.pending { color: #94A3B8; }
+    
+    .step-desc {
+      font-size: 11px;
+      color: #64748B;
+    }
+    
+    .step-time {
+      font-size: 10px;
+      color: #00A859;
+      font-weight: 500;
+    }
+    
+    .step-time.pending { color: #94A3B8; }
+    
+    .step-scan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 9px;
+      background: #D1FAE5;
+      color: #059669;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <!-- Header -->
+    <div class="page-header">
+      <button class="back-btn" onclick="window.location.href='home.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Mes colis</h1>
+    </div>
+    
+    <main class="content-area">
+      <div id="parcelsList"></div>
+    </main>
+    
+    <!-- Modal de suivi -->
+    <div class="modal-overlay" id="trackingModal" onclick="closeModal(event)">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-handle"></div>
+        <button class="modal-close" onclick="closeTrackingModal()">
+          <i class="fa-solid fa-times"></i>
+        </button>
+        
+        <div class="modal-header">
+          <div class="modal-tracking" id="modalTracking">YB-2024-0000</div>
+          <div class="modal-recipient" id="modalRecipient">Destinataire: Fatou Sarr</div>
+        </div>
+        
+        <!-- Détails du colis -->
+        <div class="parcel-details-section" id="parcelDetailsSection"></div>
+        
+        <!-- Zone d'action scan pour le client -->
+        <div class="scan-action-section" id="scanActionSection" style="display: none;">
+          <p class="scan-instruction" id="scanInstruction">Scannez le QR code du livreur avant de lui remettre le colis</p>
+          <button class="scan-btn" id="scanBtn" onclick="performClientScan()">
+            <i class="fa-solid fa-qrcode"></i>
+            Scanner maintenant
+          </button>
+        </div>
+        
+        <div class="tracking-timeline" id="trackingTimeline"></div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="../js/dev-tools.js"></script>
+  <script src="../js/yobal-database.js"></script>
+  <script>
+    var DB = window.YobalDB;
+    var currentParcelId = null;
+    
+    var ALL_STEPS_RELAY = [
+      { status: 'created', label: 'Colis créé', desc: 'Votre colis a été enregistré', icon: 'fa-box' },
+      { status: 'awaiting_pickup', label: 'Livreur assigné', desc: 'Un livreur va venir chercher votre colis', icon: 'fa-user-check' },
+      { status: 'picked_up', label: 'Récupéré', desc: 'Vous avez remis le colis au livreur', icon: 'fa-hand-holding-box', scanBy: 'client' },
+      { status: 'in_transit', label: 'En transit', desc: 'Le colis est en route vers le point relais', icon: 'fa-truck' },
+      { status: 'at_relay', label: 'Au point relais', desc: 'Le colis attend au point relais', icon: 'fa-store', scanBy: 'driver' },
+      { status: 'delivered', label: 'Livré', desc: 'Le colis a été remis au destinataire', icon: 'fa-circle-check', scanBy: 'relay' }
+    ];
+    
+    var ALL_STEPS_DIRECT = [
+      { status: 'created', label: 'Colis créé', desc: 'Votre colis a été enregistré', icon: 'fa-box' },
+      { status: 'awaiting_pickup', label: 'Livreur assigné', desc: 'Un livreur va venir chercher votre colis', icon: 'fa-user-check' },
+      { status: 'picked_up', label: 'Récupéré', desc: 'Vous avez remis le colis au livreur', icon: 'fa-hand-holding-box', scanBy: 'client' },
+      { status: 'in_transit', label: 'En transit', desc: 'Le colis est en route vers le destinataire', icon: 'fa-truck' },
+      { status: 'delivered', label: 'Livré', desc: 'Le colis a été remis au destinataire', icon: 'fa-circle-check', scanBy: 'driver' }
+    ];
+    
+    function getStepsForParcel(parcel) {
+      return parcel.deliveryType === 'relay' ? ALL_STEPS_RELAY : ALL_STEPS_DIRECT;
+    }
+    
+    function loadParcels() {
+      var parcels = DB.getClientParcels();
+      var container = document.getElementById('parcelsList');
+      
+      if (!parcels || parcels.length === 0) {
+        container.innerHTML = '<div class="empty-state">' +
+          '<i class="fa-solid fa-box-open"></i>' +
+          '<h3>Aucun colis</h3>' +
+          '<p>Vous n\'avez pas encore envoyé de colis</p>' +
+          '<a href="send-package.html" class="btn-primary">' +
+            '<i class="fa-solid fa-plus"></i> Envoyer un colis' +
+          '</a>' +
+        '</div>';
+        return;
+      }
+      
+      parcels.sort(function(a, b) {
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+      
+      var html = '';
+      parcels.forEach(function(parcel) {
+        var statusLabel = DB.STATUS_LABELS[parcel.status] || parcel.status;
+        var date = new Date(parcel.createdAt);
+        var dateStr = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+        var initials = parcel.recipient.name.split(' ').map(function(n) { return n.charAt(0); }).join('').substring(0, 2).toUpperCase();
+        
+        html += '<div class="parcel-item" onclick="openTracking(\'' + parcel.id + '\')">';
+        html += '<div class="parcel-avatar ' + parcel.status + '">' + initials + '</div>';
+        html += '<div class="parcel-info">';
+        html += '<div class="parcel-recipient">' + parcel.recipient.name + '</div>';
+        html += '<div class="parcel-date">' + parcel.trackingNumber + ' • ' + dateStr + '</div>';
+        html += '</div>';
+        html += '<span class="parcel-status ' + parcel.status + '">' + statusLabel + '</span>';
+        html += '</div>';
+      });
+      
+      container.innerHTML = html;
+    }
+    
+    function openTracking(parcelId) {
+      currentParcelId = parcelId;
+      var parcel = DB.getParcelById(parcelId);
+      if (!parcel) return;
+      
+      document.getElementById('modalTracking').textContent = parcel.trackingNumber;
+      document.getElementById('modalRecipient').textContent = 'Destinataire: ' + parcel.recipient.name;
+      
+      // Détails du colis
+      var detailsHtml = '';
+      detailsHtml += '<div class="detail-row"><span class="detail-label">Expéditeur</span><span class="detail-value">' + parcel.sender.name + '</span></div>';
+      detailsHtml += '<div class="detail-row"><span class="detail-label">Destinataire</span><span class="detail-value">' + parcel.recipient.name + '</span></div>';
+      detailsHtml += '<div class="detail-row"><span class="detail-label">Téléphone</span><span class="detail-value">' + parcel.recipient.phone + '</span></div>';
+      detailsHtml += '<div class="detail-row"><span class="detail-label">Montant</span><span class="detail-value">' + (parcel.price || 2500) + ' F CFA</span></div>';
+      document.getElementById('parcelDetailsSection').innerHTML = detailsHtml;
+      
+      // Section scan
+      var scanSection = document.getElementById('scanActionSection');
+      if (parcel.status === 'awaiting_pickup') {
+        scanSection.style.display = 'block';
+        document.getElementById('scanBtn').disabled = false;
+        document.getElementById('scanBtn').innerHTML = '<i class="fa-solid fa-qrcode"></i> Scanner maintenant';
+      } else {
+        scanSection.style.display = 'none';
+      }
+      
+      renderTimeline(parcel);
+      document.getElementById('trackingModal').classList.add('active');
+    }
+    
+    function performClientScan() {
+      if (!currentParcelId) return;
+      
+      var parcel = DB.getParcelById(currentParcelId);
+      if (!parcel) return;
+      
+      var scanBtn = document.getElementById('scanBtn');
+      scanBtn.disabled = true;
+      scanBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Scan en cours...';
+      
+      setTimeout(function() {
+        DB.updateParcelStatus(currentParcelId, 'picked_up', 'Colis remis au livreur');
+        
+        // Notification au point de relais SEULEMENT si c'est une livraison via point de relais
+        if (parcel.deliveryType === 'relay') {
+          var relayNotifs = JSON.parse(localStorage.getItem('yobalNotifications_relay')) || [];
+          relayNotifs.unshift({
+            id: 'notif_' + Date.now(),
+            type: 'incoming_parcel',
+            title: 'Colis en route',
+            message: 'Le colis ' + parcel.trackingNumber + ' arrive vers vous',
+            createdAt: new Date().toISOString(),
+            read: false
+          });
+          localStorage.setItem('yobalNotifications_relay', JSON.stringify(relayNotifs));
+        }
+        
+        document.getElementById('scanActionSection').innerHTML = 
+          '<div class="scan-done-badge"><i class="fa-solid fa-check-circle"></i> Scan effectué avec succès !</div>';
+        
+        var updatedParcel = DB.getParcelById(currentParcelId);
+        renderTimeline(updatedParcel);
+        loadParcels();
+        
+        setTimeout(function() {
+          var transitNote = parcel.deliveryType === 'relay' ? 'En route vers le point relais' : 'En route vers le destinataire';
+          DB.updateParcelStatus(currentParcelId, 'in_transit', transitNote);
+          var updatedParcel2 = DB.getParcelById(currentParcelId);
+          renderTimeline(updatedParcel2);
+          loadParcels();
+        }, 2000);
+        
+      }, 1500);
+    }
+    
+    function renderTimeline(parcel) {
+      var container = document.getElementById('trackingTimeline');
+      var steps = getStepsForParcel(parcel);
+      var currentStatusIndex = steps.findIndex(function(s) { return s.status === parcel.status; });
+      
+      var html = '<div class="timeline-title">Suivi du colis</div>';
+      
+      steps.forEach(function(step, index) {
+        var isCompleted = index < currentStatusIndex;
+        var isCurrent = index === currentStatusIndex;
+        var isPending = index > currentStatusIndex;
+        
+        var stepClass = isCompleted ? 'completed' : (isCurrent ? 'current' : 'pending');
+        var iconClass = isCompleted ? 'completed' : (isCurrent ? 'current' : 'pending');
+        var titleClass = isPending ? 'pending' : '';
+        
+        var historyEntry = parcel.statusHistory.find(function(h) { return h.status === step.status; });
+        var timeStr = '';
+        if (historyEntry) {
+          var time = new Date(historyEntry.timestamp);
+          timeStr = time.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + 
+                   ' à ' + time.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        } else if (isPending) {
+          timeStr = 'En attente';
+        }
+        
+        var scanBadge = '';
+        if (step.scanBy && (isCompleted || (isCurrent && historyEntry))) {
+          var scanLabels = { client: 'Scan client', driver: 'Scan livreur', relay: 'Confirmation' };
+          scanBadge = '<div class="step-scan-badge"><i class="fa-solid fa-qrcode"></i> ' + scanLabels[step.scanBy] + '</div>';
+        }
+        
+        html += '<div class="timeline-step ' + stepClass + '">' +
+          '<div class="step-icon ' + iconClass + '"><i class="fa-solid ' + step.icon + '"></i></div>' +
+          '<div class="step-content">' +
+            '<div class="step-title ' + titleClass + '">' + step.label + '</div>' +
+            '<div class="step-desc">' + step.desc + '</div>' +
+            '<div class="step-time ' + (isPending ? 'pending' : '') + '">' + timeStr + '</div>' +
+            scanBadge +
+          '</div></div>';
+      });
+      
+      container.innerHTML = html;
+    }
+    
+    function closeModal(event) {
+      if (event.target === document.getElementById('trackingModal')) {
+        closeTrackingModal();
+      }
+    }
+    
+    function closeTrackingModal() {
+      document.getElementById('trackingModal').classList.remove('active');
+      currentParcelId = null;
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      DB.init();
+      loadParcels();
+    });
+  </script>
+  
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>

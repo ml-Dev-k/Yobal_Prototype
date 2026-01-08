@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir point relais - Étape 1 - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    .mobile-container { background: #F5F7FA; position: relative; overflow: hidden; }
+    .main-content { padding: 0; }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .progress-bar {
+      display: flex;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: white;
+      gap: var(--spacing-xs);
+    }
+    .progress-step {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+    }
+    .progress-step.active { background: var(--color-primary); }
+    .progress-step.completed { background: var(--color-primary); }
+
+    .content-area {
+      padding: var(--spacing-lg);
+      padding-bottom: var(--spacing-md);
+    }
+
+    .section-card {
+      background: white;
+      border-radius: var(--border-radius-large);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-md);
+    }
+    .section-title {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+    .section-title i {
+      color: var(--color-primary);
+    }
+
+    .form-group {
+      margin-bottom: var(--spacing-md);
+    }
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    .form-label {
+      display: block;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xs);
+    }
+    .form-input {
+      width: 100%;
+      padding: var(--spacing-md);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-size: var(--font-size-base);
+      background: white;
+      transition: border-color var(--transition-fast);
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+    }
+    .form-textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    /* Type de commerce */
+    .commerce-types {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-sm);
+    }
+    .commerce-type {
+      background: var(--bg-secondary);
+      border: 2px solid transparent;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: center;
+    }
+    .commerce-type:hover {
+      border-color: var(--color-primary-light);
+    }
+    .commerce-type.selected {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+    .commerce-type i {
+      font-size: 20px;
+      margin-bottom: var(--spacing-xs);
+      color: var(--text-secondary);
+    }
+    .commerce-type.selected i {
+      color: var(--color-primary);
+    }
+    .commerce-type span {
+      font-size: 9px;
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+      line-height: 1.2;
+    }
+    .commerce-type.selected span {
+      color: var(--color-primary);
+    }
+
+    /* Champ autre commerce */
+    .autre-commerce-input {
+      margin-top: var(--spacing-sm);
+      display: none;
+    }
+    .autre-commerce-input.visible {
+      display: block;
+    }
+
+    /* Carte interactive */
+    .map-container {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      margin-bottom: var(--spacing-md);
+      border: 1px solid var(--border-color);
+    }
+    #map {
+      height: 180px;
+      width: 100%;
+    }
+    .map-instruction {
+      background: var(--bg-secondary);
+      padding: var(--spacing-sm);
+      text-align: center;
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+    }
+    .map-instruction i {
+      color: var(--color-primary);
+      margin-right: var(--spacing-xs);
+    }
+
+    /* Adresse sélectionnée */
+    .selected-address {
+      background: var(--color-primary-light);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      display: none;
+    }
+    .selected-address.visible {
+      display: block;
+    }
+    .selected-address-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-xs);
+    }
+    .selected-address-header i {
+      color: var(--color-primary);
+    }
+    .selected-address-header span {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-sm);
+      color: var(--color-primary);
+    }
+    .selected-address-text {
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+    }
+
+    /* Horaires */
+    .hours-grid {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: var(--spacing-sm);
+      align-items: center;
+    }
+    .hours-day {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      min-width: 50px;
+    }
+    .hours-input {
+      padding: var(--spacing-sm);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-small);
+      font-size: var(--font-size-sm);
+      text-align: center;
+    }
+
+    /* Photo upload */
+    .photo-upload {
+      border: 2px dashed var(--border-color);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-xl);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      background: var(--bg-secondary);
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-upload:hover {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+    .photo-upload.has-photo {
+      padding: 0;
+      border-style: solid;
+      border-color: var(--color-primary);
+    }
+    .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-sm);
+      color: var(--text-secondary);
+    }
+    .photo-placeholder i {
+      font-size: 32px;
+      color: var(--color-primary);
+    }
+    .photo-placeholder span {
+      font-size: var(--font-size-sm);
+    }
+    .photo-preview {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-hint {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      margin-top: var(--spacing-sm);
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .footer-actions {
+      padding: var(--spacing-md) var(--spacing-lg);
+      padding-bottom: var(--spacing-lg);
+      background: #F5F7FA;
+    }
+    .btn-next {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='home.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Devenir point relais</h1>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    </div>
+
+    <main class="content-area">
+      <!-- Informations du responsable -->
+      <div class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-user"></i>
+          Responsable du point relais
+        </h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prénom *</label>
+            <input type="text" class="form-input" id="firstName" placeholder="Votre prénom">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom *</label>
+            <input type="text" class="form-input" id="lastName" placeholder="Votre nom">
+          </div>
+        </div>
+      </div>
+
+      <!-- Informations du commerce -->
+      <div class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-store"></i>
+          Informations du commerce
+        </h2>
+        
+        <div class="form-group">
+          <label class="form-label">Nom du commerce *</label>
+          <input type="text" class="form-input" id="commerceName" placeholder="Ex: Boutique Chez Fatou">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Type de commerce *</label>
+          <div class="commerce-types" id="commerceTypes">
+            <div class="commerce-type" data-type="boutique" onclick="selectCommerce('boutique')">
+              <i class="fa-solid fa-shop"></i>
+              <span>Boutique</span>
+            </div>
+            <div class="commerce-type" data-type="superette" onclick="selectCommerce('superette')">
+              <i class="fa-solid fa-basket-shopping"></i>
+              <span>Supérette</span>
+            </div>
+            <div class="commerce-type" data-type="pharmacie" onclick="selectCommerce('pharmacie')">
+              <i class="fa-solid fa-prescription-bottle-medical"></i>
+              <span>Pharmacie</span>
+            </div>
+            <div class="commerce-type" data-type="pressing" onclick="selectCommerce('pressing')">
+              <i class="fa-solid fa-shirt"></i>
+              <span>Pressing</span>
+            </div>
+            <div class="commerce-type" data-type="restaurant" onclick="selectCommerce('restaurant')">
+              <i class="fa-solid fa-utensils"></i>
+              <span>Restaurant</span>
+            </div>
+            <div class="commerce-type" data-type="coiffure" onclick="selectCommerce('coiffure')">
+              <i class="fa-solid fa-scissors"></i>
+              <span>Salon coiffure</span>
+            </div>
+            <div class="commerce-type" data-type="couture" onclick="selectCommerce('couture')">
+              <i class="fa-solid fa-vest"></i>
+              <span>Atelier couture</span>
+            </div>
+            <div class="commerce-type" data-type="cyber" onclick="selectCommerce('cyber')">
+              <i class="fa-solid fa-computer"></i>
+              <span>Cyber café</span>
+            </div>
+            <div class="commerce-type" data-type="autre" onclick="selectCommerce('autre')">
+              <i class="fa-solid fa-ellipsis"></i>
+              <span>Autre</span>
+            </div>
+          </div>
+          <div class="autre-commerce-input" id="autreCommerceInput">
+            <input type="text" class="form-input" id="autreCommerceName" placeholder="Précisez le type de commerce...">
+          </div>
+        </div>
+      </div>
+
+      <!-- Adresse du point relais avec carte -->
+      <div class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-location-dot"></i>
+          Adresse du point relais
+        </h2>
+        
+        <div class="form-group" style="margin-bottom: var(--spacing-sm);">
+          <div style="position: relative;">
+            <i class="fa-solid fa-search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary);"></i>
+            <input type="text" class="form-input" id="mapSearchInput" placeholder="Rechercher un lieu..." style="padding-left: 40px;">
+          </div>
+        </div>
+        
+        <div class="map-container">
+          <div id="map"></div>
+          <div class="map-instruction">
+            <i class="fa-solid fa-hand-pointer"></i>
+            Cliquez sur la carte pour placer votre point relais
+          </div>
+        </div>
+
+        <div class="selected-address" id="selectedAddress">
+          <div class="selected-address-header">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Position sélectionnée</span>
+          </div>
+          <div class="selected-address-text" id="selectedAddressText">-</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Adresse complète *</label>
+          <input type="text" class="form-input" id="address" placeholder="Numéro et rue">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Quartier *</label>
+            <input type="text" class="form-input" id="neighborhood" placeholder="Ex: Médina">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ville *</label>
+            <input type="text" class="form-input" id="city" placeholder="Ex: Dakar">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Repère (optionnel)</label>
+          <textarea class="form-input form-textarea" id="landmark" placeholder="Ex: En face de la mosquée, à côté de la station Total..."></textarea>
+        </div>
+      </div>
+
+      <!-- Horaires d'ouverture -->
+      <div class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-clock"></i>
+          Horaires d'ouverture
+        </h2>
+        
+        <div class="hours-grid">
+          <span class="hours-day">Lun-Ven</span>
+          <input type="time" class="hours-input" id="weekdayOpen" value="08:00">
+          <input type="time" class="hours-input" id="weekdayClose" value="20:00">
+          
+          <span class="hours-day">Sam</span>
+          <input type="time" class="hours-input" id="satOpen" value="08:00">
+          <input type="time" class="hours-input" id="satClose" value="18:00">
+          
+          <span class="hours-day">Dim</span>
+          <input type="time" class="hours-input" id="sunOpen" value="09:00">
+          <input type="time" class="hours-input" id="sunClose" value="14:00">
+        </div>
+      </div>
+
+      <!-- Photo de la devanture -->
+      <div class="section-card">
+        <h2 class="section-title">
+          <i class="fa-solid fa-camera"></i>
+          Photo de la devanture
+        </h2>
+        <div class="form-group">
+          <label class="form-label">Photo du commerce *</label>
+          <div class="photo-upload" id="photoUpload" onclick="triggerPhotoUpload()">
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <i class="fa-solid fa-camera"></i>
+              <span>Cliquez pour ajouter une photo</span>
+            </div>
+            <img id="photoPreview" class="photo-preview" style="display: none;">
+          </div>
+          <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="handlePhotoUpload(this)">
+          <p class="photo-hint">Prenez une photo claire de la devanture de votre commerce</p>
+        </div>
+      </div>
+    </main>
+
+    <div class="footer-actions">
+      <button class="btn btn-primary btn-next" onclick="goToStep2()">
+        Continuer <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    var selectedCommerce = null;
+    var selectedLocation = null;
+    var map = null;
+    var marker = null;
+    var photoUploaded = false;
+    var photoData = null;
+
+    // Initialiser la carte
+    function initMap() {
+      map = L.map('map').setView([14.6928, -17.4467], 13); // Dakar par défaut
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+
+      // Clic sur la carte
+      map.on('click', function(e) {
+        placeMarker(e.latlng);
+      });
+
+      // Géolocalisation
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          var lat = position.coords.latitude;
+          var lng = position.coords.longitude;
+          map.setView([lat, lng], 15);
+        });
+      }
+      
+      // Barre de recherche
+      var searchInput = document.getElementById('mapSearchInput');
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          searchLocation(this.value);
+        }
+      });
+    }
+    
+    // Rechercher un lieu sur la carte
+    function searchLocation(query) {
+      if (!query.trim()) return;
+      
+      // Ajouter Dakar, Sénégal pour de meilleurs résultats locaux
+      var searchQuery = query + ', Dakar, Sénégal';
+      
+      fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(searchQuery) + '&limit=1')
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+          if (data && data.length > 0) {
+            var lat = parseFloat(data[0].lat);
+            var lng = parseFloat(data[0].lon);
+            map.setView([lat, lng], 16);
+            placeMarker({ lat: lat, lng: lng });
+            
+            // Remplir les champs d'adresse si disponibles
+            if (data[0].display_name) {
+              var parts = data[0].display_name.split(',');
+              if (parts.length > 0) {
+                document.getElementById('address').value = parts[0].trim();
+              }
+              if (parts.length > 1) {
+                document.getElementById('neighborhood').value = parts[1].trim();
+              }
+              document.getElementById('city').value = 'Dakar';
+            }
+          } else {
+            if (window.YobalPopup) {
+              window.YobalPopup.info('Aucun résultat trouvé. Essayez avec une autre recherche.');
+            }
+          }
+        })
+        .catch(function(error) {
+          console.error('Erreur de recherche:', error);
+        });
+    }
+
+    function placeMarker(latlng) {
+      selectedLocation = latlng;
+
+      if (marker) {
+        marker.setLatLng(latlng);
+      } else {
+        var customIcon = L.divIcon({
+          className: 'custom-marker',
+          html: '<div style="background: #00A859; width: 30px; height: 30px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-store" style="color: white; font-size: 14px;"></i></div>',
+          iconSize: [30, 30],
+          iconAnchor: [15, 15]
+        });
+        marker = L.marker(latlng, { icon: customIcon }).addTo(map);
+      }
+
+      // Afficher l'adresse sélectionnée
+      document.getElementById('selectedAddress').classList.add('visible');
+      document.getElementById('selectedAddressText').textContent = 
+        'Lat: ' + latlng.lat.toFixed(6) + ', Lng: ' + latlng.lng.toFixed(6);
+    }
+
+    function selectCommerce(type) {
+      selectedCommerce = type;
+      var types = document.querySelectorAll('.commerce-type');
+      types.forEach(function(t) {
+        t.classList.remove('selected');
+      });
+      document.querySelector('[data-type="' + type + '"]').classList.add('selected');
+
+      // Afficher le champ "autre" si nécessaire
+      var autreInput = document.getElementById('autreCommerceInput');
+      if (type === 'autre') {
+        autreInput.classList.add('visible');
+      } else {
+        autreInput.classList.remove('visible');
+      }
+    }
+
+    function goToStep2() {
+      var firstName = document.getElementById('firstName').value.trim();
+      var lastName = document.getElementById('lastName').value.trim();
+      var commerceName = document.getElementById('commerceName').value.trim();
+      var address = document.getElementById('address').value.trim();
+      var neighborhood = document.getElementById('neighborhood').value.trim();
+      var city = document.getElementById('city').value.trim();
+
+      if (!firstName || !lastName) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez remplir les informations du responsable');
+        } else {
+          alert('Veuillez remplir les informations du responsable');
+        }
+        return;
+      }
+      if (!commerceName || !selectedCommerce) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez remplir les informations du commerce');
+        } else {
+          alert('Veuillez remplir les informations du commerce');
+        }
+        return;
+      }
+      if (selectedCommerce === 'autre' && !document.getElementById('autreCommerceName').value.trim()) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez préciser le type de commerce');
+        } else {
+          alert('Veuillez préciser le type de commerce');
+        }
+        return;
+      }
+      if (!selectedLocation) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez sélectionner l\'emplacement de votre commerce sur la carte');
+        } else {
+          alert('Veuillez sélectionner l\'emplacement de votre commerce sur la carte');
+        }
+        return;
+      }
+      if (!address || !neighborhood || !city) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez remplir l\'adresse du point relais');
+        } else {
+          alert('Veuillez remplir l\'adresse du point relais');
+        }
+        return;
+      }
+      if (!photoUploaded) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez ajouter une photo de la devanture de votre commerce');
+        } else {
+          alert('Veuillez ajouter une photo de la devanture de votre commerce');
+        }
+        return;
+      }
+
+      // Récupérer le téléphone depuis le profil utilisateur
+      var currentUser = JSON.parse(localStorage.getItem('currentUser')) || {};
+
+      // Sauvegarder les données
+      var relayData = {
+        manager: {
+          firstName: firstName,
+          lastName: lastName,
+          phone: currentUser.phone || ''
+        },
+        commerce: {
+          name: commerceName,
+          type: selectedCommerce,
+          typeName: selectedCommerce === 'autre' ? document.getElementById('autreCommerceName').value.trim() : selectedCommerce
+        },
+        address: {
+          street: address,
+          neighborhood: neighborhood,
+          city: city,
+          landmark: document.getElementById('landmark').value.trim(),
+          location: {
+            lat: selectedLocation.lat,
+            lng: selectedLocation.lng
+          }
+        },
+        hours: {
+          weekday: {
+            open: document.getElementById('weekdayOpen').value,
+            close: document.getElementById('weekdayClose').value
+          },
+          saturday: {
+            open: document.getElementById('satOpen').value,
+            close: document.getElementById('satClose').value
+          },
+          sunday: {
+            open: document.getElementById('sunOpen').value,
+            close: document.getElementById('sunClose').value
+          }
+        },
+        storefrontPhoto: photoData
+      };
+      localStorage.setItem('relayApplication', JSON.stringify(relayData));
+      
+      // Sauvegarder aussi dans les documents pour l'étape 2
+      var docs = JSON.parse(localStorage.getItem('relayDocuments')) || {};
+      docs['photo-commerce'] = 'photo_devanture.jpg';
+      localStorage.setItem('relayDocuments', JSON.stringify(docs));
+      
+      window.location.href = 'become-relay-step2.html';
+    }
+
+    // Pré-remplir avec les données utilisateur si disponibles
+    function prefillUserData() {
+      var currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (currentUser) {
+        if (currentUser.firstName) document.getElementById('firstName').value = currentUser.firstName;
+        if (currentUser.lastName) document.getElementById('lastName').value = currentUser.lastName;
+      }
+    }
+
+    // Photo de la devanture
+    function triggerPhotoUpload() {
+      document.getElementById('photoInput').click();
+    }
+
+    function handlePhotoUpload(input) {
+      if (input.files && input.files[0]) {
+        var file = input.files[0];
+        var reader = new FileReader();
+        
+        reader.onload = function(e) {
+          photoData = e.target.result;
+          photoUploaded = true;
+          
+          var preview = document.getElementById('photoPreview');
+          var placeholder = document.getElementById('photoPlaceholder');
+          var uploadContainer = document.getElementById('photoUpload');
+          
+          preview.src = photoData;
+          preview.style.display = 'block';
+          placeholder.style.display = 'none';
+          uploadContainer.classList.add('has-photo');
+        };
+        
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Initialiser
+    initMap();
+    prefillUserData();
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>

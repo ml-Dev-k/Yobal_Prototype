@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Options de livraison - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container { background: #F5F7FA; }
+    .main-content { padding: 0; }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .progress-bar {
+      display: flex;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: white;
+      gap: var(--spacing-xs);
+    }
+    .progress-step {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+    }
+    .progress-step.active,
+    .progress-step.completed { background: var(--color-primary); }
+
+    .content-area { padding: var(--spacing-lg); }
+
+    .section-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-md);
+    }
+
+    /* Options de livraison */
+    .option-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-sm);
+      cursor: pointer;
+      border: 2px solid var(--border-color);
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+    .option-card:hover { border-color: var(--color-primary); }
+    .option-card.selected {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+    .option-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-xl);
+      color: var(--color-primary);
+    }
+    .option-card.selected .option-icon {
+      background: var(--color-primary);
+      color: white;
+    }
+    .option-info { flex: 1; }
+    .option-title {
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 2px;
+    }
+    .option-desc {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+    .option-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    .option-card.selected .option-check {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    /* Section */
+    .options-section {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+    }
+    .options-title {
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-md);
+    }
+
+    /* Checkboxes */
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-sm) 0;
+      cursor: pointer;
+    }
+    .checkbox-box {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      flex-shrink: 0;
+    }
+    .checkbox-item.checked .checkbox-box {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+    .checkbox-label { flex: 1; }
+    .checkbox-desc {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Estimation taille */
+    .size-options { margin-top: var(--spacing-md); }
+    .size-row {
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-md);
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      margin-bottom: var(--spacing-sm);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition-fast);
+    }
+    .size-row:hover { border-color: var(--color-primary); }
+    .size-row.selected {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+    .size-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-bold);
+      margin-right: var(--spacing-md);
+      color: var(--color-primary);
+    }
+    .size-row.selected .size-badge {
+      background: var(--color-primary);
+      color: white;
+    }
+    .size-examples {
+      flex: 1;
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+    .size-examples strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Poids */
+    .weight-input {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-md);
+    }
+    .weight-field {
+      flex: 1;
+      padding: var(--spacing-md);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-size: var(--font-size-base);
+    }
+    .weight-unit {
+      font-weight: var(--font-weight-medium);
+      color: var(--text-secondary);
+    }
+
+    /* Créneaux horaires */
+    .time-hint {
+      background: var(--color-primary-light);
+      padding: var(--spacing-md);
+      border-radius: var(--border-radius);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-size: var(--font-size-sm);
+      color: var(--color-primary-dark);
+    }
+    .time-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+    .time-option {
+      padding: var(--spacing-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+    .time-option:hover { border-color: var(--color-primary); }
+    .time-option.selected {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: white;
+    }
+    .time-option-radio {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .time-option.selected .time-option-radio {
+      border-color: white;
+      background: white;
+    }
+    .time-option.selected .time-option-radio::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: var(--color-primary);
+      border-radius: 50%;
+    }
+
+    /* Créneau personnalisé */
+    .custom-time {
+      display: none;
+      margin-top: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: white;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+    }
+    .custom-time.active { display: block; }
+    .custom-time-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+    }
+    .custom-time-field {
+      flex: 1;
+    }
+    .custom-time-label {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xs);
+    }
+    .custom-time-input {
+      width: 100%;
+      padding: var(--spacing-md);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-size: var(--font-size-base);
+    }
+
+    /* Photo upload */
+    .photo-upload {
+      background: var(--bg-secondary);
+      border: 2px dashed var(--border-color);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-xl);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      overflow: hidden;
+    }
+    .photo-upload:hover {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+    .photo-upload i {
+      font-size: 48px;
+      color: var(--text-light);
+      margin-bottom: var(--spacing-sm);
+    }
+    .photo-upload p {
+      color: var(--text-secondary);
+      margin: 0 0 4px 0;
+      font-weight: var(--font-weight-medium);
+    }
+    .photo-upload span {
+      font-size: var(--font-size-sm);
+      color: var(--text-light);
+    }
+    .photo-upload img {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: var(--border-radius);
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      font-size: var(--font-size-lg);
+      padding: var(--spacing-lg);
+      margin-top: var(--spacing-lg);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='send-package-items.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Informations supplémentaires</h1>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+    </div>
+
+    <main class="content-area">
+      <!-- Photo du colis -->
+      <div class="options-section" style="margin-bottom: var(--spacing-lg);">
+        <div class="options-title">Photo du colis</div>
+        <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+          <div id="photoPreview">
+            <i class="fa-solid fa-camera"></i>
+            <p>Prenez une photo de votre colis</p>
+            <span>Cela aide le livreur à l'identifier</span>
+          </div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" capture="environment" onchange="handlePhoto(this)" style="display: none;">
+      </div>
+
+      <h2 class="section-title">Lieu de livraison</h2>
+
+      <div class="option-card selected" onclick="selectDelivery('relay', this)">
+        <div class="option-icon"><i class="fa-solid fa-store"></i></div>
+        <div class="option-info">
+          <div class="option-title">Point relais</div>
+          <div class="option-desc">Proche du destinataire</div>
+        </div>
+        <div class="option-check"><i class="fa-solid fa-check"></i></div>
+      </div>
+
+      <div class="option-card" onclick="selectDelivery('address', this)">
+        <div class="option-icon"><i class="fa-solid fa-house"></i></div>
+        <div class="option-info">
+          <div class="option-title">Adresse du destinataire</div>
+          <div class="option-desc">Livraison à domicile</div>
+        </div>
+        <div class="option-check"><i class="fa-solid fa-check"></i></div>
+      </div>
+
+      <!-- Options du colis -->
+      <div class="options-section">
+        <div class="options-title">Options du colis</div>
+        <div class="checkbox-item" onclick="toggleOption(this, 'fragile')">
+          <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+          <div>
+            <div class="checkbox-label">Colis fragile</div>
+            <div class="checkbox-desc">Manipulation avec précaution</div>
+          </div>
+        </div>
+        <div class="checkbox-item" onclick="toggleOption(this, 'urgent')">
+          <div class="checkbox-box"><i class="fa-solid fa-check"></i></div>
+          <div>
+            <div class="checkbox-label">Colis urgent</div>
+            <div class="checkbox-desc">Livraison prioritaire</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estimation de la taille -->
+      <div class="options-section">
+        <div class="options-title">Estimation de la taille du colis</div>
+        <div class="size-options">
+          <div class="size-row" onclick="selectSize('S', this)">
+            <div class="size-badge">S</div>
+            <div class="size-examples">
+              <strong>Petit</strong>
+              Téléphone, chargeur, enveloppe, tablette, bijou
+            </div>
+          </div>
+          <div class="size-row" onclick="selectSize('M', this)">
+            <div class="size-badge">M</div>
+            <div class="size-examples">
+              <strong>Moyen</strong>
+              Ordinateur portable, sac à main, chaussures, livre
+            </div>
+          </div>
+          <div class="size-row" onclick="selectSize('L', this)">
+            <div class="size-badge">L</div>
+            <div class="size-examples">
+              <strong>Grand</strong>
+              Valise cabine, micro-ondes, console de jeux
+            </div>
+          </div>
+          <div class="size-row" onclick="selectSize('XL', this)">
+            <div class="size-badge">XL</div>
+            <div class="size-examples">
+              <strong>Très grand</strong>
+              Télévision, grande valise, équipement sportif
+            </div>
+          </div>
+          <div class="size-row" onclick="selectSize('XXL', this)">
+            <div class="size-badge">XXL</div>
+            <div class="size-examples">
+              <strong>Très volumineux</strong>
+              Vélo, meuble démonté, gros électroménager
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Poids estimé -->
+      <div class="options-section">
+        <div class="options-title">Poids approximatif</div>
+        <div class="weight-input">
+          <input type="number" class="weight-field" id="weightInput" placeholder="Ex: 5" min="0" step="0.5">
+          <span class="weight-unit">kg</span>
+        </div>
+      </div>
+
+      <!-- Créneau de récupération -->
+      <div class="options-section">
+        <div class="options-title">Créneau de récupération</div>
+        <div class="time-hint">
+          <i class="fa-solid fa-lightbulb"></i>
+          Plus votre créneau est flexible, plus le prix peut être réduit
+        </div>
+        
+        <div class="time-options">
+          <div class="time-option selected" onclick="selectTimeOption('flexible', this)">
+            <div class="time-option-radio"></div>
+            <span>Flexible (meilleur prix)</span>
+          </div>
+          <div class="time-option" onclick="selectTimeOption('now', this)">
+            <div class="time-option-radio"></div>
+            <span>Tout de suite</span>
+          </div>
+          <div class="time-option" onclick="selectTimeOption('custom', this)">
+            <div class="time-option-radio"></div>
+            <span>Choisir un créneau</span>
+          </div>
+        </div>
+
+        <div class="custom-time" id="customTime">
+          <div class="custom-time-row">
+            <div class="custom-time-field">
+              <div class="custom-time-label">Heure de début</div>
+              <input type="time" class="custom-time-input" id="timeStart" onchange="validateTime()">
+            </div>
+            <div class="custom-time-field">
+              <div class="custom-time-label">Heure de fin</div>
+              <input type="time" class="custom-time-input" id="timeEnd" onchange="validateTime()">
+            </div>
+          </div>
+          <p id="timeError" style="color: var(--color-error); font-size: var(--font-size-sm); margin-top: var(--spacing-sm); display: none;">
+            L'intervalle doit être d'au moins 1 heure
+          </p>
+        </div>
+      </div>
+
+      <button class="btn send-btn" onclick="goToSummary()">
+        Voir le récapitulatif <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </main>
+  </div>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    var deliveryType = 'relay';
+    var options = { fragile: false, urgent: false };
+    var selectedSize = '';
+    var timeOption = 'flexible';
+    var customTimeStart = '';
+    var customTimeEnd = '';
+    var packagePhoto = null;
+
+    function handlePhoto(input) {
+      if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          packagePhoto = e.target.result;
+          document.getElementById('photoPreview').innerHTML = '<img src="' + packagePhoto + '" alt="Photo du colis"><p style="margin-top: var(--spacing-sm);">Appuyez pour changer la photo</p>';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function selectDelivery(type, el) {
+      deliveryType = type;
+      document.querySelectorAll('.option-card').forEach(function(card) {
+        card.classList.remove('selected');
+      });
+      el.classList.add('selected');
+    }
+
+    function toggleOption(el, option) {
+      el.classList.toggle('checked');
+      options[option] = el.classList.contains('checked');
+    }
+
+    function selectSize(size, el) {
+      selectedSize = size;
+      document.querySelectorAll('.size-row').forEach(function(row) {
+        row.classList.remove('selected');
+      });
+      el.classList.add('selected');
+    }
+
+    function selectTimeOption(option, el) {
+      timeOption = option;
+      document.querySelectorAll('.time-option').forEach(function(opt) {
+        opt.classList.remove('selected');
+      });
+      el.classList.add('selected');
+      
+      document.getElementById('customTime').classList.toggle('active', option === 'custom');
+    }
+
+    function validateTime() {
+      var start = document.getElementById('timeStart').value;
+      var end = document.getElementById('timeEnd').value;
+      var error = document.getElementById('timeError');
+      
+      if (start && end) {
+        var startMinutes = parseInt(start.split(':')[0]) * 60 + parseInt(start.split(':')[1]);
+        var endMinutes = parseInt(end.split(':')[0]) * 60 + parseInt(end.split(':')[1]);
+        var diff = endMinutes - startMinutes;
+        
+        if (diff < 60) {
+          error.style.display = 'block';
+          return false;
+        } else {
+          error.style.display = 'none';
+          customTimeStart = start;
+          customTimeEnd = end;
+          return true;
+        }
+      }
+      return true;
+    }
+
+    function goToSummary() {
+      if (!selectedSize) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez estimer la taille du colis');
+        } else {
+          alert('Veuillez estimer la taille du colis');
+        }
+        return;
+      }
+      
+      if (timeOption === 'custom' && !validateTime()) {
+        return;
+      }
+
+      var deliveryOptions = {
+        deliveryType: deliveryType,
+        options: options,
+        size: selectedSize,
+        weight: document.getElementById('weightInput').value || 'Non spécifié',
+        timeOption: timeOption,
+        customTime: timeOption === 'custom' ? customTimeStart + ' - ' + customTimeEnd : null,
+        photo: packagePhoto
+      };
+      
+      localStorage.setItem('deliveryOptions', JSON.stringify(deliveryOptions));
+      window.location.href = 'send-package-summary.html';
+    }
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>

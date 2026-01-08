@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir livreur - Signature du contrat - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container { background: #F5F7FA; position: relative; overflow: hidden; }
+    .main-content { padding: 0; }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .progress-bar {
+      display: flex;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: white;
+      gap: var(--spacing-xs);
+    }
+    .progress-step {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+    }
+    .progress-step.active { background: var(--color-primary); }
+    .progress-step.completed { background: var(--color-primary); }
+
+    .content-area {
+      padding: var(--spacing-lg);
+      padding-bottom: var(--spacing-md);
+    }
+
+    /* Contract header */
+    .contract-header {
+      text-align: center;
+      margin-bottom: var(--spacing-lg);
+    }
+    .contract-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-md);
+      font-size: 28px;
+      color: white;
+    }
+    .contract-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-xs);
+    }
+    .contract-subtitle {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Contract content */
+    .contract-box {
+      background: white;
+      border-radius: var(--border-radius-large);
+      margin-bottom: var(--spacing-md);
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+    }
+    .contract-content {
+      padding: var(--spacing-lg);
+      font-size: var(--font-size-sm);
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+    .contract-section {
+      margin-bottom: var(--spacing-lg);
+    }
+    .contract-section:last-child {
+      margin-bottom: 0;
+    }
+    .contract-section-title {
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-sm);
+      font-size: var(--font-size-sm);
+    }
+    .contract-section p {
+      margin-bottom: var(--spacing-sm);
+    }
+    .contract-section ul {
+      margin: var(--spacing-sm) 0;
+      padding-left: var(--spacing-lg);
+    }
+    .contract-section li {
+      margin-bottom: var(--spacing-xs);
+    }
+    .contract-highlight {
+      background: #FFF3E0;
+      padding: var(--spacing-sm);
+      border-radius: var(--border-radius-small);
+      border-left: 3px solid #FF9800;
+      margin: var(--spacing-sm) 0;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      text-align: center;
+      padding: var(--spacing-sm);
+      background: var(--bg-secondary);
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      border-radius: 0 0 var(--border-radius-large) var(--border-radius-large);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-xs);
+    }
+    .scroll-indicator.hidden {
+      display: none;
+    }
+
+    /* Checkbox */
+    .checkbox-container {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-md);
+      cursor: pointer;
+      border: 2px solid var(--border-color);
+      transition: border-color var(--transition-fast);
+    }
+    .checkbox-container.checked {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+    }
+    .checkbox {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+    .checkbox.checked {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+    .checkbox i {
+      color: white;
+      font-size: 12px;
+      opacity: 0;
+    }
+    .checkbox.checked i {
+      opacity: 1;
+    }
+    .checkbox-label {
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Contact support */
+    .support-box {
+      background: #E3F2FD;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      text-align: center;
+    }
+    .support-box p {
+      font-size: var(--font-size-sm);
+      color: #1565C0;
+      margin-bottom: var(--spacing-sm);
+    }
+    .support-btn {
+      background: white;
+      color: #1976D2;
+      border: 1px solid #1976D2;
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--border-radius-small);
+      font-size: var(--font-size-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+    .support-btn:hover {
+      background: #1976D2;
+      color: white;
+    }
+
+    /* Footer */
+    .footer-actions {
+      padding: var(--spacing-md) var(--spacing-lg);
+      padding-bottom: var(--spacing-lg);
+      background: #F5F7FA;
+    }
+    .btn-sign {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+    }
+    .btn-sign:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* OTP Modal */
+    .otp-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-lg);
+      pointer-events: none;
+      transition: background 0.3s ease;
+    }
+    .otp-overlay.active {
+      background: rgba(0, 0, 0, 0.5);
+      pointer-events: auto;
+    }
+    .otp-modal {
+      background: white;
+      border-radius: var(--border-radius-large);
+      padding: var(--spacing-xl);
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      transform: scale(0.9);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .otp-overlay.active .otp-modal {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .otp-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--color-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--spacing-md);
+      font-size: 28px;
+      color: var(--color-primary);
+    }
+    .otp-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-xs);
+    }
+    .otp-text {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+    }
+    .otp-inputs {
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-lg);
+    }
+    .otp-input {
+      width: 48px;
+      height: 56px;
+      border: 2px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      text-align: center;
+      outline: none;
+    }
+    .otp-input:focus {
+      border-color: var(--color-primary);
+    }
+    .otp-resend {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+    }
+    .otp-resend a {
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+    .otp-btn {
+      width: 100%;
+    }
+
+    /* Success overlay */
+    .success-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: white;
+      z-index: 20000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--spacing-xl);
+    }
+    .success-overlay.active {
+      display: flex;
+    }
+    .success-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-xl);
+      animation: bounceIn 0.5s ease;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .success-icon i {
+      font-size: 48px;
+      color: white;
+    }
+    .success-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-primary);
+    }
+    .success-text {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-md);
+      max-width: 280px;
+    }
+    .email-sent-info {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      background: var(--color-primary-light);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--border-radius);
+      margin-bottom: var(--spacing-xl);
+      color: var(--color-primary);
+      font-size: var(--font-size-sm);
+    }
+    .email-sent-info i {
+      font-size: var(--font-size-lg);
+    }
+    .success-btn {
+      width: 100%;
+      max-width: 280px;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='become-driver-step3.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Signature du contrat</h1>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step completed"></div>
+      <div class="progress-step active"></div>
+    </div>
+
+    <main class="content-area">
+      <div class="contract-header">
+        <div class="contract-icon">
+          <i class="fa-solid fa-file-signature"></i>
+        </div>
+        <h2 class="contract-title">Contrat de partenariat</h2>
+        <p class="contract-subtitle">Lisez attentivement les termes du contrat</p>
+      </div>
+
+      <div class="contract-box" id="contractBox">
+        <div class="contract-content">
+          <div class="contract-section">
+            <div class="contract-section-title">ARTICLE 1 — Conditions générales du partenariat</div>
+            <p>En signant ce contrat, vous acceptez de devenir partenaire livreur de la plateforme Yobal. Ce partenariat implique les responsabilités et engagements suivants :</p>
+          </div>
+
+          <div class="contract-section">
+            <div class="contract-section-title">ARTICLE 2 — Fonctionnement de la responsabilité via le système de scan</div>
+            <p>Chaque colis est suivi grâce à un système de scan QR entre deux téléphones (donneur → receveur). Chaque scan est :</p>
+            <ul>
+              <li>Horodaté automatiquement</li>
+              <li>Associé à votre compte</li>
+              <li>Enregistré comme preuve officielle</li>
+            </ul>
+            <div class="contract-highlight">
+              <strong>Important :</strong> Celui qui détient le colis après le scan est responsable du colis.
+            </div>
+          </div>
+
+          <div class="contract-section">
+            <div class="contract-section-title">ARTICLE 3 — Récupération d'un colis</div>
+            <p>Lorsque vous récupérez un colis chez un client :</p>
+            <ul>
+              <li>L'application génère un QR code sur votre téléphone</li>
+              <li>Le client scanne ce QR code</li>
+              <li>Le colis est désormais sous votre responsabilité</li>
+            </ul>
+          </div>
+
+          <div class="contract-section">
+            <div class="contract-section-title">ARTICLE 4 — Livraison d'un colis</div>
+            <p>Lorsque vous livrez un colis au destinataire :</p>
+            <ul>
+              <li>Vous scannez le téléphone du destinataire</li>
+              <li>Le colis est considéré comme livré</li>
+              <li>Vous n'êtes plus responsable</li>
+            </ul>
+          </div>
+
+          <div class="contract-section">
+            <div class="contract-section-title">ARTICLE 5 — Engagements et responsabilités</div>
+            <p>En tant que livreur partenaire, vous vous engagez à :</p>
+            <ul>
+              <li>Respecter les standards et procédures de livraison</li>
+              <li>Assurer la sécurité des colis confiés</li>
+              <li>Ne jamais falsifier les preuves de livraison</li>
+              <li>Signaler tout incident immédiatement</li>
+            </ul>
+            <div class="contract-highlight">
+              <strong>Attention :</strong> Toute tentative de fraude, vol ou falsification expose le partenaire à :
+              <ul>
+                <li>La suspension immédiate du compte</li>
+                <li>Des poursuites civiles</li>
+                <li>Des poursuites pénales conformément aux lois en vigueur</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="contract-section">
+            <div class="contract-section-title">ARTICLE 6 — Validité juridique</div>
+            <p>Conformément à la loi sénégalaise sur les transactions électroniques (Loi n°2008-08), la signature électronique et les contrats conclus par voie électronique ont la même valeur juridique que les écrits papier.</p>
+            <p>Les documents fournis et cette signature électronique constituent un dossier juridique exploitable.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator" id="scrollIndicator">
+        <i class="fa-solid fa-chevron-down"></i> Faites défiler pour lire la suite
+      </div>
+
+      <!-- Checkbox -->
+      <div class="checkbox-container" id="checkboxContainer" onclick="toggleCheckbox()">
+        <div class="checkbox" id="checkbox">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="checkbox-label">
+          J'ai lu, compris et accepté l'intégralité des termes du contrat de partenariat
+        </div>
+      </div>
+
+      <!-- Support -->
+      <div class="support-box">
+        <p>Vous avez un doute ou une question avant de signer ?</p>
+        <button class="support-btn" onclick="contactSupport()">
+          <i class="fa-solid fa-headset"></i> Contacter Yobal
+        </button>
+      </div>
+    </main>
+
+    <div class="footer-actions">
+      <button class="btn btn-sign" id="btnSign" onclick="openOtpModal()" disabled>
+        <i class="fa-solid fa-signature"></i>
+        Signer électroniquement le contrat
+      </button>
+    </div>
+
+    <!-- OTP Modal -->
+    <div class="otp-overlay" id="otpOverlay" onclick="closeOtpModal(event)">
+      <div class="otp-modal" onclick="event.stopPropagation()">
+        <div class="otp-icon">
+          <i class="fa-solid fa-mobile-screen"></i>
+        </div>
+        <h3 class="otp-title">Vérification par code</h3>
+        <p class="otp-text">Un code de vérification a été envoyé par SMS au numéro associé à votre compte</p>
+        <div class="otp-inputs">
+          <input type="text" class="otp-input" maxlength="1" id="otp1" oninput="handleOtpInput(1)">
+          <input type="text" class="otp-input" maxlength="1" id="otp2" oninput="handleOtpInput(2)">
+          <input type="text" class="otp-input" maxlength="1" id="otp3" oninput="handleOtpInput(3)">
+          <input type="text" class="otp-input" maxlength="1" id="otp4" oninput="handleOtpInput(4)">
+        </div>
+        <p class="otp-resend">Vous n'avez pas reçu le code ? <a onclick="resendOtp()">Renvoyer</a></p>
+        <button class="btn btn-primary otp-btn" onclick="verifyOtp()">
+          Confirmer la signature
+        </button>
+      </div>
+    </div>
+
+    <!-- Success overlay -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2 class="success-title">Contrat signé !</h2>
+      <p class="success-text">Votre candidature a été envoyée avec succès. Une copie du contrat signé a été envoyée à votre adresse email.</p>
+      <div class="email-sent-info">
+        <i class="fa-solid fa-envelope"></i>
+        <span id="emailSentTo">Envoyé à votre email</span>
+      </div>
+      <button class="btn btn-primary success-btn" onclick="goToStatus()">
+        Suivre ma candidature
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script src="../js/yobal-database.js"></script>
+  <script>
+    var DB = window.YobalDB;
+    DB.init();
+    
+    var isChecked = false;
+    var hasScrolledToBottom = false;
+
+    // Vérifier le scroll du contrat
+    var contractBox = document.getElementById('contractBox');
+    contractBox.addEventListener('scroll', function() {
+      var scrollTop = contractBox.scrollTop;
+      var scrollHeight = contractBox.scrollHeight;
+      var clientHeight = contractBox.clientHeight;
+      
+      if (scrollTop + clientHeight >= scrollHeight - 20) {
+        hasScrolledToBottom = true;
+        document.getElementById('scrollIndicator').classList.add('hidden');
+      }
+    });
+
+    function toggleCheckbox() {
+      if (!hasScrolledToBottom) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez lire l\'intégralité du contrat avant de l\'accepter');
+        } else {
+          alert('Veuillez lire l\'intégralité du contrat avant de l\'accepter');
+        }
+        return;
+      }
+      
+      isChecked = !isChecked;
+      var checkbox = document.getElementById('checkbox');
+      var container = document.getElementById('checkboxContainer');
+      
+      if (isChecked) {
+        checkbox.classList.add('checked');
+        container.classList.add('checked');
+      } else {
+        checkbox.classList.remove('checked');
+        container.classList.remove('checked');
+      }
+      document.getElementById('btnSign').disabled = !isChecked;
+    }
+
+    function openOtpModal() {
+      if (!isChecked) return;
+      document.getElementById('otpOverlay').classList.add('active');
+      document.getElementById('otp1').focus();
+    }
+
+    function closeOtpModal(e) {
+      if (e.target === document.getElementById('otpOverlay')) {
+        document.getElementById('otpOverlay').classList.remove('active');
+      }
+    }
+
+    function handleOtpInput(index) {
+      var input = document.getElementById('otp' + index);
+      if (input.value.length === 1 && index < 4) {
+        document.getElementById('otp' + (index + 1)).focus();
+      }
+    }
+
+    function resendOtp() {
+      if (window.YobalPopup) {
+        window.YobalPopup.success('Un nouveau code a été envoyé par SMS');
+      } else {
+        alert('Un nouveau code a été envoyé par SMS');
+      }
+    }
+
+    function verifyOtp() {
+      var otp = '';
+      for (var i = 1; i <= 4; i++) {
+        otp += document.getElementById('otp' + i).value;
+      }
+      
+      if (otp.length !== 4) {
+        if (window.YobalPopup) {
+          window.YobalPopup.warning('Veuillez entrer le code complet');
+        } else {
+          alert('Veuillez entrer le code complet');
+        }
+        return;
+      }
+
+      // Simuler la vérification (accepter n'importe quel code de 4 chiffres)
+      document.getElementById('otpOverlay').classList.remove('active');
+      
+      // Récupérer les données de la candidature
+      var driverApplication = JSON.parse(localStorage.getItem('driverApplication')) || {};
+      var driverDocuments = JSON.parse(localStorage.getItem('driverDocuments')) || {};
+      
+      // CRÉER UN NOUVEAU PROFIL LIVREUR DANS LA BASE DE DONNÉES
+      var driverProfile = DB.createDriverProfile({
+        personal: driverApplication.personal || {},
+        vehicle: driverApplication.vehicle || {},
+        documents: driverDocuments
+      });
+      
+      // Sauvegarder le statut ET l'ID du profil créé
+      localStorage.setItem('driverApplicationStatus', JSON.stringify({
+        status: 'pending',
+        submittedAt: new Date().toISOString(),
+        contractSigned: true,
+        message: 'Votre dossier est en cours d\'examen',
+        profileId: driverProfile ? driverProfile.id : null
+      }));
+
+      // Afficher le succès
+      document.getElementById('successOverlay').classList.add('active');
+    }
+
+    function goToStatus() {
+      window.location.href = 'become-driver-status.html';
+    }
+
+    function contactSupport() {
+      if (window.YobalPopup) {
+        window.YobalPopup.info('Email: support@yobal.sn\nTéléphone: +221 33 XXX XX XX\n\nNos équipes sont disponibles du lundi au vendredi de 8h à 18h.', 'Support Yobal');
+      } else {
+        alert('Support Yobal\n\nEmail: support@yobal.sn\nTéléphone: +221 33 XXX XX XX\n\nNos équipes sont disponibles du lundi au vendredi de 8h à 18h.');
+      }
+    }
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>
+

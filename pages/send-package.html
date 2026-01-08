@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Envoyer un colis - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .mobile-container { background: #F5F7FA; position: relative; overflow: hidden; }
+    .main-content { padding: 0; }
+
+    .page-header {
+      background: white;
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .back-btn:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+    }
+    .page-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+      flex: 1;
+    }
+
+    .progress-bar {
+      display: flex;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: white;
+      gap: var(--spacing-xs);
+    }
+    .progress-step {
+      flex: 1;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+    }
+    .progress-step.active { background: var(--color-primary); }
+
+    .content-area { padding: var(--spacing-lg); }
+
+    .section-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-xs);
+    }
+    .section-subtitle {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .search-container {
+      position: relative;
+      margin-bottom: var(--spacing-lg);
+    }
+    .search-input {
+      width: 100%;
+      padding: var(--spacing-md);
+      padding-left: 44px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      font-size: var(--font-size-base);
+      background: white;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+    .search-icon {
+      position: absolute;
+      left: var(--spacing-md);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+    }
+
+    .contacts-list {
+      background: white;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-md);
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--bg-secondary);
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-item:hover { background: var(--color-primary-light); }
+    
+    .contact-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary-light) 0%, #E0F5EB 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+    .contact-info { flex: 1; }
+    .contact-name {
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 2px;
+    }
+    .contact-phone {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    /* Badge Yobal */
+    .badge-yobal {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: var(--font-weight-bold);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .badge-invite {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      border: 1px solid var(--border-color);
+    }
+    .badge-invite:hover {
+      background: var(--color-secondary-light);
+      color: var(--color-secondary);
+      border-color: var(--color-secondary);
+    }
+
+    /* Contact sélectionné */
+    .selected-contact {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+      display: none;
+      border: 2px solid var(--color-primary);
+    }
+    .selected-contact.active { display: block; }
+    .selected-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+    }
+    .selected-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #00C96A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-bold);
+      color: white;
+      font-size: var(--font-size-xl);
+    }
+    .selected-info { flex: 1; }
+    .selected-name {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 2px;
+    }
+    .selected-phone { color: var(--text-secondary); }
+    .change-btn {
+      font-size: var(--font-size-sm);
+      color: var(--color-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Sync overlay - plein écran dans le conteneur mobile */
+    .sync-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: white;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: var(--spacing-xl);
+    }
+    .sync-overlay.active { display: flex; }
+    
+    .sync-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--bg-secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-xl);
+      border: 3px solid var(--color-primary);
+    }
+    .sync-icon i {
+      font-size: 40px;
+      color: var(--color-primary);
+    }
+    .sync-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-sm);
+      text-align: center;
+    }
+    .sync-description {
+      text-align: center;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xl);
+      line-height: 1.6;
+      max-width: 280px;
+    }
+    .sync-benefits {
+      width: 100%;
+      margin-bottom: var(--spacing-xl);
+    }
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      padding: var(--spacing-sm) var(--spacing-md);
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      margin-bottom: var(--spacing-sm);
+    }
+    .benefit-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--color-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      flex-shrink: 0;
+      font-size: var(--font-size-sm);
+    }
+    .benefit-text {
+      font-size: var(--font-size-sm);
+      color: var(--text-primary);
+    }
+    .sync-btn-primary {
+      width: 100%;
+      margin-bottom: var(--spacing-sm);
+    }
+    .sync-btn-secondary {
+      width: 100%;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+    .sync-btn-secondary:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* Loader Overlay */
+    .loader-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.98);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+    .loader-overlay.active {
+      display: flex;
+    }
+    .loader-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid var(--bg-secondary);
+      border-top: 4px solid var(--color-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: var(--spacing-lg);
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loader-text {
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    .loader-progress {
+      width: 180px;
+      height: 4px;
+      background: var(--bg-secondary);
+      border-radius: 2px;
+      margin-top: var(--spacing-md);
+      overflow: hidden;
+    }
+    .loader-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary) 0%, #00C96A 100%);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .loader-check {
+      display: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: white;
+      font-size: 24px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-lg);
+      animation: scaleIn 0.3s ease-out;
+    }
+    @keyframes scaleIn {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="page-header">
+      <button class="back-btn" onclick="window.location.href='home.html'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <h1 class="page-title">Envoyer un colis</h1>
+    </header>
+
+    <div class="progress-bar">
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    </div>
+
+    <main class="content-area">
+      <div class="selected-contact" id="selectedContact">
+        <div class="selected-header">
+          <div class="selected-avatar" id="selectedAvatar">A</div>
+          <div class="selected-info">
+            <div class="selected-name" id="selectedName">Amadou Diallo</div>
+            <div class="selected-phone" id="selectedPhone">+221 77 123 45 67</div>
+          </div>
+          <button class="change-btn" onclick="changeContact()">Changer</button>
+        </div>
+        <button class="btn btn-primary" onclick="goToStep2()">
+          Continuer <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <h2 class="section-title">Choisir un destinataire</h2>
+      <p class="section-subtitle">Sélectionnez un contact pour lui envoyer un colis</p>
+
+      <div class="search-container" id="searchContainer">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un contact..." onkeyup="filterContacts()">
+      </div>
+
+      <div class="contacts-list" id="contactsList"></div>
+    </main>
+
+    <!-- Sync Overlay - plein écran dans le conteneur mobile -->
+    <div class="sync-overlay" id="syncOverlay">
+      <div class="sync-icon">
+        <i class="fa-solid fa-address-book"></i>
+      </div>
+      <h2 class="sync-title">Synchronisez vos contacts</h2>
+      <p class="sync-description">
+        Pour envoyer des colis à vos proches, autorisez l'accès à vos contacts
+      </p>
+      <div class="sync-benefits">
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <span class="benefit-text">Envoi rapide vers vos contacts</span>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <span class="benefit-text">Identifiez les contacts sur Yobal</span>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+          <span class="benefit-text">Invitez vos amis à rejoindre</span>
+        </div>
+      </div>
+      <button class="btn btn-primary sync-btn-primary" onclick="allowSync()">
+        <i class="fa-solid fa-check"></i> Autoriser l'accès
+      </button>
+      <button class="btn sync-btn-secondary" onclick="goBackToHome()">
+        Peut-être plus tard
+      </button>
+    </div>
+
+    <!-- Loader Overlay -->
+    <div class="loader-overlay" id="loaderOverlay">
+      <div class="loader-spinner" id="loaderSpinner"></div>
+      <div class="loader-check" id="loaderCheck">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div class="loader-text" id="loaderText">Synchronisation en cours...</div>
+      <div class="loader-progress">
+        <div class="loader-progress-bar" id="loaderProgressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    var contacts = [
+      { id: 1, name: 'Fatou Sarr', phone: '+221 77 234 56 78', onYobal: true },
+      { id: 2, name: 'Moussa Diop', phone: '+221 78 345 67 89', onYobal: true },
+      { id: 3, name: 'Aissatou Ba', phone: '+221 76 456 78 90', onYobal: false },
+      { id: 4, name: 'Ibrahima Fall', phone: '+221 77 567 89 01', onYobal: true },
+      { id: 5, name: 'Mariama Ndiaye', phone: '+221 78 678 90 12', onYobal: false },
+      { id: 6, name: 'Ousmane Sy', phone: '+221 76 789 01 23', onYobal: true },
+      { id: 7, name: 'Khady Diallo', phone: '+221 77 890 12 34', onYobal: false },
+      { id: 8, name: 'Cheikh Mbaye', phone: '+221 78 901 23 45', onYobal: true }
+    ];
+    var selectedContact = null;
+
+    // Vérifier si contacts synchronisés
+    function checkSync() {
+      var synced = localStorage.getItem('contactsSynced');
+      if (synced !== 'true') {
+        document.getElementById('syncOverlay').classList.add('active');
+      }
+    }
+
+    function allowSync() {
+      // Cacher l'overlay de sync et montrer le loader
+      document.getElementById('syncOverlay').classList.remove('active');
+      
+      var loaderOverlay = document.getElementById('loaderOverlay');
+      var spinner = document.getElementById('loaderSpinner');
+      var check = document.getElementById('loaderCheck');
+      var text = document.getElementById('loaderText');
+      var progressBar = document.getElementById('loaderProgressBar');
+      
+      loaderOverlay.classList.add('active');
+      
+      // Animation de la barre de progression
+      var progress = 0;
+      var progressInterval = setInterval(function() {
+        progress += Math.random() * 15 + 5;
+        if (progress > 100) progress = 100;
+        progressBar.style.width = progress + '%';
+        
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+        }
+      }, 200);
+      
+      // Après 1.5s, montrer le check
+      setTimeout(function() {
+        spinner.style.display = 'none';
+        check.style.display = 'flex';
+        text.textContent = 'Contacts synchronisés !';
+        progressBar.style.width = '100%';
+      }, 1500);
+      
+      // Après 2.2s, fermer et afficher les contacts
+      setTimeout(function() {
+        localStorage.setItem('contactsSynced', 'true');
+        loaderOverlay.classList.remove('active');
+        // Reset pour prochaine utilisation
+        spinner.style.display = 'block';
+        check.style.display = 'none';
+        text.textContent = 'Synchronisation en cours...';
+        progressBar.style.width = '0%';
+      }, 2200);
+    }
+
+    function goBackToHome() {
+      // Si l'utilisateur refuse, retour à l'accueil
+      window.location.href = 'home.html';
+    }
+
+    function renderContacts(filteredContacts) {
+      var list = document.getElementById('contactsList');
+      var html = '';
+
+      filteredContacts.forEach(function(contact) {
+        var initial = contact.name.charAt(0).toUpperCase();
+        var badge = contact.onYobal 
+          ? '<span class="badge-yobal">yobal</span>'
+          : '<span class="badge-invite">Inviter</span>';
+
+        html += '<div class="contact-item" onclick="handleContactClick(' + contact.id + ', ' + contact.onYobal + ')">';
+        html += '<div class="contact-avatar">' + initial + '</div>';
+        html += '<div class="contact-info">';
+        html += '<div class="contact-name">' + contact.name + '</div>';
+        html += '<div class="contact-phone">' + contact.phone + '</div>';
+        html += '</div>';
+        html += badge;
+        html += '</div>';
+      });
+
+      list.innerHTML = html;
+    }
+
+    function filterContacts() {
+      var query = document.getElementById('searchInput').value.toLowerCase();
+      var filtered = contacts.filter(function(c) {
+        return c.name.toLowerCase().includes(query) || c.phone.includes(query);
+      });
+      renderContacts(filtered);
+    }
+
+    function handleContactClick(id, isOnYobal) {
+      var contact = contacts.find(function(c) { return c.id === id; });
+      
+      if (isOnYobal) {
+        selectContact(contact);
+      } else {
+        // Aller vers la page d'invitation
+        localStorage.setItem('inviteContact', JSON.stringify(contact));
+        window.location.href = 'invite-contact.html';
+      }
+    }
+
+    function selectContact(contact) {
+      selectedContact = contact;
+      document.getElementById('selectedAvatar').textContent = contact.name.charAt(0).toUpperCase();
+      document.getElementById('selectedName').textContent = contact.name;
+      document.getElementById('selectedPhone').textContent = contact.phone;
+      document.getElementById('selectedContact').classList.add('active');
+      document.getElementById('searchContainer').style.display = 'none';
+      document.getElementById('contactsList').style.display = 'none';
+    }
+
+    function changeContact() {
+      selectedContact = null;
+      document.getElementById('selectedContact').classList.remove('active');
+      document.getElementById('searchContainer').style.display = 'block';
+      document.getElementById('contactsList').style.display = 'block';
+    }
+
+    function goToStep2() {
+      if (selectedContact) {
+        localStorage.setItem('selectedRecipient', JSON.stringify(selectedContact));
+        window.location.href = 'send-package-items.html';
+      }
+    }
+
+    renderContacts(contacts);
+    checkSync();
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>

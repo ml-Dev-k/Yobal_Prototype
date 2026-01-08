@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+  <div class="mobile-container">
+    <header class="header">
+      <a href="../index.html" class="logo">YOBAL</a>
+    </header>
+
+    <main class="main-content">
+      <h1>Bienvenue</h1>
+
+      <div class="tabs">
+        <button class="tab active" onclick="showLogin()">Se connecter</button>
+        <button class="tab" onclick="showRegister()">Créer un compte</button>
+      </div>
+
+      <div id="errorMessage" class="message message-error" style="display: none;"></div>
+
+      <!-- Formulaire de connexion -->
+      <div id="loginForm" class="form">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="test@yobal.sn">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="password123">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="doLogin()">
+          Se connecter
+        </button>
+      </div>
+
+      <!-- Formulaire d'inscription -->
+      <div id="registerForm" class="form" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">Prénom</label>
+          <input type="text" id="registerFirstName" class="form-input" placeholder="Votre prénom">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nom</label>
+          <input type="text" id="registerLastName" class="form-input" placeholder="Votre nom">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="registerEmail" class="form-input" placeholder="votre@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Téléphone</label>
+          <input type="tel" id="registerPhone" class="form-input" placeholder="+221 77 123 45 67">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" id="registerPassword" class="form-input" placeholder="Minimum 6 caractères">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="doRegister()">
+          Créer mon compte
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    var users = [
+      { id: 1, email: 'test@yobal.sn', password: 'password123', firstName: 'Amadou', lastName: 'Diallo' },
+      { id: 2, email: 'demo@yobal.sn', password: 'demo123', firstName: 'Fatou', lastName: 'Sarr' }
+    ];
+
+    function showLogin() {
+      document.getElementById('loginForm').style.display = 'flex';
+      document.getElementById('registerForm').style.display = 'none';
+      document.querySelectorAll('.tab')[0].classList.add('active');
+      document.querySelectorAll('.tab')[1].classList.remove('active');
+      hideError();
+    }
+
+    function showRegister() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'flex';
+      document.querySelectorAll('.tab')[0].classList.remove('active');
+      document.querySelectorAll('.tab')[1].classList.add('active');
+      hideError();
+    }
+
+    function showError(msg) {
+      var el = document.getElementById('errorMessage');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function hideError() {
+      document.getElementById('errorMessage').style.display = 'none';
+    }
+
+    function doLogin() {
+      var email = document.getElementById('loginEmail').value.trim();
+      var password = document.getElementById('loginPassword').value;
+
+      if (!email || !password) {
+        showError('Veuillez remplir tous les champs');
+        return;
+      }
+
+      var user = null;
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].email === email && users[i].password === password) {
+          user = users[i];
+          break;
+        }
+      }
+
+      if (user) {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        window.location.href = 'profile-completion.html';
+      } else {
+        showError('Email ou mot de passe incorrect');
+      }
+    }
+
+    function doRegister() {
+      var firstName = document.getElementById('registerFirstName').value.trim();
+      var lastName = document.getElementById('registerLastName').value.trim();
+      var email = document.getElementById('registerEmail').value.trim();
+      var phone = document.getElementById('registerPhone').value.trim();
+      var password = document.getElementById('registerPassword').value;
+
+      if (!firstName || !lastName || !email || !phone || !password) {
+        showError('Veuillez remplir tous les champs');
+        return;
+      }
+
+      var newUser = {
+        id: users.length + 1,
+        email: email,
+        password: password,
+        firstName: firstName,
+        lastName: lastName,
+        phone: phone
+      };
+
+      users.push(newUser);
+      localStorage.setItem('currentUser', JSON.stringify(newUser));
+      window.location.href = 'profile-completion.html';
+    }
+  </script>
+</body>
+
+</html>

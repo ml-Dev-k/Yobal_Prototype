@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complétion du profil - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .address-item {
+      display: flex;
+      align-items: center;
+      padding: var(--spacing-md);
+      background: white;
+      border-radius: var(--border-radius);
+      margin-bottom: var(--spacing-sm);
+      border: 1px solid var(--border-color);
+      gap: var(--spacing-md);
+      transition: all var(--transition-fast);
+    }
+    .address-item:hover {
+      border-color: var(--color-primary);
+    }
+    .address-content {
+      flex: 1;
+    }
+    .address-street {
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 2px;
+    }
+    .address-city {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .address-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+    
+    /* Badge Principale - Style actif (vert plein) */
+    .badge-principal {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      border: 1.5px solid var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    /* Badge actif - background vert */
+    .badge-principal.active {
+      background: var(--color-primary);
+      color: white;
+    }
+    .badge-principal.active i {
+      color: white;
+    }
+    
+    /* Badge inactif - hover vert */
+    .badge-principal.inactive {
+      background: transparent;
+      color: var(--color-primary);
+    }
+    .badge-principal.inactive:hover {
+      background: var(--color-primary-light);
+    }
+    .badge-principal.inactive i {
+      color: var(--color-primary);
+    }
+    
+    .btn-delete {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .btn-delete:hover {
+      background: #FFF0F0;
+      border-color: var(--color-error);
+      color: var(--color-error);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: var(--spacing-xl);
+      color: var(--text-secondary);
+    }
+    .empty-state i {
+      font-size: 48px;
+      opacity: 0.3;
+      margin-bottom: var(--spacing-md);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <header class="header" id="pageHeader">
+      <a href="../index.html" class="logo">YOBAL</a>
+    </header>
+
+    <main class="main-content">
+      <h1 id="pageTitle">Complétion du profil</h1>
+      <p class="text-center text-secondary mb-lg" id="pageSubtitle">
+        Ajoutez au moins une adresse pour continuer
+      </p>
+
+      <div class="card">
+        <h2>Vos adresses</h2>
+        
+        <div id="addressesList">
+          <div class="empty-state" id="emptyMessage">
+            <i class="fa-regular fa-map"></i>
+            <p>Aucune adresse ajoutée</p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="window.location.href='add-address.html'" style="margin-top: var(--spacing-md);">
+          <i class="fa-solid fa-plus"></i> Ajouter une adresse
+        </button>
+      </div>
+
+      <div id="continueSection" style="margin-top: var(--spacing-lg); display: none;">
+        <button class="btn btn-primary" onclick="window.location.href='contacts-sync.html'">
+          Continuer <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    var currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    if (!currentUser) {
+      window.location.href = 'login.html';
+    }
+    
+    // Vérifier si on vient des paramètres
+    var urlParams = new URLSearchParams(window.location.search);
+    var fromSettings = urlParams.get('from') === 'settings';
+    
+    if (fromSettings) {
+      // Modifier l'en-tête pour afficher un bouton retour
+      document.getElementById('pageHeader').innerHTML = 
+        '<button style="width:40px;height:40px;border-radius:50%;background:#F5F7FA;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#1a1a2e;margin-right:12px;" onclick="window.location.href=\'settings.html\'">' +
+        '<i class="fa-solid fa-arrow-left"></i></button>' +
+        '<span style="font-size:18px;font-weight:600;">Mes adresses</span>';
+      document.getElementById('pageTitle').textContent = 'Mes adresses';
+      document.getElementById('pageSubtitle').textContent = 'Gérez vos adresses de livraison';
+    }
+
+    function loadAddresses() {
+      var addresses = JSON.parse(localStorage.getItem('userAddresses')) || [];
+      var list = document.getElementById('addressesList');
+      var continueSection = document.getElementById('continueSection');
+
+      if (addresses.length === 0) {
+        list.innerHTML = '<div class="empty-state" id="emptyMessage"><i class="fa-regular fa-map"></i><p>Aucune adresse ajoutée</p></div>';
+        continueSection.style.display = 'none';
+      } else {
+        // Ne pas afficher le bouton "Continuer" si on vient des paramètres
+        continueSection.style.display = fromSettings ? 'none' : 'block';
+        
+        var html = '';
+        for (var i = 0; i < addresses.length; i++) {
+          var addr = addresses[i];
+          var badgeClass = addr.isPrimary ? 'active' : 'inactive';
+          var checkIcon = addr.isPrimary ? '<i class="fa-solid fa-check"></i>' : '';
+          
+          html += '<div class="address-item">';
+          html += '<div class="address-content">';
+          html += '<div class="address-street">' + addr.street + '</div>';
+          html += '<p class="address-city">' + addr.city + ', ' + addr.country + '</p>';
+          html += '</div>';
+          html += '<div class="address-actions">';
+          html += '<button class="badge-principal ' + badgeClass + '" onclick="setPrimary(' + i + ')">';
+          html += checkIcon + ' Principale';
+          html += '</button>';
+          html += '<button class="btn-delete" onclick="removeAddress(' + i + ')" title="Supprimer">';
+          html += '<i class="fa-regular fa-trash-can"></i>';
+          html += '</button>';
+          html += '</div>';
+          html += '</div>';
+        }
+        list.innerHTML = html;
+      }
+    }
+
+    function setPrimary(index) {
+      var addresses = JSON.parse(localStorage.getItem('userAddresses')) || [];
+      for (var i = 0; i < addresses.length; i++) {
+        addresses[i].isPrimary = (i === index);
+      }
+      localStorage.setItem('userAddresses', JSON.stringify(addresses));
+      loadAddresses();
+    }
+
+    function removeAddress(index) {
+      if (window.YobalPopup) {
+        window.YobalPopup.confirm('Voulez-vous vraiment supprimer cette adresse ?', {
+          title: 'Supprimer l\'adresse',
+          confirmText: 'Supprimer',
+          cancelText: 'Annuler'
+        }).then(function(confirmed) {
+          if (confirmed) {
+            performRemoveAddress(index);
+          }
+        });
+      } else {
+        if (confirm('Supprimer cette adresse ?')) {
+          performRemoveAddress(index);
+        }
+      }
+    }
+    
+    function performRemoveAddress(index) {
+      var addresses = JSON.parse(localStorage.getItem('userAddresses')) || [];
+      addresses.splice(index, 1);
+      // Si on supprime la principale, mettre la première comme principale
+      if (addresses.length > 0 && !addresses.some(function(a) { return a.isPrimary; })) {
+        addresses[0].isPrimary = true;
+      }
+      localStorage.setItem('userAddresses', JSON.stringify(addresses));
+      loadAddresses();
+    }
+
+    loadAddresses();
+  </script>
+  
+  <!-- Switch Panel Component -->
+  <script src="../js/switch-panel.js"></script>
+</body>
+</html>

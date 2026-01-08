@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Point Relais - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Masquer les scrollbars */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    * {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F5F7FA;
+      min-height: 100vh;
+    }
+
+    .mobile-container {
+      background: #F5F7FA;
+      height: 100vh;
+      max-width: var(--container-width, 375px);
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Header soft */
+    .relay-header {
+      background: linear-gradient(135deg, #00A859 0%, #00C96A 100%);
+      padding: 16px;
+      color: white;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .header-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      position: relative;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      background: #EF4444;
+      border-radius: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .relay-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .relay-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .relay-info h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 4px 0;
+    }
+
+    .relay-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+
+    /* Stats supprimés - infos disponibles via les onglets */
+
+    /* Onglets */
+    .tabs-container {
+      background: white;
+      margin: 0 16px;
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .tabs {
+      display: flex;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 500;
+      color: #64748B;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: #00A859;
+      color: white;
+    }
+
+    .tab i {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    /* Contenu */
+    .content-area {
+      padding: 16px;
+      padding-bottom: 100px;
+    }
+
+    /* Section header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-count {
+      background: #00A859;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Carte colis simple */
+    .parcel-item {
+      background: white;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .parcel-item:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .parcel-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .parcel-icon.incoming {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .parcel-icon.stock {
+      background: #D1FAE5;
+      color: #059669;
+    }
+
+    .parcel-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .parcel-recipient {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 2px;
+    }
+
+    .parcel-meta {
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    .parcel-status {
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .parcel-status.incoming {
+      background: #FEF3C7;
+      color: #D97706;
+    }
+
+    .parcel-status.stock {
+      background: #D1FAE5;
+      color: #059669;
+    }
+
+    /* Dashboard */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dash-card {
+      background: white;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .dash-card.highlight {
+      background: linear-gradient(135deg, #00A859, #00C96A);
+      grid-column: span 2;
+    }
+
+    .dash-card.highlight .dash-value,
+    .dash-card.highlight .dash-label {
+      color: white;
+    }
+
+    .dash-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .dash-label {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    /* Historique */
+    .history-item {
+      background: white;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .history-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #D1FAE5;
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .history-content {
+      flex: 1;
+    }
+
+    .history-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .history-meta {
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    .history-amount {
+      text-align: right;
+    }
+
+    .history-commission {
+      font-size: 14px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748B;
+    }
+
+    .empty-state i {
+      font-size: 40px;
+      opacity: 0.3;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+    }
+
+    /* Tab content */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Modal colis */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px 20px 0 0;
+      width: 100%;
+      max-width: 370px;
+      max-height: 85vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      padding: 16px;
+      border-bottom: 1px solid #E5E7EB;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    .detail-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .modal-actions {
+      padding: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .modal-btn.primary {
+      background: #00A859;
+      color: white;
+    }
+
+    .modal-btn.secondary {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    /* Notifications panel - reste dans le mobile-container */
+    .notif-panel {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(calc(-50% + 100%));
+      width: 100%;
+      max-width: var(--container-width, 375px);
+      height: 100vh;
+      background: white;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .notif-panel.active {
+      display: block;
+      transform: translateX(-50%);
+    }
+
+    .notif-header {
+      background: #00A859;
+      padding: 16px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notif-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .notif-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .notif-list {
+      padding: 16px;
+    }
+
+    .notif-item {
+      background: #F8FAFC;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border-left: 3px solid #00A859;
+    }
+
+    .notif-item.unread {
+      background: #F0FDF4;
+    }
+
+    .notif-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .notif-item-message {
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    .notif-item-time {
+      font-size: 10px;
+      color: #94A3B8;
+      margin-top: 6px;
+    }
+
+    .notif-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--container-width, 375px);
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .notif-overlay.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mobile-container">
+    <!-- Header -->
+    <div class="relay-header">
+      <div class="header-top">
+        <button class="back-btn" onclick="window.location.href='home.html'">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="header-actions">
+          <button class="header-btn" onclick="openNotifications()">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifCount">0</span>
+          </button>
+          <button class="header-btn">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+        </div>
+      </div>
+      <div class="relay-profile">
+        <div class="relay-avatar">
+          <i class="fa-solid fa-store"></i>
+        </div>
+        <div class="relay-info">
+          <h1 id="relayName">Ma Boutique</h1>
+          <span class="relay-badge">
+            <i class="fa-solid fa-check-circle"></i>
+            Point relais certifié
+          </span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Onglets - en haut comme dans l'espace livreur -->
+    <div class="tabs-container" style="margin: 12px 16px 0;">
+      <div class="tabs">
+        <button class="tab active" data-tab="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          Stats
+        </button>
+        <button class="tab" data-tab="incoming">
+          <i class="fa-solid fa-truck"></i>
+          En cours
+        </button>
+        <button class="tab" data-tab="stock">
+          <i class="fa-solid fa-boxes-stacked"></i>
+          Stock
+        </button>
+        <button class="tab" data-tab="history">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          Historique
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenu -->
+    <main class="content-area">
+      <!-- Dashboard -->
+      <div class="tab-content active" id="tab-dashboard">
+        <div class="dash-grid">
+          <div class="dash-card highlight">
+            <div class="dash-value" id="monthlyCommission">0 F</div>
+            <div class="dash-label">Commissions ce mois</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-value" id="deliveredCount">0</div>
+            <div class="dash-label">Remis</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-value" id="currentStock">0</div>
+            <div class="dash-label">En stock</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3 class="section-title">Performance</h3>
+        </div>
+
+        <div class="dash-card" style="margin-bottom: 10px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="stat-icon" style="background: #DBEAFE; color: #2563EB;">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <div class="dash-label">Note clients</div>
+              <div class="dash-value" style="font-size: 18px;">4.8/5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrivées -->
+      <div class="tab-content" id="tab-incoming">
+        <div class="section-header">
+          <h3 class="section-title">Colis en route <span class="section-count" id="incomingBadge">0</span></h3>
+        </div>
+        <div id="incomingParcels"></div>
+      </div>
+
+      <!-- Stock -->
+      <div class="tab-content" id="tab-stock">
+        <div class="section-header">
+          <h3 class="section-title">En stock <span class="section-count" id="stockBadge">0</span></h3>
+        </div>
+        <div id="stockParcels"></div>
+      </div>
+
+      <!-- Historique -->
+      <div class="tab-content" id="tab-history">
+        <div class="section-header">
+          <h3 class="section-title">Historique</h3>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal détail colis -->
+  <div class="modal-overlay" id="parcelModal" onclick="closeParcelModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title" id="modalParcelTitle">Détails du colis</span>
+        <button class="modal-close" onclick="closeParcelModal()">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalParcelBody"></div>
+      <div class="modal-actions" id="modalParcelActions"></div>
+    </div>
+  </div>
+
+  <!-- Panel Notifications -->
+  <div class="notif-overlay" id="notifOverlay" onclick="closeNotifications()"></div>
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-header">
+      <button class="notif-close" onclick="closeNotifications()">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <span class="notif-title">Notifications</span>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+
+  <script src="../js/popup.js"></script>
+  <script src="../js/dev-tools.js"></script>
+  <script src="../js/yobal-database.js"></script>
+  <script>
+    var DB = window.YobalDB;
+    DB.init();
+
+    var relayStatus = JSON.parse(localStorage.getItem('relayApplicationStatus'));
+    if (!relayStatus || relayStatus.status !== 'approved') {
+      window.location.href = 'home.html';
+    }
+
+    // Mettre à jour le profil actif
+    localStorage.setItem('activeProfile', 'relay');
+
+    var relayData = JSON.parse(localStorage.getItem('relayApplication'));
+    var relayId = 'relay_' + Date.now();
+
+    if (relayData && relayData.commerce && relayData.commerce.name) {
+      document.getElementById('relayName').textContent = relayData.commerce.name;
+    }
+
+    function loadRelayParcels() {
+      var allParcels = DB.getAllParcels();
+
+      var incomingParcels = allParcels.filter(function (p) {
+        return p.deliveryType === 'relay' && (p.status === 'in_transit' || p.status === 'picked_up');
+      });
+
+      var inStockParcels = allParcels.filter(function (p) {
+        return p.deliveryType === 'relay' && p.status === 'at_relay';
+      });
+
+      var deliveredParcels = allParcels.filter(function (p) {
+        return p.deliveryType === 'relay' && p.status === 'delivered';
+      });
+
+      document.getElementById('incomingBadge').textContent = incomingParcels.length;
+      document.getElementById('stockBadge').textContent = inStockParcels.length;
+      document.getElementById('currentStock').textContent = inStockParcels.length;
+      document.getElementById('deliveredCount').textContent = deliveredParcels.length;
+
+      var monthlyCommission = deliveredParcels.length * 100;
+      document.getElementById('monthlyCommission').textContent = monthlyCommission.toLocaleString('fr-FR') + ' F';
+
+      renderIncomingParcels(incomingParcels);
+      renderStockParcels(inStockParcels);
+      renderHistory(deliveredParcels);
+      loadNotifications();
+    }
+
+    function renderIncomingParcels(parcels) {
+      var container = document.getElementById('incomingParcels');
+
+      if (parcels.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-truck"></i><h3>Aucun colis en route</h3><p>Les colis en transit apparaîtront ici</p></div>';
+        return;
+      }
+
+      var html = '';
+      parcels.forEach(function (parcel) {
+        html += '<div class="parcel-item" onclick="openParcelDetail(\'' + parcel.id + '\', \'incoming\')">';
+        html += '<div class="parcel-icon incoming"><i class="fa-solid fa-box"></i></div>';
+        html += '<div class="parcel-info">';
+        html += '<div class="parcel-recipient">' + parcel.recipient.name + '</div>';
+        html += '<div class="parcel-meta">' + parcel.trackingNumber + '</div>';
+        html += '</div>';
+        html += '<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">';
+        html += '<span class="parcel-status incoming">En route</span>';
+        html += '<span style="font-size: 9px; color: #D97706;"><i class="fa-solid fa-qrcode"></i> À recevoir</span>';
+        html += '</div>';
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderStockParcels(parcels) {
+      var container = document.getElementById('stockParcels');
+
+      if (parcels.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-boxes-stacked"></i><h3>Aucun colis en stock</h3><p>Les colis à remettre apparaîtront ici</p></div>';
+        return;
+      }
+
+      var html = '';
+      parcels.forEach(function (parcel) {
+        html += '<div class="parcel-item" onclick="openParcelDetail(\'' + parcel.id + '\', \'stock\')">';
+        html += '<div class="parcel-icon stock"><i class="fa-solid fa-box"></i></div>';
+        html += '<div class="parcel-info">';
+        html += '<div class="parcel-recipient">' + parcel.recipient.name + '</div>';
+        html += '<div class="parcel-meta">' + parcel.trackingNumber + ' • ' + parcel.recipient.phone + '</div>';
+        html += '</div>';
+        html += '<span class="parcel-status stock">En stock</span>';
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderHistory(parcels) {
+      var container = document.getElementById('historyList');
+
+      if (parcels.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-clock-rotate-left"></i><h3>Aucun historique</h3><p>Les colis remis apparaîtront ici</p></div>';
+        return;
+      }
+
+      parcels.sort(function (a, b) { return new Date(b.updatedAt) - new Date(a.updatedAt); });
+
+      var html = '';
+      parcels.forEach(function (parcel) {
+        var date = new Date(parcel.updatedAt || parcel.createdAt);
+        var dateStr = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+
+        html += '<div class="history-item">';
+        html += '<div class="history-icon"><i class="fa-solid fa-check"></i></div>';
+        html += '<div class="history-content">';
+        html += '<div class="history-title">' + parcel.recipient.name + '</div>';
+        html += '<div class="history-meta">' + parcel.trackingNumber + ' • ' + dateStr + '</div>';
+        html += '</div>';
+        html += '<div class="history-amount"><span class="history-commission">+100 F</span></div>';
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openParcelDetail(parcelId, type) {
+      var parcel = DB.getParcelById(parcelId);
+      if (!parcel) return;
+
+      document.getElementById('modalParcelTitle').textContent = parcel.trackingNumber;
+
+      var html = '';
+      html += '<div class="detail-row"><span class="detail-label">Destinataire</span><span class="detail-value">' + parcel.recipient.name + '</span></div>';
+      html += '<div class="detail-row"><span class="detail-label">Téléphone</span><span class="detail-value">' + parcel.recipient.phone + '</span></div>';
+      html += '<div class="detail-row"><span class="detail-label">Expéditeur</span><span class="detail-value">' + parcel.sender.name + '</span></div>';
+      html += '<div class="detail-row"><span class="detail-label">Montant</span><span class="detail-value">' + (parcel.price || 2500) + ' F</span></div>';
+      html += '<div class="detail-row"><span class="detail-label">Statut</span><span class="detail-value">' + DB.STATUS_LABELS[parcel.status] + '</span></div>';
+
+      // Afficher le QR code si le colis est en route (le point de relais doit être scanné)
+      if (type === 'incoming') {
+        html += '<div style="margin-top: 16px; padding: 16px; background: #FEF3C7; border-radius: 12px; text-align: center;">';
+        html += '<div style="font-size: 12px; color: #D97706; font-weight: 600; margin-bottom: 12px;">Votre QR Code - À présenter au livreur</div>';
+        html += '<div style="background: white; padding: 12px; border-radius: 10px; display: inline-block; max-width: 100%;">';
+        html += generateQRCodeSVG('RELAY_' + parcelId + '_' + Date.now(), 100);
+        html += '</div>';
+        html += '<div style="font-size: 11px; color: #92400E; margin-top: 10px;">Le livreur doit scanner ce code pour déposer le colis</div>';
+        html += '</div>';
+      }
+
+      document.getElementById('modalParcelBody').innerHTML = html;
+
+      var actionsHtml = '';
+      if (type === 'stock') {
+        // Le colis est en stock, le point de relais peut scanner pour remettre au client
+        actionsHtml = '<button class="modal-btn primary" onclick="scanToDeliverParcel(\'' + parcelId + '\')"><i class="fa-solid fa-qrcode"></i> Scanner pour remettre</button>';
+        actionsHtml += '<button class="modal-btn secondary" onclick="closeParcelModal()">Fermer</button>';
+      } else {
+        actionsHtml = '<button class="modal-btn secondary" onclick="closeParcelModal()" style="flex: 1;">Fermer</button>';
+      }
+      document.getElementById('modalParcelActions').innerHTML = actionsHtml;
+
+      document.getElementById('parcelModal').classList.add('active');
+    }
+
+    // Générer un vrai QR code SVG
+    function generateQRCodeSVG(data, size) {
+      // Génération d'un QR code simplifié mais réaliste
+      var modules = generateQRMatrix(data);
+      var moduleCount = modules.length;
+      var moduleSize = size / moduleCount;
+
+      var svg = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" xmlns="http://www.w3.org/2000/svg">';
+      svg += '<rect width="' + size + '" height="' + size + '" fill="white"/>';
+
+      for (var row = 0; row < moduleCount; row++) {
+        for (var col = 0; col < moduleCount; col++) {
+          if (modules[row][col]) {
+            var x = col * moduleSize;
+            var y = row * moduleSize;
+            svg += '<rect x="' + x + '" y="' + y + '" width="' + moduleSize + '" height="' + moduleSize + '" fill="#1a1a2e"/>';
+          }
+        }
+      }
+
+      svg += '</svg>';
+      return svg;
+    }
+
+    // Générer une matrice QR code basée sur les données
+    function generateQRMatrix(data) {
+      var size = 21; // QR code version 1
+      var matrix = [];
+
+      // Initialiser la matrice
+      for (var i = 0; i < size; i++) {
+        matrix[i] = [];
+        for (var j = 0; j < size; j++) {
+          matrix[i][j] = false;
+        }
+      }
+
+      // Ajouter les patterns de position (coins)
+      addPositionPattern(matrix, 0, 0);
+      addPositionPattern(matrix, size - 7, 0);
+      addPositionPattern(matrix, 0, size - 7);
+
+      // Ajouter les lignes de timing
+      for (var i = 8; i < size - 8; i++) {
+        matrix[6][i] = (i % 2 === 0);
+        matrix[i][6] = (i % 2 === 0);
+      }
+
+      // Remplir avec des données basées sur le hash
+      var hash = simpleHash(data);
+      var bitIndex = 0;
+      for (var col = size - 1; col >= 0; col -= 2) {
+        if (col === 6) col--;
+        for (var row = 0; row < size; row++) {
+          for (var c = 0; c < 2; c++) {
+            var actualCol = col - c;
+            if (!isReserved(matrix, row, actualCol, size)) {
+              matrix[row][actualCol] = ((hash >> (bitIndex % 32)) & 1) === 1;
+              bitIndex++;
+              hash = (hash * 1103515245 + 12345) & 0x7fffffff;
+            }
+          }
+        }
+      }
+
+      return matrix;
+    }
+
+    function addPositionPattern(matrix, row, col) {
+      for (var r = 0; r < 7; r++) {
+        for (var c = 0; c < 7; c++) {
+          if (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) {
+            matrix[row + r][col + c] = true;
+          }
+        }
+      }
+    }
+
+    function isReserved(matrix, row, col, size) {
+      // Position patterns
+      if (row < 9 && col < 9) return true;
+      if (row < 9 && col >= size - 8) return true;
+      if (row >= size - 8 && col < 9) return true;
+      // Timing patterns
+      if (row === 6 || col === 6) return true;
+      return false;
+    }
+
+    function simpleHash(str) {
+      var hash = 0;
+      for (var i = 0; i < str.length; i++) {
+        var char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      return Math.abs(hash);
+    }
+
+    function scanToDeliverParcel(parcelId) {
+      var parcel = DB.getParcelById(parcelId);
+      if (!parcel) return;
+
+      // Afficher l'animation de scan
+      var btn = document.querySelector('.modal-btn.primary');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Scan en cours...';
+      }
+
+      setTimeout(function () {
+        DB.updateParcelStatus(parcelId, 'delivered', 'Colis remis au destinataire par le point relais');
+
+        // Notification au client (expéditeur)
+        var clientNotifs = JSON.parse(localStorage.getItem('yobalNotifications_client')) || [];
+        clientNotifs.unshift({
+          id: 'notif_' + Date.now(),
+          type: 'delivery_complete',
+          title: 'Colis livré !',
+          message: 'Votre colis ' + parcel.trackingNumber + ' a été remis à ' + parcel.recipient.name,
+          createdAt: new Date().toISOString(),
+          read: false
+        });
+        localStorage.setItem('yobalNotifications_client', JSON.stringify(clientNotifs));
+
+        closeParcelModal();
+        loadRelayParcels();
+
+        if (window.YobalPopup) {
+          window.YobalPopup.success('Colis remis avec succès !\nCommission de 100 F créditée.');
+        } else {
+          alert('Colis remis avec succès ! Commission de 100 F créditée.');
+        }
+      }, 1500);
+    }
+
+    function closeParcelModal() {
+      document.getElementById('parcelModal').classList.remove('active');
+    }
+
+    // Ancienne fonction conservée pour compatibilité
+    function deliverParcel(parcelId) {
+      scanToDeliverParcel(parcelId);
+    }
+
+    function loadNotifications() {
+      var notifs = JSON.parse(localStorage.getItem('yobalNotifications_relay')) || [];
+      var unreadCount = notifs.filter(function (n) { return !n.read; }).length;
+      document.getElementById('notifCount').textContent = unreadCount;
+
+      var container = document.getElementById('notifList');
+
+      if (notifs.length === 0) {
+        container.innerHTML = '<div class="empty-state"><i class="fa-solid fa-bell"></i><h3>Aucune notification</h3></div>';
+        return;
+      }
+
+      var html = '';
+      notifs.forEach(function (notif) {
+        var date = new Date(notif.createdAt);
+        var timeStr = date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+
+        html += '<div class="notif-item ' + (notif.read ? '' : 'unread') + '">';
+        html += '<div class="notif-item-title">' + notif.title + '</div>';
+        html += '<div class="notif-item-message">' + notif.message + '</div>';
+        html += '<div class="notif-item-time">' + timeStr + '</div>';
+        html += '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function openNotifications() {
+      document.getElementById('notifPanel').classList.add('active');
+      document.getElementById('notifOverlay').classList.add('active');
+
+      var notifs = JSON.parse(localStorage.getItem('yobalNotifications_relay')) || [];
+      notifs.forEach(function (n) { n.read = true; });
+      localStorage.setItem('yobalNotifications_relay', JSON.stringify(notifs));
+      document.getElementById('notifCount').textContent = '0';
+    }
+
+    function closeNotifications() {
+      document.getElementById('notifPanel').classList.remove('active');
+      document.getElementById('notifOverlay').classList.remove('active');
+    }
+
+    document.querySelectorAll('.tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('active'); });
+        document.querySelectorAll('.tab-content').forEach(function (c) { c.classList.remove('active'); });
+        this.classList.add('active');
+        document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+      });
+    });
+
+    loadRelayParcels();
+  </script>
+
+  <script src="../js/switch-panel.js"></script>
+</body>
+
+</html>

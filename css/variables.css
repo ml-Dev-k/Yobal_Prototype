@@ -1,0 +1,118 @@
+/* ============================================
+   CHARTE GRAPHIQUE YOBAL - VARIABLES CSS
+   Toutes les valeurs graphiques sont ici
+   Modifier ces variables impacte TOUT le prototype
+   ============================================ */
+
+:root {
+  /* === COULEURS PRINCIPALES === */
+  --color-primary: #00A859;
+  /* Vert principal (inspiré Wave) */
+  --color-primary-dark: #008A47;
+  /* Vert foncé pour hover */
+  --color-primary-light: #E6F5ED;
+  /* Vert clair pour backgrounds */
+
+  /* === COULEURS SECONDAIRES === */
+  --color-secondary: #FF6B35;
+  /* Orange pour actions secondaires */
+  --color-secondary-dark: #E55A2B;
+  --color-secondary-light: #FFE5DD;
+
+  /* === COULEURS DE FOND === */
+  --bg-primary: #FFFFFF;
+  /* Fond principal (blanc) */
+  --bg-secondary: #F8F9FA;
+  /* Fond secondaire (gris clair) */
+  --bg-tertiary: #E9ECEF;
+  /* Fond tertiaire */
+
+  /* === COULEURS DE TEXTE === */
+  --text-primary: #212529;
+  /* Texte principal (noir) */
+  --text-secondary: #6C757D;
+  /* Texte secondaire (gris) */
+  --text-light: #ADB5BD;
+  /* Texte léger */
+  --text-white: #FFFFFF;
+  /* Texte blanc */
+
+  /* === COULEURS D'ÉTAT === */
+  --color-success: #28A745;
+  /* Succès */
+  --color-error: #DC3545;
+  /* Erreur */
+  --color-warning: #FFC107;
+  /* Avertissement */
+  --color-info: #17A2B8;
+  /* Information */
+
+  /* === BOUTONS === */
+  --btn-primary-bg: var(--color-primary);
+  --btn-primary-color: var(--text-white);
+  --btn-primary-hover: var(--color-primary-dark);
+
+  --btn-secondary-bg: var(--bg-secondary);
+  --btn-secondary-color: var(--text-primary);
+  --btn-secondary-hover: var(--bg-tertiary);
+
+  /* === BORDURES === */
+  --border-color: #DEE2E6;
+  /* Couleur des bordures */
+  --border-radius: 12px;
+  /* Rayon des bordures */
+  --border-radius-small: 8px;
+  /* Petit rayon */
+  --border-radius-large: 16px;
+  /* Grand rayon */
+  --border-width: 1px;
+  /* Épaisseur des bordures */
+
+  /* === OMBRES === */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+
+  /* === TYPOGRAPHIE === */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --font-size-4xl: 36px;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* === ESPACEMENTS === */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* === DIMENSIONS MOBILE === */
+  --container-width: 375px;
+  /* Largeur du conteneur mobile */
+  --container-height: 812px;
+  /* Hauteur du conteneur mobile */
+  --header-height: 60px;
+  /* Hauteur du header */
+  --btn-height: 50px;
+  /* Hauteur des boutons */
+  --input-height: 50px;
+  /* Hauteur des inputs */
+
+  /* === TRANSITIONS === */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
