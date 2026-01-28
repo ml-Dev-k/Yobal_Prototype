@@ -247,13 +247,8 @@
       if (user) {
         localStorage.setItem('currentUser', JSON.stringify(user));
 
-        // Si l'utilisateur a déjà complété son profil, aller directement à l'accueil
-        var profileCompleted = localStorage.getItem('profileCompleted') === 'true';
-        if (profileCompleted) {
-          window.location.href = 'home.html';
-        } else {
-          window.location.href = 'profile-completion.html';
-        }
+        // Après connexion avec le code secret, accéder directement à la page d'accueil
+        window.location.href = 'home.html';
       } else {
         showMessage('Code secret incorrect', 'error');
       }
