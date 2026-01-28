@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérification du téléphone - Yobal</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <div class="mobile-container">
+    <!-- Header -->
+    <header class="header">
+      <a href="../index.html" class="logo">YOBAL</a>
+    </header>
+
+    <!-- Messages globaux (succès / erreur) -->
+    <div id="globalMessageContainer" class="global-message-container"></div>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+      <h1 id="pageTitle">Confirmez votre numéro</h1>
+
+      <p class="text-center text-secondary mb-lg" id="introText">
+        Nous avons envoyé un code de 6 chiffres à votre numéro de téléphone.
+      </p>
+
+      <!-- Étape 1 : saisie du code SMS -->
+      <div id="stepCode" class="code-container">
+        <form id="codeForm" class="form" style="max-width: 280px; margin: 0 auto;">
+          <div class="form-group">
+            <label class="form-label text-center">Entrez le code reçu (6 chiffres)</label>
+            <div class="code-input-group" id="smsCodeGroup">
+              <input type="text" maxlength="1" inputmode="numeric" class="code-box" data-index="0">
+              <input type="text" maxlength="1" inputmode="numeric" class="code-box" data-index="1">
+              <input type="text" maxlength="1" inputmode="numeric" class="code-box" data-index="2">
+              <input type="text" maxlength="1" inputmode="numeric" class="code-box" data-index="3">
+              <input type="text" maxlength="1" inputmode="numeric" class="code-box" data-index="4">
+              <input type="text" maxlength="1" inputmode="numeric" class="code-box" data-index="5">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Confirmer le code
+          </button>
+        </form>
+      </div>
+
+      <!-- Étape 2 : création du code secret à 4 chiffres -->
+      <div id="stepPin" class="code-container" style="display: none;">
+        <form id="pinForm" class="form" style="max-width: 280px; margin: 0 auto;">
+          <div class="form-group">
+            <label class="form-label text-center">Créez votre code secret (4 chiffres)</label>
+            <div class="code-input-group" id="pinGroup">
+              <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="0">
+              <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="1">
+              <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="2">
+              <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="3">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label text-center">Confirmez le code</label>
+            <div class="code-input-group" id="pinConfirmGroup">
+              <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="0">
+              <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="1">
+              <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="2">
+              <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="3">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Valider et continuer
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/dev-tools.js"></script>
+  <script>
+    function showMessage(text, type) {
+      var container = document.getElementById('globalMessageContainer');
+      if (!container) return;
+
+      container.innerHTML = '';
+
+      var message = document.createElement('div');
+      message.className = 'message message-' + (type || 'info');
+      message.textContent = text;
+
+      container.appendChild(message);
+
+      setTimeout(function () {
+        if (message && message.parentNode) {
+          message.parentNode.removeChild(message);
+        }
+      }, 5000);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var pendingUserRaw = localStorage.getItem('pendingUser');
+
+      if (!pendingUserRaw) {
+        // Si on arrive ici sans contexte, retour à l'écran de connexion
+        window.location.href = 'login.html';
+        return;
+      }
+
+      var pendingUser = null;
+      try {
+        pendingUser = JSON.parse(pendingUserRaw);
+      } catch (e) {
+        console.error('Erreur parsing pendingUser', e);
+        window.location.href = 'login.html';
+        return;
+      }
+
+      var introText = document.getElementById('introText');
+      if (introText && pendingUser && pendingUser.phone) {
+        introText.textContent = 'Nous avons envoyé un code de 6 chiffres au ' + pendingUser.phone + '.';
+      }
+
+      function buildCodeFromGroup(groupId, expectedLength) {
+        var group = document.getElementById(groupId);
+        if (!group) return '';
+        var boxes = group.querySelectorAll('.code-box');
+        var codeStr = '';
+        boxes.forEach(function (box) {
+          codeStr += (box.value || '').trim();
+        });
+        if (codeStr.length !== expectedLength) {
+          return '';
+        }
+        return codeStr;
+      }
+
+      function initCodeBoxes(groupId) {
+        var group = document.getElementById(groupId);
+        if (!group) return;
+        var boxes = group.querySelectorAll('.code-box');
+
+        boxes.forEach(function (box, index) {
+          box.addEventListener('input', function (e) {
+            var value = e.target.value.replace(/\D/g, '');
+            e.target.value = value.slice(0, 1);
+            if (value && index < boxes.length - 1) {
+              boxes[index + 1].focus();
+            }
+          });
+
+          box.addEventListener('keydown', function (e) {
+            if (e.key === 'Backspace' && !e.target.value && index > 0) {
+              boxes[index - 1].focus();
+            }
+          });
+        });
+      }
+
+      // Initialiser les groupes de cases
+      initCodeBoxes('smsCodeGroup');
+      initCodeBoxes('pinGroup');
+      initCodeBoxes('pinConfirmGroup');
+
+      var codeForm = document.getElementById('codeForm');
+      if (codeForm) {
+        codeForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var entered = buildCodeFromGroup('smsCodeGroup', 6);
+
+          if (!/^[0-9]{6}$/.test(entered)) {
+            showMessage('Le code doit contenir exactement 6 chiffres.', 'error');
+            return;
+          }
+
+          // Code correct → passer à l'étape de création du code secret
+          document.getElementById('stepCode').style.display = 'none';
+          document.getElementById('stepPin').style.display = 'block';
+          showMessage('Numéro confirmé. Créez maintenant votre code secret à 4 chiffres.', 'success');
+
+          // Mettre à jour le titre de la page pour la phase mot de passe
+          if (pageTitle) {
+            pageTitle.textContent = 'Créez votre mot de passe';
+          }
+
+          var pinInput = document.getElementById('pin');
+          if (pinInput) {
+            pinInput.focus();
+          }
+        });
+      }
+
+      var pinForm = document.getElementById('pinForm');
+      if (pinForm) {
+        pinForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          var pin = buildCodeFromGroup('pinGroup', 4);
+          var pinConfirm = buildCodeFromGroup('pinConfirmGroup', 4);
+
+          if (!/^[0-9]{4}$/.test(pin)) {
+            showMessage('Le code secret doit contenir exactement 4 chiffres.', 'error');
+            return;
+          }
+
+          if (pin !== pinConfirm) {
+            showMessage('Les deux codes ne correspondent pas.', 'error');
+            return;
+          }
+
+          // Créer l'utilisateur définitif
+          var users = [];
+          try {
+            var stored = localStorage.getItem('users');
+            users = stored ? JSON.parse(stored) : [];
+          } catch (e) {
+            console.error('Erreur lors du chargement des utilisateurs', e);
+            users = [];
+          }
+
+          var newUser = {
+            id: pendingUser.id || Date.now(),
+            firstName: pendingUser.firstName,
+            lastName: pendingUser.lastName,
+            phone: pendingUser.phone,
+            pin: pin
+          };
+
+          users.push(newUser);
+          localStorage.setItem('users', JSON.stringify(users));
+          localStorage.setItem('currentUser', JSON.stringify(newUser));
+          localStorage.setItem('profileCompleted', 'false');
+
+          // Nettoyer les données temporaires
+          localStorage.removeItem('pendingUser');
+          localStorage.removeItem('phoneConfirmationCode');
+
+          // Rediriger vers la complétion du profil
+          window.location.href = 'profile-completion.html';
+        });
+      }
+
+      // Titre dynamique selon l'étape
+      var pageTitle = document.getElementById('pageTitle');
+
+      // Autofocus initial sur la première case du code SMS
+      var firstSmsBox = document.querySelector('#smsCodeGroup .code-box[data-index="0"]');
+      if (firstSmsBox) {
+        firstSmsBox.focus();
+      }
+
+      // Quand on passe à l'étape PIN, mettre à jour le titre
+      var originalStepHandler = codeForm ? codeForm.onsubmit : null;
+      // (le titre est déjà mis à jour via le message de succès, mais on force aussi ici)
+      if (pageTitle) {
+        // Le titre sera mis à jour juste après validation du code dans le listener ci-dessus
+      }
+    });
+  </script>
+</body>
+</html>

@@ -324,23 +324,6 @@ function createDevPanel() {
   const panelContent = document.createElement('div');
   panelContent.className = 'dev-panel-content';
   
-  // Section identifiants de test
-  const credentialsSection = document.createElement('div');
-  credentialsSection.className = 'dev-panel-section';
-  credentialsSection.innerHTML = `
-    <h4>Identifiants de test</h4>
-    <div class="dev-credential-item">
-      <strong>Compte 1:</strong><br>
-      Email: <code>test@yobal.sn</code><br>
-      Mot de passe: <code>password123</code>
-    </div>
-    <div class="dev-credential-item">
-      <strong>Compte 2:</strong><br>
-      Email: <code>demo@yobal.sn</code><br>
-      Mot de passe: <code>demo123</code>
-    </div>
-  `;
-  
   // Section actions
   const actionsSection = document.createElement('div');
   actionsSection.className = 'dev-panel-section';
@@ -396,7 +379,6 @@ function createDevPanel() {
   updateInfo();
   
   // Assembler le panneau
-  panelContent.appendChild(credentialsSection);
   panelContent.appendChild(actionsSection);
   panelContent.appendChild(quickCreateSection);
   panelContent.appendChild(infoSection);

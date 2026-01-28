@@ -24,10 +24,17 @@
         Votre plateforme de livraison de colis au Sénégal
       </p>
 
-      <div style="margin-top: var(--spacing-3xl);">
+      <div id="startContainer" style="margin-top: var(--spacing-3xl);">
         <a href="pages/login.html" class="btn btn-primary"
           style="text-decoration: none; display: flex; align-items: center; justify-content: center;">
           Commencer
+        </a>
+      </div>
+
+      <div id="resumeContainer" style="margin-top: var(--spacing-3xl); display: none;">
+        <a href="pages/login.html" class="btn btn-primary"
+          style="text-decoration: none; display: flex; align-items: center; justify-content: center;">
+          Accéder à mon compte
         </a>
       </div>
     </main>
@@ -35,7 +42,30 @@
 
   <!-- Scripts -->
   <script src="js/dev-tools.js"></script>
+  <script>
+    // Afficher "Commencer" uniquement si aucun compte n'existe encore
+    document.addEventListener('DOMContentLoaded', function () {
+      var users = [];
+      try {
+        var stored = localStorage.getItem('users');
+        users = stored ? JSON.parse(stored) : [];
+      } catch (e) {
+        users = [];
+      }
+
+      var hasUser = users && users.length > 0;
+      var startContainer = document.getElementById('startContainer');
+      var resumeContainer = document.getElementById('resumeContainer');
+
+      if (hasUser) {
+        if (startContainer) startContainer.style.display = 'none';
+        if (resumeContainer) resumeContainer.style.display = 'block';
+      } else {
+        if (startContainer) startContainer.style.display = 'block';
+        if (resumeContainer) resumeContainer.style.display = 'none';
+      }
+    });
+  </script>
 </body>
 
 </html>
-

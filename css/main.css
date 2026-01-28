@@ -30,6 +30,21 @@ body {
   box-shadow: var(--shadow-xl);
 }
 
+/* Conteneur global pour les messages flottants (succès / erreur) */
+.global-message-container {
+  position: absolute;
+  top: var(--spacing-md);
+  left: var(--spacing-md);
+  right: var(--spacing-md);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.global-message-container .message {
+  pointer-events: auto;
+  margin-bottom: 0;
+}
+
 /* === HEADER === */
 .header {
   height: var(--header-height);

@@ -17,33 +17,14 @@
       <a href="../index.html" class="logo">YOBAL</a>
     </header>
 
+    <!-- Messages globaux (succès / erreur) -->
+    <div id="globalMessageContainer" class="global-message-container"></div>
+
     <main class="main-content">
-      <h1>Bienvenue</h1>
+      <h1 id="pageTitle">Bienvenue</h1>
 
-      <div class="tabs">
-        <button class="tab active" onclick="showLogin()">Se connecter</button>
-        <button class="tab" onclick="showRegister()">Créer un compte</button>
-      </div>
-
-      <div id="errorMessage" class="message message-error" style="display: none;"></div>
-
-      <!-- Formulaire de connexion -->
-      <div id="loginForm" class="form">
-        <div class="form-group">
-          <label class="form-label">Email</label>
-          <input type="email" id="loginEmail" class="form-input" placeholder="test@yobal.sn">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Mot de passe</label>
-          <input type="password" id="loginPassword" class="form-input" placeholder="password123">
-        </div>
-        <button type="button" class="btn btn-primary" onclick="doLogin()">
-          Se connecter
-        </button>
-      </div>
-
-      <!-- Formulaire d'inscription -->
-      <div id="registerForm" class="form" style="display: none;">
+      <!-- Formulaire d'inscription (1ère ouverture uniquement) -->
+      <div id="registerForm" class="form">
         <div class="form-group">
           <label class="form-label">Prénom</label>
           <input type="text" id="registerFirstName" class="form-input" placeholder="Votre prénom">
@@ -53,69 +34,211 @@
           <input type="text" id="registerLastName" class="form-input" placeholder="Votre nom">
         </div>
         <div class="form-group">
-          <label class="form-label">Email</label>
-          <input type="email" id="registerEmail" class="form-input" placeholder="votre@email.com">
-        </div>
-        <div class="form-group">
           <label class="form-label">Téléphone</label>
-          <input type="tel" id="registerPhone" class="form-input" placeholder="+221 77 123 45 67">
+          <div class="phone-input-group" style="position: relative;">
+            <button type="button" class="phone-country" id="phoneCountryBtn">
+              <img id="phoneCountryFlag" src="https://flagcdn.com/w20/sn.png" alt="Sénégal">
+              <span id="phoneCountryCode">+221</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <input type="tel" id="registerPhone" class="form-input phone-input" placeholder="77 123 45 67"
+              inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false">
+            <div id="phoneCountryDropdown" class="phone-country-dropdown" style="display:none;"></div>
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Mot de passe</label>
-          <input type="password" id="registerPassword" class="form-input" placeholder="Minimum 6 caractères">
-        </div>
+        <p class="text-secondary" style="margin-top: 4px; font-size: 13px;">
+          Vous créerez votre code secret à 4 chiffres après la vérification de votre numéro.
+        </p>
         <button type="button" class="btn btn-primary" onclick="doRegister()">
-          Créer mon compte
+          Continuer
         </button>
+      </div>
+
+      <!-- Formulaire de connexion (ouvertures suivantes uniquement) -->
+      <div id="loginForm" class="form auth-login" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">Code secret (4 chiffres)</label>
+          <div class="code-input-group" id="loginCodeGroup">
+            <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="0">
+            <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="1">
+            <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="2">
+            <input type="password" maxlength="1" inputmode="numeric" class="code-box" data-index="3">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="doLogin()">
+          Se connecter
+        </button>
+        <p class="text-secondary text-center" style="margin-top: 8px; font-size: 13px;">
+          Entrez uniquement le code à 4 chiffres défini lors de votre inscription.
+        </p>
       </div>
     </main>
   </div>
 
   <script src="../js/dev-tools.js"></script>
   <script>
-    var users = [
-      { id: 1, email: 'test@yobal.sn', password: 'password123', firstName: 'Amadou', lastName: 'Diallo' },
-      { id: 2, email: 'demo@yobal.sn', password: 'demo123', firstName: 'Fatou', lastName: 'Sarr' }
+    // Chargement / sauvegarde des utilisateurs depuis localStorage
+    var users = [];
+    // Chaque pays a son indicatif, son drapeau, et surtout sa longueur / pattern propres
+    var phoneCountries = [
+      // Sénégal : 9 chiffres, 2-3-2-2 (77 123 45 67)
+      { code: '+221', flag: 'https://flagcdn.com/w20/sn.png', name: 'Sénégal', length: 9, groups: [2, 3, 2, 2] },
+      // Côte d’Ivoire : 10 chiffres, 2-2-2-2-2
+      { code: '+225', flag: 'https://flagcdn.com/w20/ci.png', name: "Côte d’Ivoire", length: 10, groups: [2, 2, 2, 2, 2] },
+      // Mali : 8 chiffres, 2-2-2-2
+      { code: '+223', flag: 'https://flagcdn.com/w20/ml.png', name: 'Mali', length: 8, groups: [2, 2, 2, 2] },
+      // Guinée : 9 chiffres, 3-3-3
+      { code: '+224', flag: 'https://flagcdn.com/w20/gn.png', name: 'Guinée', length: 9, groups: [3, 3, 3] },
+      // Gambie : 7 chiffres, 3-2-2
+      { code: '+220', flag: 'https://flagcdn.com/w20/gm.png', name: 'Gambie', length: 7, groups: [3, 2, 2] },
+      // Mauritanie : 8 chiffres, 2-2-2-2
+      { code: '+222', flag: 'https://flagcdn.com/w20/mr.png', name: 'Mauritanie', length: 8, groups: [2, 2, 2, 2] },
+      // Burkina Faso : 8 chiffres, 2-2-2-2
+      { code: '+226', flag: 'https://flagcdn.com/w20/bf.png', name: 'Burkina Faso', length: 8, groups: [2, 2, 2, 2] },
+      // Niger : 8 chiffres, 2-2-2-2
+      { code: '+227', flag: 'https://flagcdn.com/w20/ne.png', name: 'Niger', length: 8, groups: [2, 2, 2, 2] },
+      // Togo : 8 chiffres, 2-2-2-2
+      { code: '+228', flag: 'https://flagcdn.com/w20/tg.png', name: 'Togo', length: 8, groups: [2, 2, 2, 2] },
+      // Bénin : 8 chiffres, 2-2-2-2
+      { code: '+229', flag: 'https://flagcdn.com/w20/bj.png', name: 'Bénin', length: 8, groups: [2, 2, 2, 2] },
+      // Ghana : 9 chiffres, 3-3-3
+      { code: '+233', flag: 'https://flagcdn.com/w20/gh.png', name: 'Ghana', length: 9, groups: [3, 3, 3] },
+      // Nigéria : 10 chiffres, 3-3-4
+      { code: '+234', flag: 'https://flagcdn.com/w20/ng.png', name: 'Nigéria', length: 10, groups: [3, 3, 4] },
+      // Cameroun : 9 chiffres, 3-3-3
+      { code: '+237', flag: 'https://flagcdn.com/w20/cm.png', name: 'Cameroun', length: 9, groups: [3, 3, 3] },
+      // Maroc : 9 chiffres, 3-3-3
+      { code: '+212', flag: 'https://flagcdn.com/w20/ma.png', name: 'Maroc', length: 9, groups: [3, 3, 3] }
     ];
+    var currentPhoneCountry = phoneCountries[0];
 
-    function showLogin() {
-      document.getElementById('loginForm').style.display = 'flex';
-      document.getElementById('registerForm').style.display = 'none';
-      document.querySelectorAll('.tab')[0].classList.add('active');
-      document.querySelectorAll('.tab')[1].classList.remove('active');
-      hideError();
+    function loadUsers() {
+      try {
+        var stored = localStorage.getItem('users');
+        users = stored ? JSON.parse(stored) : [];
+      } catch (e) {
+        console.error('Erreur lors du chargement des utilisateurs', e);
+        users = [];
+      }
     }
 
-    function showRegister() {
-      document.getElementById('loginForm').style.display = 'none';
-      document.getElementById('registerForm').style.display = 'flex';
-      document.querySelectorAll('.tab')[0].classList.remove('active');
-      document.querySelectorAll('.tab')[1].classList.add('active');
-      hideError();
+    function saveUsers() {
+      localStorage.setItem('users', JSON.stringify(users));
     }
 
-    function showError(msg) {
-      var el = document.getElementById('errorMessage');
-      el.textContent = msg;
-      el.style.display = 'block';
+    loadUsers();
+
+    function buildCodeFromGroup(groupId, expectedLength) {
+      var group = document.getElementById(groupId);
+      if (!group) return '';
+      var boxes = group.querySelectorAll('.code-box');
+      var codeStr = '';
+      boxes.forEach(function (box) {
+        codeStr += (box.value || '').trim();
+      });
+      if (codeStr.length !== expectedLength) {
+        return '';
+      }
+      return codeStr;
     }
 
-    function hideError() {
-      document.getElementById('errorMessage').style.display = 'none';
+    function initCodeBoxes(groupId) {
+      var group = document.getElementById(groupId);
+      if (!group) return;
+      var boxes = group.querySelectorAll('.code-box');
+
+      boxes.forEach(function (box, index) {
+        box.addEventListener('input', function (e) {
+          var value = e.target.value.replace(/\D/g, '');
+          e.target.value = value.slice(0, 1);
+          if (value && index < boxes.length - 1) {
+            boxes[index + 1].focus();
+          }
+        });
+
+        box.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !e.target.value && index > 0) {
+            boxes[index - 1].focus();
+          }
+        });
+      });
+    }
+
+    // Initialiser l'écran en fonction du contexte (1ère fois ou non)
+    function initAuthScreen() {
+      var hasUser = users && users.length > 0;
+      var pageTitle = document.getElementById('pageTitle');
+      var registerForm = document.getElementById('registerForm');
+      var loginForm = document.getElementById('loginForm');
+
+      if (!hasUser) {
+        // Première ouverture : uniquement inscription
+        if (pageTitle) pageTitle.textContent = 'Créer un compte';
+        if (registerForm) registerForm.style.display = 'flex';
+        if (loginForm) loginForm.style.display = 'none';
+      } else {
+        // Ouvertures suivantes : uniquement connexion par code
+        if (pageTitle) pageTitle.textContent = 'Connexion';
+        if (registerForm) registerForm.style.display = 'none';
+        if (loginForm) loginForm.style.display = 'flex';
+
+        // Focus sur la première case du code quand on est en mode connexion
+        var firstBox = document.querySelector('#loginCodeGroup .code-box[data-index="0"]');
+        if (firstBox) {
+          firstBox.focus();
+        }
+
+        // Message d'accueil rapide
+        var current = users[0];
+        if (current && current.firstName) {
+          pageTitle.textContent = 'Bonjour ' + current.firstName;
+        }
+      }
+    }
+
+    function showMessage(text, type) {
+      var container = document.getElementById('globalMessageContainer');
+      if (!container) return;
+
+      // Nettoyer les anciens messages
+      container.innerHTML = '';
+
+      var message = document.createElement('div');
+      message.className = 'message message-' + (type || 'info');
+      message.textContent = text;
+
+      container.appendChild(message);
+
+      setTimeout(function () {
+        if (message && message.parentNode) {
+          message.parentNode.removeChild(message);
+        }
+      }, 4000);
     }
 
     function doLogin() {
-      var email = document.getElementById('loginEmail').value.trim();
-      var password = document.getElementById('loginPassword').value;
+      var pin = buildCodeFromGroup('loginCodeGroup', 4);
 
-      if (!email || !password) {
-        showError('Veuillez remplir tous les champs');
+      if (!pin) {
+        showMessage('Veuillez entrer votre code à 4 chiffres', 'error');
+        return;
+      }
+
+      if (!/^[0-9]{4}$/.test(pin)) {
+        showMessage('Le code doit contenir exactement 4 chiffres', 'error');
+        return;
+      }
+
+      if (!users || users.length === 0) {
+        // Aucun utilisateur enregistré → rediriger vers inscription
+        initAuthScreen();
+        showMessage('Aucun compte trouvé. Veuillez créer un compte.', 'error');
         return;
       }
 
       var user = null;
       for (var i = 0; i < users.length; i++) {
-        if (users[i].email === email && users[i].password === password) {
+        if (users[i].pin === pin) {
           user = users[i];
           break;
         }
@@ -123,37 +246,183 @@
 
       if (user) {
         localStorage.setItem('currentUser', JSON.stringify(user));
-        window.location.href = 'profile-completion.html';
+
+        // Si l'utilisateur a déjà complété son profil, aller directement à l'accueil
+        var profileCompleted = localStorage.getItem('profileCompleted') === 'true';
+        if (profileCompleted) {
+          window.location.href = 'home.html';
+        } else {
+          window.location.href = 'profile-completion.html';
+        }
       } else {
-        showError('Email ou mot de passe incorrect');
+        showMessage('Code secret incorrect', 'error');
       }
     }
 
     function doRegister() {
       var firstName = document.getElementById('registerFirstName').value.trim();
       var lastName = document.getElementById('registerLastName').value.trim();
-      var email = document.getElementById('registerEmail').value.trim();
-      var phone = document.getElementById('registerPhone').value.trim();
-      var password = document.getElementById('registerPassword').value;
+      var rawPhone = document.getElementById('registerPhone').value.replace(/\D/g, '');
+      var countryCode = document.getElementById('phoneCountryCode').textContent.trim();
+      var phone = countryCode + rawPhone;
 
-      if (!firstName || !lastName || !email || !phone || !password) {
-        showError('Veuillez remplir tous les champs');
+      if (!firstName || !lastName || !rawPhone) {
+        showMessage('Veuillez renseigner votre prénom, nom et numéro de téléphone', 'error');
         return;
       }
 
-      var newUser = {
-        id: users.length + 1,
-        email: email,
-        password: password,
+      // Vérifier la longueur en fonction du pays sélectionné
+      if (currentPhoneCountry && currentPhoneCountry.length && rawPhone.length !== currentPhoneCountry.length) {
+        showMessage(
+          'Le numéro pour ' + currentPhoneCountry.name + ' doit contenir ' + currentPhoneCountry.length + ' chiffres',
+          'error'
+        );
+        return;
+      }
+
+      // Vérifier que le numéro n'existe pas déjà
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].phone === phone) {
+          showMessage('Ce numéro est déjà associé à un compte', 'error');
+          return;
+        }
+      }
+
+      // Générer un code de confirmation à 6 chiffres
+      var confirmationCode = Math.floor(100000 + Math.random() * 900000).toString();
+
+      // Sauvegarder l'utilisateur en attente de validation et le code
+      var pendingUser = {
+        id: Date.now(),
         firstName: firstName,
         lastName: lastName,
         phone: phone
       };
 
-      users.push(newUser);
-      localStorage.setItem('currentUser', JSON.stringify(newUser));
-      window.location.href = 'profile-completion.html';
+      localStorage.setItem('pendingUser', JSON.stringify(pendingUser));
+      localStorage.setItem('phoneConfirmationCode', confirmationCode);
+
+      // Rediriger vers la page de confirmation du téléphone
+      window.location.href = 'confirmation-phone.html';
     }
+
+    function formatPhoneByCountry(digits, country) {
+      if (!country || !country.groups || !country.groups.length) {
+        return digits;
+      }
+
+      var max = country.length || digits.length;
+      digits = digits.slice(0, max);
+
+      var parts = [];
+      var index = 0;
+
+      for (var i = 0; i < country.groups.length && index < digits.length; i++) {
+        var size = country.groups[i];
+        var end = index + size;
+        if (end > digits.length) {
+          parts.push(digits.slice(index));
+          break;
+        }
+        parts.push(digits.slice(index, end));
+        index = end;
+      }
+
+      return parts.join(' ');
+    }
+
+    function getPlaceholderForCountry(country) {
+      if (!country || !country.groups || !country.groups.length) {
+        return '';
+      }
+      var parts = [];
+      for (var i = 0; i < country.groups.length; i++) {
+        var size = country.groups[i];
+        parts.push('X'.repeat(size));
+      }
+      return parts.join(' ');
+    }
+
+    function initPhoneInputMask() {
+      var input = document.getElementById('registerPhone');
+      if (!input) return;
+
+      input.addEventListener('input', function (e) {
+        // Garder uniquement les chiffres
+        var digits = e.target.value.replace(/\D/g, '');
+
+        // Limiter à la longueur max du pays courant
+        var maxLen = currentPhoneCountry && currentPhoneCountry.length ? currentPhoneCountry.length : digits.length;
+        digits = digits.slice(0, maxLen);
+
+        // Appliquer le pattern du pays (groupes d'espaces)
+        e.target.value = formatPhoneByCountry(digits, currentPhoneCountry);
+      });
+
+      // Bloquer les lettres au clavier
+      input.addEventListener('keypress', function (e) {
+        var char = String.fromCharCode(e.which || e.keyCode);
+        if (!/[0-9]/.test(char)) {
+          e.preventDefault();
+        }
+      });
+    }
+
+    function initPhoneCountrySelector() {
+      var btn = document.getElementById('phoneCountryBtn');
+      var dropdown = document.getElementById('phoneCountryDropdown');
+      var flagImg = document.getElementById('phoneCountryFlag');
+      var codeSpan = document.getElementById('phoneCountryCode');
+      var input = document.getElementById('registerPhone');
+
+      if (!btn || !dropdown || !flagImg || !codeSpan) return;
+
+      // Appliquer le placeholder initial selon le pays par défaut
+      if (input && currentPhoneCountry) {
+        input.placeholder = getPlaceholderForCountry(currentPhoneCountry);
+      }
+
+      // Remplir la liste
+      dropdown.innerHTML = '';
+      phoneCountries.forEach(function (c) {
+        var option = document.createElement('div');
+        option.className = 'phone-country-option';
+        option.innerHTML = '<span><img src="' + c.flag + '" alt="' + c.name + '"> ' + c.name + '</span><strong>' + c.code + '</strong>';
+        option.addEventListener('click', function () {
+          currentPhoneCountry = c;
+          flagImg.src = c.flag;
+          flagImg.alt = c.name;
+          codeSpan.textContent = c.code;
+          dropdown.style.display = 'none';
+
+          // Reformatter le numéro déjà saisi avec le nouveau pattern
+          if (input) {
+            var digits = input.value.replace(/\D/g, '');
+            input.value = formatPhoneByCountry(digits, currentPhoneCountry);
+            input.placeholder = getPlaceholderForCountry(currentPhoneCountry);
+          }
+        });
+        dropdown.appendChild(option);
+      });
+
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+      });
+
+      // Fermer en cliquant à l’extérieur
+      document.addEventListener('click', function () {
+        dropdown.style.display = 'none';
+      });
+    }
+
+    // Initialiser l'écran après chargement
+    document.addEventListener('DOMContentLoaded', function () {
+      initAuthScreen();
+      initPhoneCountrySelector();
+      initPhoneInputMask();
+      initCodeBoxes('loginCodeGroup');
+    });
   </script>
 </body>
 
